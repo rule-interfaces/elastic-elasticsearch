@@ -46,7 +46,6 @@ let package = Package(
         .target(
             name: "Elastic Elasticsearch",
             dependencies: [
-                .target(name: "Elastic Elasticsearch Types 6"),
                 .target(name: "Elastic Elasticsearch Calls 1"),
                 .target(name: "Elastic Elasticsearch Contracts 1"),
                 .target(name: "Elastic Elasticsearch Contracts 2"),
@@ -76,7 +75,6 @@ let package = Package(
         .target(
             name: "Elastic Elasticsearch Calls 1",
             dependencies: [
-                .target(name: "Elastic Elasticsearch Types 6"),
                 .target(name: "Elastic Elasticsearch Contracts 1"),
                 .target(name: "Elastic Elasticsearch Contracts 2"),
                 .target(name: "Elastic Elasticsearch Contracts 3"),
@@ -109,7 +107,6 @@ let package = Package(
         .target(
             name: "Elastic Elasticsearch Contracts 1",
             dependencies: [
-                .target(name: "Elastic Elasticsearch Types 6"),
                 .target(name: "Elastic Elasticsearch Types"),
                 .target(name: "Elastic Elasticsearch Types 1"),
                 .target(name: "Elastic Elasticsearch Types 2"),
@@ -133,7 +130,6 @@ let package = Package(
         .target(
             name: "Elastic Elasticsearch Contracts 2",
             dependencies: [
-                .target(name: "Elastic Elasticsearch Types 6"),
                 .target(name: "Elastic Elasticsearch Types"),
                 .target(name: "Elastic Elasticsearch Types 1"),
                 .target(name: "Elastic Elasticsearch Types 2"),
@@ -157,7 +153,6 @@ let package = Package(
         .target(
             name: "Elastic Elasticsearch Contracts 3",
             dependencies: [
-                .target(name: "Elastic Elasticsearch Types 6"),
                 .target(name: "Elastic Elasticsearch Types"),
                 .target(name: "Elastic Elasticsearch Types 1"),
                 .target(name: "Elastic Elasticsearch Types 2"),
@@ -181,7 +176,6 @@ let package = Package(
         .target(
             name: "Elastic Elasticsearch Contracts 4",
             dependencies: [
-                .target(name: "Elastic Elasticsearch Types 6"),
                 .target(name: "Elastic Elasticsearch Types"),
                 .target(name: "Elastic Elasticsearch Types 1"),
                 .target(name: "Elastic Elasticsearch Types 2"),
@@ -207,7 +201,6 @@ let package = Package(
         .target(
             name: "Elastic Elasticsearch Contracts 5",
             dependencies: [
-                .target(name: "Elastic Elasticsearch Types 6"),
                 .target(name: "Elastic Elasticsearch Types"),
                 .target(name: "Elastic Elasticsearch Types 1"),
                 .target(name: "Elastic Elasticsearch Types 2"),
@@ -231,7 +224,6 @@ let package = Package(
         .target(
             name: "Elastic Elasticsearch Contracts 6",
             dependencies: [
-                .target(name: "Elastic Elasticsearch Types 6"),
                 .target(name: "Elastic Elasticsearch Types"),
                 .target(name: "Elastic Elasticsearch Types 1"),
                 .target(name: "Elastic Elasticsearch Types 2"),
@@ -257,7 +249,6 @@ let package = Package(
         .target(
             name: "Elastic Elasticsearch Contracts 7",
             dependencies: [
-                .target(name: "Elastic Elasticsearch Types 6"),
                 .target(name: "Elastic Elasticsearch Types"),
                 .target(name: "Elastic Elasticsearch Types 1"),
                 .target(name: "Elastic Elasticsearch Types 2"),
@@ -281,7 +272,6 @@ let package = Package(
         .target(
             name: "Elastic Elasticsearch Contracts 8",
             dependencies: [
-                .target(name: "Elastic Elasticsearch Types 6"),
                 .target(name: "Elastic Elasticsearch Types"),
                 .target(name: "Elastic Elasticsearch Types 1"),
                 .target(name: "Elastic Elasticsearch Types 2"),
@@ -305,7 +295,6 @@ let package = Package(
         .target(
             name: "Elastic Elasticsearch Types",
             dependencies: [
-                .target(name: "Elastic Elasticsearch Types 6"),
                 .target(name: "Elastic Elasticsearch Types 1"),
                 .target(name: "Elastic Elasticsearch Types 2"),
                 .target(name: "Elastic Elasticsearch Types 3"),
@@ -367,19 +356,6 @@ let package = Package(
         .target(
             name: "Elastic Elasticsearch Types 5",
             dependencies: [
-                .target(name: "Elastic Elasticsearch Types 1"),
-                .target(name: "Elastic Elasticsearch Types 2"),
-                .target(name: "Elastic Elasticsearch Types 3"),
-                .target(name: "Elastic Elasticsearch Types 4"),
-                .product(name: "Coder Macros", package: "coder"),
-                .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json"),
-            ]
-        ),
-        .target(
-            name: "Elastic Elasticsearch Types 6",
-            dependencies: [
-                .target(name: "Elastic Elasticsearch Types 5"),
                 .target(name: "Elastic Elasticsearch Types 1"),
                 .target(name: "Elastic Elasticsearch Types 2"),
                 .target(name: "Elastic Elasticsearch Types 3"),
