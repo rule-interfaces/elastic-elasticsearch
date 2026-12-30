@@ -4,7 +4,9 @@ An unofficial interface for the Elastic API. Not affiliated with or endorsed by 
 
 Swift interface to the Elasticsearch API of Elastic, generated from its OpenAPI description.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Class: composition.
+
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -12,6 +14,30 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Elastic Elasticsearch", package: "elastic-elasticsearch")`
 - `.product(name: "Elastic Elasticsearch HTTP Client", package: "elastic-elasticsearch")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Elastic Elasticsearch Test Support", package: "elastic-elasticsearch")`
+
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -31,6 +57,421 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### Elastic_Elasticsearch
+
+- `Elastic.Elasticsearch.Key` (struct)
+- `Elastic.Elasticsearch.Path.Ai21Inference` (struct)
+- `Elastic.Elasticsearch.Path.AlibabacloudInference` (struct)
+- `Elastic.Elasticsearch.Path.AmazonbedrockInference` (struct)
+- `Elastic.Elasticsearch.Path.AmazonsagemakerInference` (struct)
+- `Elastic.Elasticsearch.Path.AnthropicInference` (struct)
+- `Elastic.Elasticsearch.Path.Application` (struct)
+- `Elastic.Elasticsearch.Path.Application.Analytics` (struct)
+- `Elastic.Elasticsearch.Path.Application.Analytics.Item` (struct)
+- `Elastic.Elasticsearch.Path.Application.Collection` (struct)
+- `Elastic.Elasticsearch.Path.Application.Collection.Event` (struct)
+- `Elastic.Elasticsearch.Path.Application.Collection.EventType` (struct)
+- `Elastic.Elasticsearch.Path.Application.SearchApplication` (struct)
+- `Elastic.Elasticsearch.Path.Application.SearchApplication.Item` (struct)
+- `Elastic.Elasticsearch.Path.Application.SearchApplication.Item.Search` (struct)
+- `Elastic.Elasticsearch.Path.AzureaistudioInference` (struct)
+- `Elastic.Elasticsearch.Path.AzureopenaiInference` (struct)
+- `Elastic.Elasticsearch.Path.CohereInference` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.ApiKeyId` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.CheckIn` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.Configuration` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.Error` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.Features` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.Filtering` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.Filtering.Activate` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.Filtering.Validation` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.IndexName` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.Name` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.Native` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.Pipeline` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.Scheduling` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.ServiceType` (struct)
+- `Elastic.Elasticsearch.Path.ConnectorStep.Status` (struct)
+- `Elastic.Elasticsearch.Path.Context` (struct)
+- `Elastic.Elasticsearch.Path.ContextualaiInference` (struct)
+- `Elastic.Elasticsearch.Path.CustomInference` (struct)
+- `Elastic.Elasticsearch.Path.DeepseekInference` (struct)
+- `Elastic.Elasticsearch.Path.Dest` (struct)
+- `Elastic.Elasticsearch.Path.ElasticsearchInference` (struct)
+- `Elastic.Elasticsearch.Path.ElserInference` (struct)
+- `Elastic.Elasticsearch.Path.Feature` (struct)
+- `Elastic.Elasticsearch.Path.FireworksaiInference` (struct)
+- `Elastic.Elasticsearch.Path.GoogleaistudioInference` (struct)
+- `Elastic.Elasticsearch.Path.GooglevertexaiInference` (struct)
+- `Elastic.Elasticsearch.Path.GroqInference` (struct)
+- `Elastic.Elasticsearch.Path.HuggingfaceInference` (struct)
+- `Elastic.Elasticsearch.Path.IndexUuid` (struct)
+- `Elastic.Elasticsearch.Path.Item` (struct)
+- `Elastic.Elasticsearch.Path.Item.Alias` (struct)
+- `Elastic.Elasticsearch.Path.Item.Alias.Item` (struct)
+- `Elastic.Elasticsearch.Path.Item.Aliases` (struct)
+- `Elastic.Elasticsearch.Path.Item.Aliases.Item` (struct)
+- `Elastic.Elasticsearch.Path.Item.Analyze` (struct)
+- `Elastic.Elasticsearch.Path.Item.Block` (struct)
+- `Elastic.Elasticsearch.Path.Item.BlockStep` (struct)
+- `Elastic.Elasticsearch.Path.Item.Bulk` (struct)
+- `Elastic.Elasticsearch.Path.Item.Cache` (struct)
+- `Elastic.Elasticsearch.Path.Item.Cache.Clear` (struct)
+- `Elastic.Elasticsearch.Path.Item.Ccr` (struct)
+- `Elastic.Elasticsearch.Path.Item.Ccr.Follow` (struct)
+- `Elastic.Elasticsearch.Path.Item.Ccr.ForgetFollower` (struct)
+- `Elastic.Elasticsearch.Path.Item.Ccr.Info` (struct)
+- `Elastic.Elasticsearch.Path.Item.Ccr.PauseFollow` (struct)
+- `Elastic.Elasticsearch.Path.Item.Ccr.ResumeFollow` (struct)
+- `Elastic.Elasticsearch.Path.Item.Ccr.Stats` (struct)
+- `Elastic.Elasticsearch.Path.Item.Ccr.Unfollow` (struct)
+- `Elastic.Elasticsearch.Path.Item.Clone` (struct)
+- `Elastic.Elasticsearch.Path.Item.Clone.Item` (struct)
+- `Elastic.Elasticsearch.Path.Item.Count` (struct)
+- `Elastic.Elasticsearch.Path.Item.Create` (struct)
+- `Elastic.Elasticsearch.Path.Item.Create.Item` (struct)
+- `Elastic.Elasticsearch.Path.Item.Doc` (struct)
+- `Elastic.Elasticsearch.Path.Item.Doc.Item` (struct)
+- `Elastic.Elasticsearch.Path.Item.Downsample` (struct)
+- `Elastic.Elasticsearch.Path.Item.Eql` (struct)
+- `Elastic.Elasticsearch.Path.Item.Eql.Search` (struct)
+- `Elastic.Elasticsearch.Path.Item.Explain` (struct)
+- `Elastic.Elasticsearch.Path.Item.Explain.Item` (struct)
+- `Elastic.Elasticsearch.Path.Item.FieldCaps` (struct)
+- `Elastic.Elasticsearch.Path.Item.FieldUsageStats` (struct)
+- `Elastic.Elasticsearch.Path.Item.Fleet` (struct)
+- `Elastic.Elasticsearch.Path.Item.Fleet.FleetMsearch` (struct)
+- `Elastic.Elasticsearch.Path.Item.Fleet.FleetSearch` (struct)
+- `Elastic.Elasticsearch.Path.Item.Fleet.GlobalCheckpoints` (struct)
+- `Elastic.Elasticsearch.Path.Item.Flush` (struct)
+- `Elastic.Elasticsearch.Path.Item.Graph` (struct)
+- `Elastic.Elasticsearch.Path.Item.Graph.Explore` (struct)
+- `Elastic.Elasticsearch.Path.Item.Ilm` (struct)
+- `Elastic.Elasticsearch.Path.Item.Ilm.Explain` (struct)
+- `Elastic.Elasticsearch.Path.Item.Ilm.Remove` (struct)
+- `Elastic.Elasticsearch.Path.Item.Ilm.Retry` (struct)
+- `Elastic.Elasticsearch.Path.Item.KnnEval` (struct)
+- `Elastic.Elasticsearch.Path.Item.Lifecycle` (struct)
+- `Elastic.Elasticsearch.Path.Item.Lifecycle.Explain` (struct)
+- `Elastic.Elasticsearch.Path.Item.Mapping` (struct)
+- `Elastic.Elasticsearch.Path.Item.Mapping.Field` (struct)
+- `Elastic.Elasticsearch.Path.Item.Mapping.Fields` (struct)
+- `Elastic.Elasticsearch.Path.Item.Metric` (struct)
+- `Elastic.Elasticsearch.Path.Item.Mget` (struct)
+- `Elastic.Elasticsearch.Path.Item.Migration` (struct)
+- `Elastic.Elasticsearch.Path.Item.Migration.Deprecations` (struct)
+- `Elastic.Elasticsearch.Path.Item.Msearch` (struct)
+- `Elastic.Elasticsearch.Path.Item.Msearch.Template` (struct)
+- `Elastic.Elasticsearch.Path.Item.Mtermvectors` (struct)
+- `Elastic.Elasticsearch.Path.Item.Mvt` (struct)
+- `Elastic.Elasticsearch.Path.Item.RankEval` (struct)
+- `Elastic.Elasticsearch.Path.Item.Recovery` (struct)
+- `Elastic.Elasticsearch.Path.Item.Refresh` (struct)
+- `Elastic.Elasticsearch.Path.Item.ReloadSearchAnalyzers` (struct)
+- `Elastic.Elasticsearch.Path.Item.Rollup` (struct)
+- `Elastic.Elasticsearch.Path.Item.Rollup.Data` (struct)
+- `Elastic.Elasticsearch.Path.Item.RollupSearch` (struct)
+- `Elastic.Elasticsearch.Path.Item.Search` (struct)
+- `Elastic.Elasticsearch.Path.Item.Search.Template` (struct)
+- `Elastic.Elasticsearch.Path.Item.SearchShards` (struct)
+- `Elastic.Elasticsearch.Path.Item.SearchableSnapshots` (struct)
+- `Elastic.Elasticsearch.Path.Item.SearchableSnapshots.Cache` (struct)
+- `Elastic.Elasticsearch.Path.Item.SearchableSnapshots.Cache.Clear` (struct)
+- `Elastic.Elasticsearch.Path.Item.SearchableSnapshots.Stats` (struct)
+- `Elastic.Elasticsearch.Path.Item.Segments` (struct)
+- `Elastic.Elasticsearch.Path.Item.Settings` (struct)
+- `Elastic.Elasticsearch.Path.Item.Settings.Item` (struct)
+- `Elastic.Elasticsearch.Path.Item.ShardStores` (struct)
+- `Elastic.Elasticsearch.Path.Item.Shrink` (struct)
+- `Elastic.Elasticsearch.Path.Item.Shrink.Item` (struct)
+- `Elastic.Elasticsearch.Path.Item.Source` (struct)
+- `Elastic.Elasticsearch.Path.Item.Source.Item` (struct)
+- `Elastic.Elasticsearch.Path.Item.Split` (struct)
+- `Elastic.Elasticsearch.Path.Item.Split.Item` (struct)
+- `Elastic.Elasticsearch.Path.Item.Stats` (struct)
+- `Elastic.Elasticsearch.Path.Item.TargetIndex` (struct)
+- `Elastic.Elasticsearch.Path.Item.TermsEnum` (struct)
+- `Elastic.Elasticsearch.Path.Item.Termvectors` (struct)
+- `Elastic.Elasticsearch.Path.Item.Termvectors.Item` (struct)
+- `Elastic.Elasticsearch.Path.Item.Update` (struct)
+- `Elastic.Elasticsearch.Path.Item.Update.Item` (struct)
+- `Elastic.Elasticsearch.Path.Item.Validate` (struct)
+- `Elastic.Elasticsearch.Path.Item.Validate.Query` (struct)
+- `Elastic.Elasticsearch.Path.Item.Y` (struct)
+- `Elastic.Elasticsearch.Path.ItemStep` (struct)
+- `Elastic.Elasticsearch.Path.ItemStep.NewIndex` (struct)
+- `Elastic.Elasticsearch.Path.ItemStep.Rollover` (struct)
+- `Elastic.Elasticsearch.Path.JinaaiInference` (struct)
+- `Elastic.Elasticsearch.Path.LlamaInference` (struct)
+- `Elastic.Elasticsearch.Path.MistralInference` (struct)
+- `Elastic.Elasticsearch.Path.NvidiaInference` (struct)
+- `Elastic.Elasticsearch.Path.OpenaiInference` (struct)
+- `Elastic.Elasticsearch.Path.OpenshiftaiInference` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Api.V1.Query` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Api.V1.QueryExemplars` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Api.V1.QueryRange` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Api.V1.Series` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Api.V1.Status` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Api.V1.Status.Buildinfo` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Api.V1.Write` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Dataset` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Dataset.Api` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Dataset.Api.V1` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Dataset.Api.V1.Write` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item.Api` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Label` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Label.Item` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Label.Item.Values` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Labels` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Metadata` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Query` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.QueryExemplars` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.QueryRange` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Series` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Status` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Status.Buildinfo` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Metrics` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Namespace` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Namespace.Api` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Namespace.Api.V1` (struct)
+- `Elastic.Elasticsearch.Path.Prometheus.Namespace.Api.V1.Write` (struct)
+- `Elastic.Elasticsearch.Path.QueryRules` (struct)
+- `Elastic.Elasticsearch.Path.RankEval` (struct)
+- `Elastic.Elasticsearch.Path.Render` (struct)
+- `Elastic.Elasticsearch.Path.Render.Template` (struct)
+- `Elastic.Elasticsearch.Path.Render.Template.Item` (struct)
+- `Elastic.Elasticsearch.Path.Repository` (struct)
+- `Elastic.Elasticsearch.Path.Repository.Status` (struct)
+- `Elastic.Elasticsearch.Path.Rollup` (struct)
+- `Elastic.Elasticsearch.Path.Rollup.Data` (struct)
+- `Elastic.Elasticsearch.Path.Rollup.Data.Item` (struct)
+- `Elastic.Elasticsearch.Path.Rollup.Job` (struct)
+- `Elastic.Elasticsearch.Path.Rollup.Job.Item` (struct)
+- `Elastic.Elasticsearch.Path.Rule` (struct)
+- `Elastic.Elasticsearch.Path.Ruleset` (struct)
+- `Elastic.Elasticsearch.Path.Ruleset.Rule` (struct)
+- `Elastic.Elasticsearch.Path.Ruleset.RuleStep` (struct)
+- `Elastic.Elasticsearch.Path.SearchShards` (struct)
+- `Elastic.Elasticsearch.Path.SearchableSnapshots` (struct)
+- `Elastic.Elasticsearch.Path.SearchableSnapshots.Cache` (struct)
+- `Elastic.Elasticsearch.Path.SearchableSnapshots.Cache.Clear` (struct)
+- `Elastic.Elasticsearch.Path.SearchableSnapshots.Cache.Stats` (struct)
+- `Elastic.Elasticsearch.Path.SearchableSnapshots.Item` (struct)
+- `Elastic.Elasticsearch.Path.SearchableSnapshots.Item.Cache` (struct)
+- `Elastic.Elasticsearch.Path.SearchableSnapshots.Item.Cache.Stats` (struct)
+- `Elastic.Elasticsearch.Path.SearchableSnapshots.Stats` (struct)
+- `Elastic.Elasticsearch.Path.Security` (struct)
+- `Elastic.Elasticsearch.Path.Security.ApiKey` (struct)
+- `Elastic.Elasticsearch.Path.Security.ApiKey.BulkUpdate` (struct)
+- `Elastic.Elasticsearch.Path.Security.ApiKey.Clone` (struct)
+- `Elastic.Elasticsearch.Path.Security.ApiKey.Grant` (struct)
+- `Elastic.Elasticsearch.Path.Security.ApiKey.Item` (struct)
+- `Elastic.Elasticsearch.Path.Security.Application` (struct)
+- `Elastic.Elasticsearch.Path.Security.Authenticate` (struct)
+- `Elastic.Elasticsearch.Path.Security.CrossCluster` (struct)
+- `Elastic.Elasticsearch.Path.Security.CrossCluster.ApiKey` (struct)
+- `Elastic.Elasticsearch.Path.Security.CrossCluster.ApiKey.Item` (struct)
+- `Elastic.Elasticsearch.Path.Security.DelegatePki` (struct)
+- `Elastic.Elasticsearch.Path.Security.Enroll` (struct)
+- `Elastic.Elasticsearch.Path.Security.Enroll.Kibana` (struct)
+- `Elastic.Elasticsearch.Path.Security.Enroll.Node` (struct)
+- `Elastic.Elasticsearch.Path.Security.Ids` (struct)
+- `Elastic.Elasticsearch.Path.Security.Namespace` (struct)
+- `Elastic.Elasticsearch.Path.Security.Oauth2` (struct)
+- `Elastic.Elasticsearch.Path.Security.Oauth2.Token` (struct)
+- `Elastic.Elasticsearch.Path.Security.Oidc` (struct)
+- `Elastic.Elasticsearch.Path.Security.Oidc.Authenticate` (struct)
+- `Elastic.Elasticsearch.Path.Security.Oidc.Logout` (struct)
+- `Elastic.Elasticsearch.Path.Security.Oidc.Prepare` (struct)
+- `Elastic.Elasticsearch.Path.Security.Privilege` (struct)
+- `Elastic.Elasticsearch.Path.Security.Privilege.Builtin` (struct)
+- `Elastic.Elasticsearch.Path.Security.Privilege.Item` (struct)
+- `Elastic.Elasticsearch.Path.Security.Profile` (struct)
+- `Elastic.Elasticsearch.Path.Security.Profile.Activate` (struct)
+- `Elastic.Elasticsearch.Path.Security.Profile.HasPrivileges` (struct)
+- `Elastic.Elasticsearch.Path.Security.Profile.Suggest` (struct)
+- `Elastic.Elasticsearch.Path.Security.Query` (struct)
+- `Elastic.Elasticsearch.Path.Security.Query.ApiKey` (struct)
+- `Elastic.Elasticsearch.Path.Security.Query.Role` (struct)
+- `Elastic.Elasticsearch.Path.Security.Query.User` (struct)
+- `Elastic.Elasticsearch.Path.Security.Realm` (struct)
+- `Elastic.Elasticsearch.Path.Security.Realms` (struct)
+- `Elastic.Elasticsearch.Path.Security.Role` (struct)
+- `Elastic.Elasticsearch.Path.Security.Role.Item` (struct)
+- `Elastic.Elasticsearch.Path.Security.RoleMapping` (struct)
+- `Elastic.Elasticsearch.Path.Security.RoleMapping.Item` (struct)
+- `Elastic.Elasticsearch.Path.Security.Saml` (struct)
+- `Elastic.Elasticsearch.Path.Security.Saml.Authenticate` (struct)
+- `Elastic.Elasticsearch.Path.Security.Saml.CompleteLogout` (struct)
+- `Elastic.Elasticsearch.Path.Security.Saml.Invalidate` (struct)
+- `Elastic.Elasticsearch.Path.Security.Saml.Logout` (struct)
+- `Elastic.Elasticsearch.Path.Security.Saml.Metadata` (struct)
+- `Elastic.Elasticsearch.Path.Security.Saml.Prepare` (struct)
+- `Elastic.Elasticsearch.Path.Security.Saml.Realm` (struct)
+- `Elastic.Elasticsearch.Path.Security.Service` (struct)
+- `Elastic.Elasticsearch.Path.Security.ServiceStep` (struct)
+- `Elastic.Elasticsearch.Path.Security.ServiceStep.Credential` (struct)
+- `Elastic.Elasticsearch.Path.Security.ServiceStep.Credential.Token` (struct)
+- `Elastic.Elasticsearch.Path.Security.ServiceStep.Credential.Token.Item` (struct)
+- `Elastic.Elasticsearch.Path.Security.Settings` (struct)
+- `Elastic.Elasticsearch.Path.Security.Stats` (struct)
+- `Elastic.Elasticsearch.Path.Security.Uid` (struct)
+- `Elastic.Elasticsearch.Path.Security.Uid.Data` (struct)
+- `Elastic.Elasticsearch.Path.Security.Uid.Disable` (struct)
+- `Elastic.Elasticsearch.Path.Security.Uid.Enable` (struct)
+- `Elastic.Elasticsearch.Path.Security.User` (struct)
+- `Elastic.Elasticsearch.Path.Security.User.HasPrivileges` (struct)
+- `Elastic.Elasticsearch.Path.Security.User.Item` (struct)
+- `Elastic.Elasticsearch.Path.Security.User.Item.Disable` (struct)
+- `Elastic.Elasticsearch.Path.Security.User.Item.Enable` (struct)
+- `Elastic.Elasticsearch.Path.Security.User.Item.Password` (struct)
+- `Elastic.Elasticsearch.Path.Security.User.Password` (struct)
+- `Elastic.Elasticsearch.Path.Security.User.Privileges` (struct)
+- `Elastic.Elasticsearch.Path.Security.UserStep` (struct)
+- `Elastic.Elasticsearch.Path.Security.UserStep.HasPrivileges` (struct)
+- `Elastic.Elasticsearch.Path.Slm` (struct)
+- `Elastic.Elasticsearch.Path.Slm.ExecuteRetention` (struct)
+- `Elastic.Elasticsearch.Path.Slm.Policy` (struct)
+- `Elastic.Elasticsearch.Path.Slm.PolicyStep` (struct)
+- `Elastic.Elasticsearch.Path.Slm.PolicyStep.Execute` (struct)
+- `Elastic.Elasticsearch.Path.Slm.Start` (struct)
+- `Elastic.Elasticsearch.Path.Slm.Stats` (struct)
+- `Elastic.Elasticsearch.Path.Slm.Status` (struct)
+- `Elastic.Elasticsearch.Path.Slm.Stop` (struct)
+- `Elastic.Elasticsearch.Path.Snapshot` (struct)
+- `Elastic.Elasticsearch.Path.Snapshot.Status` (struct)
+- `Elastic.Elasticsearch.Path.SnapshotStep` (struct)
+- `Elastic.Elasticsearch.Path.SnapshotStep.Clone` (struct)
+- `Elastic.Elasticsearch.Path.SnapshotStep.Status` (struct)
+- `Elastic.Elasticsearch.Path.SnapshotStep.TargetSnapshot` (struct)
+- `Elastic.Elasticsearch.Path.Sql` (struct)
+- `Elastic.Elasticsearch.Path.Sql.Async` (struct)
+- `Elastic.Elasticsearch.Path.Sql.Async.Delete` (struct)
+- `Elastic.Elasticsearch.Path.Sql.Async.Delete.Item` (struct)
+- `Elastic.Elasticsearch.Path.Sql.Async.Item` (struct)
+- `Elastic.Elasticsearch.Path.Sql.Async.Status` (struct)
+- `Elastic.Elasticsearch.Path.Sql.Async.Status.Item` (struct)
+- `Elastic.Elasticsearch.Path.Sql.Close` (struct)
+- `Elastic.Elasticsearch.Path.Sql.Translate` (struct)
+- `Elastic.Elasticsearch.Path.Ssl` (struct)
+- `Elastic.Elasticsearch.Path.Ssl.Certificates` (struct)
+- `Elastic.Elasticsearch.Path.Streams` (struct)
+- `Elastic.Elasticsearch.Path.Streams.Item` (struct)
+- `Elastic.Elasticsearch.Path.Streams.Status` (struct)
+- `Elastic.Elasticsearch.Path.Synonyms` (struct)
+- `Elastic.Elasticsearch.Path.Synonyms.Item` (struct)
+- `Elastic.Elasticsearch.Path.Target` (struct)
+- `Elastic.Elasticsearch.Path.TaskType` (struct)
+- `Elastic.Elasticsearch.Path.TaskType.All` (struct)
+- `Elastic.Elasticsearch.Path.Tasks` (struct)
+- `Elastic.Elasticsearch.Path.Tasks.Cancel` (struct)
+- `Elastic.Elasticsearch.Path.Tasks.Item` (struct)
+- `Elastic.Elasticsearch.Path.TextStructure` (struct)
+- `Elastic.Elasticsearch.Path.TextStructure.FindFieldStructure` (struct)
+- `Elastic.Elasticsearch.Path.TextStructure.FindMessageStructure` (struct)
+- `Elastic.Elasticsearch.Path.TextStructure.FindStructure` (struct)
+- `Elastic.Elasticsearch.Path.TextStructure.TestGrokPattern` (struct)
+- `Elastic.Elasticsearch.Path.Transform` (struct)
+- `Elastic.Elasticsearch.Path.Transform.NodeStats` (struct)
+- `Elastic.Elasticsearch.Path.Transform.Preview` (struct)
+- `Elastic.Elasticsearch.Path.Transform.SetUpgradeMode` (struct)
+- `Elastic.Elasticsearch.Path.Transform.Upgrade` (struct)
+- `Elastic.Elasticsearch.Path.TransformStep` (struct)
+- `Elastic.Elasticsearch.Path.TransformStep.Preview` (struct)
+- `Elastic.Elasticsearch.Path.TransformStep.Stats` (struct)
+- `Elastic.Elasticsearch.Path.UpdateByQuery` (struct)
+- `Elastic.Elasticsearch.Path.UpdateByQuery.Item` (struct)
+- `Elastic.Elasticsearch.Path.VoyageaiInference` (struct)
+- `Elastic.Elasticsearch.Path.Watcher` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.Metric` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.Query` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.Query.Watches` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.Settings` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.Start` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.Stats` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.Stop` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.Watch` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.Watch.Execute` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.Watch.Item` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.Watch.Item.Execute` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.WatchStep` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.WatchStep.Ack` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.WatchStep.Action` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.WatchStep.Activate` (struct)
+- `Elastic.Elasticsearch.Path.Watcher.WatchStep.Deactivate` (struct)
+- `Elastic.Elasticsearch.Path.WatsonxInference` (struct)
+- `Elastic.Elasticsearch.Path.Xpack` (struct)
+- `Elastic.Elasticsearch.Path.Xpack.Usage` (struct)
+
+### Elastic_Elasticsearch_Calls_1
+
+- `481` (generated declarations)
+
+### Elastic_Elasticsearch_Contracts_1
+
+- `508` (generated declarations)
+
+### Elastic_Elasticsearch_Contracts_2
+
+- `524` (generated declarations)
+
+### Elastic_Elasticsearch_Contracts_3
+
+- `427` (generated declarations)
+
+### Elastic_Elasticsearch_Contracts_4
+
+- `314` (generated declarations)
+
+### Elastic_Elasticsearch_Contracts_5
+
+- `434` (generated declarations)
+
+### Elastic_Elasticsearch_Contracts_6
+
+- `362` (generated declarations)
+
+### Elastic_Elasticsearch_Contracts_7
+
+- `546` (generated declarations)
+
+### Elastic_Elasticsearch_Contracts_8
+
+- `250` (generated declarations)
+
+### Elastic_Elasticsearch_Test_Support
+
+- `ElasticElasticsearchContracts.API.Laws` (enum)
+
+### Elastic_Elasticsearch_Types
+
+- `446` (generated declarations)
+
+### Elastic_Elasticsearch_Types_1
+
+- `746` (generated declarations)
+
+### Elastic_Elasticsearch_Types_2
+
+- `663` (generated declarations)
+
+### Elastic_Elasticsearch_Types_3
+
+- `610` (generated declarations)
+
+### Elastic_Elasticsearch_Types_4
+
+- `537` (generated declarations)
+
+### Elastic_Elasticsearch_Types_5
+
+- `415` (generated declarations)
 
 ## Operations
 
