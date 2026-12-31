@@ -73,6 +73,7 @@ extension Elastic.Elasticsearch {
         public var wrapper: Elastic.Elasticsearch.QueryDslWrapperQuery?
         public var type: Elastic.Elasticsearch.QueryDslTypeQuery?
 
+        @inline(never)
         public init(
             bitmapTerms: Elastic.Elasticsearch.QueryDslBitmapTermsQuery? = nil,
             bool: Elastic.Elasticsearch.QueryDslBoolQuery? = nil,

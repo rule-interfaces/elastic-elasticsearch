@@ -1,4 +1,5 @@
 public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_6
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -80,6 +81,7 @@ extension ElasticElasticsearchContracts5.Ml.DataFrame.Analytics.Preview.RequestV
     public struct GetRequest: Hashable, Sendable, JSON.Coded {
         public var config: Elastic.Elasticsearch.MlPreviewDataFrameAnalyticsDataframePreviewConfig?
 
+        @inline(never)
         public init(config: Elastic.Elasticsearch.MlPreviewDataFrameAnalyticsDataframePreviewConfig? = nil) {
             self.config = config
         }
@@ -91,6 +93,7 @@ extension ElasticElasticsearchContracts5.Ml.DataFrame.Analytics.Preview.RequestV
     public struct CallAsFunctionRequest: Hashable, Sendable, JSON.Coded {
         public var config: Elastic.Elasticsearch.MlPreviewDataFrameAnalyticsDataframePreviewConfig?
 
+        @inline(never)
         public init(config: Elastic.Elasticsearch.MlPreviewDataFrameAnalyticsDataframePreviewConfig? = nil) {
             self.config = config
         }
@@ -102,6 +105,7 @@ extension ElasticElasticsearchContracts5.Ml.DataFrame.Analytics.Preview.RequestV
     public struct GetId: Hashable, Sendable, JSON.Coded {
         public var config: Elastic.Elasticsearch.MlPreviewDataFrameAnalyticsDataframePreviewConfig?
 
+        @inline(never)
         public init(config: Elastic.Elasticsearch.MlPreviewDataFrameAnalyticsDataframePreviewConfig? = nil) {
             self.config = config
         }
@@ -113,6 +117,7 @@ extension ElasticElasticsearchContracts5.Ml.DataFrame.Analytics.Preview.RequestV
     public struct CallAsFunctionId: Hashable, Sendable, JSON.Coded {
         public var config: Elastic.Elasticsearch.MlPreviewDataFrameAnalyticsDataframePreviewConfig?
 
+        @inline(never)
         public init(config: Elastic.Elasticsearch.MlPreviewDataFrameAnalyticsDataframePreviewConfig? = nil) {
             self.config = config
         }

@@ -1,45 +1,62 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_3
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_6
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_2
 
 extension Elastic.Elasticsearch.Path.Item {
-    public struct Stats: Sendable {
+    public struct SearchShards: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let index: String
     }
 }
 
 extension Elastic.Elasticsearch.Path.Item {
-    public var stats: Elastic.Elasticsearch.Path.Item.Stats { .init(contract: contract, index: index) }
+    public var searchShards: Elastic.Elasticsearch.Path.Item.SearchShards { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.Item.Stats {
+extension Elastic.Elasticsearch.Path.Item.SearchShards {
     public func get(
-        completionFields: Elastic.Elasticsearch.FieldsForm? = nil,
+        allowNoIndices: Bool? = nil,
         expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
-        fielddataFields: Elastic.Elasticsearch.FieldsForm? = nil,
-        fields: Elastic.Elasticsearch.FieldsForm? = nil,
-        forbidClosedIndices: Bool? = nil,
-        groups: ElasticElasticsearchContracts3.Stats.Request.GetIndexQuery.Groups? = nil,
-        includeAutoCalibration: Bool? = nil,
-        includeSegmentFileSizes: Bool? = nil,
-        includeUnloadedSegments: Bool? = nil,
-        level: ElasticElasticsearchContracts3.Stats.Request.GetIndexQuery.Level? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts3.Stats.Reply.GetIndexQuery {
-        try await self.contract.stats.get(
+        ignoreUnavailable: Bool? = nil,
+        local: Bool? = nil,
+        masterTimeout: String? = nil,
+        preference: String? = nil,
+        routing: Elastic.Elasticsearch.TypesRoutingForm? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.SearchShards.Reply.GetIndex {
+        try await self.contract.searchShards.get(
             index: self.index,
-            ElasticElasticsearchContracts3.Stats.Request.GetIndexQuery(
-                completionFields: completionFields,
+            ElasticElasticsearchContracts6.SearchShards.RequestValues.GetIndexQuery(
+                allowNoIndices: allowNoIndices,
                 expandWildcards: expandWildcards,
-                fielddataFields: fielddataFields,
-                fields: fields,
-                forbidClosedIndices: forbidClosedIndices,
-                groups: groups,
-                includeAutoCalibration: includeAutoCalibration,
-                includeSegmentFileSizes: includeSegmentFileSizes,
-                includeUnloadedSegments: includeUnloadedSegments,
-                level: level
+                ignoreUnavailable: ignoreUnavailable,
+                local: local,
+                masterTimeout: masterTimeout,
+                preference: preference,
+                routing: routing
+            )
+        )
+    }
+
+    public func callAsFunction(
+        allowNoIndices: Bool? = nil,
+        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
+        ignoreUnavailable: Bool? = nil,
+        local: Bool? = nil,
+        masterTimeout: String? = nil,
+        preference: String? = nil,
+        routing: Elastic.Elasticsearch.TypesRoutingForm? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.SearchShards.Reply.CallAsFunctionIndex {
+        try await self.contract.searchShards(
+            index: self.index,
+            ElasticElasticsearchContracts6.SearchShards.RequestValues.CallAsFunctionIndexQuery(
+                allowNoIndices: allowNoIndices,
+                expandWildcards: expandWildcards,
+                ignoreUnavailable: ignoreUnavailable,
+                local: local,
+                masterTimeout: masterTimeout,
+                preference: preference,
+                routing: routing
             )
         )
     }

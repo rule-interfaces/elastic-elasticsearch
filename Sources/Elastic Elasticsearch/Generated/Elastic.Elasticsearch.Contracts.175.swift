@@ -1,22 +1,28 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_2
+public import Elastic_Elasticsearch_Types_3
+public import Elastic_Elasticsearch_Types_4
 
-extension Elastic.Elasticsearch.Path.Watcher {
-    public struct Stats: Sendable {
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public struct Filtering: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let connectorId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher {
-    public var stats: Elastic.Elasticsearch.Path.Watcher.Stats { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public var filtering: Elastic.Elasticsearch.Path.ConnectorStep.Filtering { .init(contract: contract, connectorId: connectorId) }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.Stats {
-    public func get(
-        emitStacktraces: Bool? = nil,
-        metric: ElasticElasticsearchContracts8.Watcher.Stats.Request.GetQuery.Metric? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Stats.Reply.GetQuery {
-        try await self.contract.watcher.stats.get(ElasticElasticsearchContracts8.Watcher.Stats.Request.GetQuery(emitStacktraces: emitStacktraces, metric: metric))
+extension Elastic.Elasticsearch.Path.ConnectorStep.Filtering {
+    public func replace(
+        filtering: [Elastic.Elasticsearch.ConnectorFilteringConfig]? = nil,
+        rules: [Elastic.Elasticsearch.ConnectorFilteringRule]? = nil,
+        advancedSnippet: Elastic.Elasticsearch.ConnectorFilteringAdvancedSnippet? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Filtering.Reply.Replace {
+        try await self.contract.connector.filtering.replace(
+            connectorId: self.connectorId,
+            ElasticElasticsearchContracts2.Connector.Filtering.Request.Replace(filtering: filtering, rules: rules, advancedSnippet: advancedSnippet)
+        )
     }
 }

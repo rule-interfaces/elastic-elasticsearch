@@ -5,6 +5,7 @@ public import Elastic_Elasticsearch_Types_2
 public import Elastic_Elasticsearch_Types_3
 public import Elastic_Elasticsearch_Types_4
 public import Elastic_Elasticsearch_Types_5
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -168,6 +169,7 @@ extension ElasticElasticsearchContracts1.Search.RequestValues {
         public var from: Int64?
         public var sort: ElasticElasticsearchContracts1.Search.RequestValues.GetQuery2.Sort?
 
+        @inline(never)
         public init(
             allowNoIndices: Bool? = nil,
             allowPartialSearchResults: Bool? = nil,
@@ -301,6 +303,7 @@ extension ElasticElasticsearchContracts1.Search.RequestValues {
         public var runtimeMappings: [String: Elastic.Elasticsearch.MappingRuntimeField]?
         public var stats: [String]?
 
+        @inline(never)
         public init(
             aggregations: [String: Elastic.Elasticsearch.AggregationsAggregationContainer]? = nil,
             collapse: Elastic.Elasticsearch.SearchFieldCollapse? = nil,
@@ -427,6 +430,7 @@ extension ElasticElasticsearchContracts1.Search.RequestValues {
         public var from: Int64?
         public var sort: ElasticElasticsearchContracts1.Search.RequestValues.CallAsFunctionQuery2.Sort?
 
+        @inline(never)
         public init(
             allowNoIndices: Bool? = nil,
             allowPartialSearchResults: Bool? = nil,
@@ -560,6 +564,7 @@ extension ElasticElasticsearchContracts1.Search.RequestValues {
         public var runtimeMappings: [String: Elastic.Elasticsearch.MappingRuntimeField]?
         public var stats: [String]?
 
+        @inline(never)
         public init(
             aggregations: [String: Elastic.Elasticsearch.AggregationsAggregationContainer]? = nil,
             collapse: Elastic.Elasticsearch.SearchFieldCollapse? = nil,
@@ -686,6 +691,7 @@ extension ElasticElasticsearchContracts1.Search.RequestValues {
         public var from: Int64?
         public var sort: ElasticElasticsearchContracts1.Search.RequestValues.GetIndexQuery.Sort?
 
+        @inline(never)
         public init(
             allowNoIndices: Bool? = nil,
             allowPartialSearchResults: Bool? = nil,
@@ -819,6 +825,7 @@ extension ElasticElasticsearchContracts1.Search.RequestValues {
         public var runtimeMappings: [String: Elastic.Elasticsearch.MappingRuntimeField]?
         public var stats: [String]?
 
+        @inline(never)
         public init(
             aggregations: [String: Elastic.Elasticsearch.AggregationsAggregationContainer]? = nil,
             collapse: Elastic.Elasticsearch.SearchFieldCollapse? = nil,
@@ -945,6 +952,7 @@ extension ElasticElasticsearchContracts1.Search.RequestValues {
         public var from: Int64?
         public var sort: ElasticElasticsearchContracts1.Search.RequestValues.CallAsFunctionIndexQuery.Sort?
 
+        @inline(never)
         public init(
             allowNoIndices: Bool? = nil,
             allowPartialSearchResults: Bool? = nil,
@@ -1078,6 +1086,7 @@ extension ElasticElasticsearchContracts1.Search.RequestValues {
         public var runtimeMappings: [String: Elastic.Elasticsearch.MappingRuntimeField]?
         public var stats: [String]?
 
+        @inline(never)
         public init(
             aggregations: [String: Elastic.Elasticsearch.AggregationsAggregationContainer]? = nil,
             collapse: Elastic.Elasticsearch.SearchFieldCollapse? = nil,

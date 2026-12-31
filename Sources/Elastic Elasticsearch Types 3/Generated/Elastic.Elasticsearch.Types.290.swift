@@ -5,13 +5,43 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MappingSparseVectorIndexOptions: Hashable, Sendable, JSON.Coded {
-        public var prune: Bool?
-        public var pruningConfig: Elastic.Elasticsearch.TokenPruningConfig?
+    public struct AnalysisArabicAnalyzer: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisArabicAnalyzer.TypeValue
+        public var stopwords: Elastic.Elasticsearch.AnalysisStopWords?
+        public var stopwordsPath: String?
+        public var stopwordsCase: Bool?
+        public var stemExclusion: [String]?
 
-        public init(prune: Bool? = nil, pruningConfig: Elastic.Elasticsearch.TokenPruningConfig? = nil) {
-            self.prune = prune
-            self.pruningConfig = pruningConfig
+        public init(stopwords: Elastic.Elasticsearch.AnalysisStopWords? = nil, stopwordsPath: String? = nil, stopwordsCase: Bool? = nil, stemExclusion: [String]? = nil) {
+            self.stopwords = stopwords
+            self.stopwordsPath = stopwordsPath
+            self.stopwordsCase = stopwordsCase
+            self.stemExclusion = stemExclusion
+            self.type = .arabic
         }
+
+        private init(
+            type: Elastic.Elasticsearch.AnalysisArabicAnalyzer.TypeValue,
+            stopwords: Elastic.Elasticsearch.AnalysisStopWords?,
+            stopwordsPath: String?,
+            stopwordsCase: Bool?,
+            stemExclusion: [String]?
+        ) {
+            self.type = type
+            self.stopwords = stopwords
+            self.stopwordsPath = stopwordsPath
+            self.stopwordsCase = stopwordsCase
+            self.stemExclusion = stemExclusion
+        }
+    }
+}
+
+extension Elastic.Elasticsearch.AnalysisArabicAnalyzer.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Elastic.Elasticsearch.AnalysisArabicAnalyzer {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case arabic
     }
 }

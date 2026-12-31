@@ -1,29 +1,24 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_7
+public import Elastic_Elasticsearch_Types_1
 
-extension Elastic.Elasticsearch.Path {
-    public struct Sql: Sendable {
+extension Elastic.Elasticsearch.Path.Streams {
+    public struct Item: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let name: String
     }
 }
 
-extension Elastic.Elasticsearch.Path {
-    public var sql: Elastic.Elasticsearch.Path.Sql { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Streams {
+    public func callAsFunction(_ name: String) -> Elastic.Elasticsearch.Path.Streams.Item { .init(contract: contract, name: name) }
 }
 
-extension Elastic.Elasticsearch.Path.Sql {
-    public func get(
-        _ query: ElasticElasticsearchContracts7.Sql.RequestValues.GetQuery,
-        _ request: ElasticElasticsearchContracts7.Sql.RequestValues.Get
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Sql.Reply.Get {
-        try await self.contract.sql.get(query, request)
+extension Elastic.Elasticsearch.Path.Streams.Item {
+    public func disable(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.streams.disable(name: self.name, ElasticElasticsearchContracts7.Streams.Request.DisableQuery(masterTimeout: masterTimeout, timeout: timeout))
     }
 
-    public func callAsFunction(
-        _ query: ElasticElasticsearchContracts7.Sql.RequestValues.CallAsFunctionQuery,
-        _ request: ElasticElasticsearchContracts7.Sql.RequestValues.CallAsFunction
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Sql.Reply.CallAsFunction {
-        try await self.contract.sql(query, request)
+    public func enable(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.streams.enable(name: self.name, ElasticElasticsearchContracts7.Streams.Request.EnableQuery(masterTimeout: masterTimeout, timeout: timeout))
     }
 }

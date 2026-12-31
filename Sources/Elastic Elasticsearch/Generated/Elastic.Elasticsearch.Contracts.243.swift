@@ -1,32 +1,20 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_2
-public import Elastic_Elasticsearch_Types_4
+import Elastic_Elasticsearch_Contracts_1
+public import Elastic_Elasticsearch_Types_1
 
-extension Elastic.Elasticsearch.Path {
-    public struct Rule: Sendable {
+extension Elastic.Elasticsearch.Path.Item.Ccr {
+    public struct Unfollow: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let setId: String
-        package let ruleId: String
+        package let index: String
     }
 }
 
-extension Elastic.Elasticsearch.Path {
-    public func rule(_ setId: String, _ ruleId: String) -> Elastic.Elasticsearch.Path.Rule { .init(contract: contract, setId: setId, ruleId: ruleId) }
+extension Elastic.Elasticsearch.Path.Item.Ccr {
+    public var unfollow: Elastic.Elasticsearch.Path.Item.Ccr.Unfollow { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.Rule {
-    public func get() async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.SynonymsSynonymRuleRead { try await self.contract.synonyms.get(setId: self.setId, ruleId: self.ruleId) }
-
-    public func replace(
-        _ query: ElasticElasticsearchContracts7.Synonyms.Request.ReplaceSetIdQuery,
-        _ request: ElasticElasticsearchContracts7.Synonyms.Request.ReplaceSetId
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.SynonymsSynonymsUpdateResult {
-        try await self.contract.synonyms.replace(setId: self.setId, ruleId: self.ruleId, query, request)
-    }
-
-    public func delete(refresh: Bool? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.SynonymsSynonymsUpdateResult {
-        try await self.contract.synonyms.delete(setId: self.setId, ruleId: self.ruleId, ElasticElasticsearchContracts7.Synonyms.Request.DeleteSetIdQuery(refresh: refresh))
+extension Elastic.Elasticsearch.Path.Item.Ccr.Unfollow {
+    public func callAsFunction(masterTimeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.ccr.unfollow(index: self.index, ElasticElasticsearchContracts1.Ccr.Unfollow.RequestValues.CallAsFunctionQuery(masterTimeout: masterTimeout))
     }
 }

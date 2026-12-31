@@ -4,11 +4,13 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AggregationsBucketCorrelationFunctionCountCorrelation: Hashable, Sendable, JSON.Coded {
-        public var indicator: Elastic.Elasticsearch.AggregationsBucketCorrelationFunctionCountCorrelationIndicator
+    public struct XpackInfoNativeCodeInformation: Hashable, Sendable, JSON.Coded {
+        public var buildHash: String
+        public var version: String
 
-        public init(indicator: Elastic.Elasticsearch.AggregationsBucketCorrelationFunctionCountCorrelationIndicator) {
-            self.indicator = indicator
+        public init(buildHash: String, version: String) {
+            self.buildHash = buildHash
+            self.version = version
         }
     }
 }

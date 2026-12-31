@@ -4,6 +4,7 @@ public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_2
 public import Elastic_Elasticsearch_Types_3
 public import Elastic_Elasticsearch_Types_4
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -427,6 +428,7 @@ extension ElasticElasticsearchContracts8.Transform.Reply {
         @Named("_meta")
         public var meta: [String: JSON]?
 
+        @inline(never)
         public init(
             createTime: Int64,
             dest: Elastic.Elasticsearch.TransformDestination,

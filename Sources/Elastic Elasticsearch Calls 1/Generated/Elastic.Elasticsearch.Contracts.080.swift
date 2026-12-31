@@ -1,6 +1,7 @@
 public import Elastic_Elasticsearch_Contracts_1
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_6
+public import JSON
 
 extension Elastic.Elasticsearch.Path.ComponentTemplate {
     public struct Item: Sendable {
@@ -34,17 +35,35 @@ extension Elastic.Elasticsearch.Path.ComponentTemplate.Item {
     }
 
     public func post(
-        _ query: ElasticElasticsearchContracts1.ComponentTemplate.Request.PostQuery,
-        _ request: ElasticElasticsearchContracts1.ComponentTemplate.Request.Post
+        template: Elastic.Elasticsearch.IndicesPutIndexTemplateIndexTemplateMapping,
+        create: Bool? = nil,
+        cause: String? = nil,
+        masterTimeout: String? = nil,
+        version: Int64? = nil,
+        meta: [String: JSON]? = nil,
+        deprecated: Bool? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.componentTemplate.post(name: self.name, query, request)
+        try await self.contract.componentTemplate.post(
+            name: self.name,
+            ElasticElasticsearchContracts1.ComponentTemplate.Request.PostQuery(create: create, cause: cause, masterTimeout: masterTimeout),
+            ElasticElasticsearchContracts1.ComponentTemplate.Request.Post(template: template, version: version, meta: meta, deprecated: deprecated)
+        )
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts1.ComponentTemplate.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts1.ComponentTemplate.Request.Replace
+        template: Elastic.Elasticsearch.IndicesPutIndexTemplateIndexTemplateMapping,
+        create: Bool? = nil,
+        cause: String? = nil,
+        masterTimeout: String? = nil,
+        version: Int64? = nil,
+        meta: [String: JSON]? = nil,
+        deprecated: Bool? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.componentTemplate.replace(name: self.name, query, request)
+        try await self.contract.componentTemplate.replace(
+            name: self.name,
+            ElasticElasticsearchContracts1.ComponentTemplate.Request.ReplaceQuery(create: create, cause: cause, masterTimeout: masterTimeout),
+            ElasticElasticsearchContracts1.ComponentTemplate.Request.Replace(template: template, version: version, meta: meta, deprecated: deprecated)
+        )
     }
 
     public func delete(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {

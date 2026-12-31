@@ -1,25 +1,20 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_2
+public import Elastic_Elasticsearch_Types_4
 
-extension Elastic.Elasticsearch.Path.Watcher.WatchStep {
-    public struct Action: Sendable {
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public struct Features: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let watchId: String
-        package let actionId: String
+        package let connectorId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.WatchStep {
-    public func action(_ actionId: String) -> Elastic.Elasticsearch.Path.Watcher.WatchStep.Action { .init(contract: contract, watchId: watchId, actionId: actionId) }
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public var features: Elastic.Elasticsearch.Path.ConnectorStep.Features { .init(contract: contract, connectorId: connectorId) }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.WatchStep.Action {
-    public func callAsFunction() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Ack.Reply.CallAsFunctionWatchIdActionId {
-        try await self.contract.watcher.watch.ack(watchId: self.watchId, actionId: self.actionId)
-    }
-
-    public func put() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Ack.Reply.PutWatchIdActionId {
-        try await self.contract.watcher.watch.ack.put(watchId: self.watchId, actionId: self.actionId)
+extension Elastic.Elasticsearch.Path.ConnectorStep.Features {
+    public func replace(features: Elastic.Elasticsearch.ConnectorConnectorFeatures) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Features.Reply.Replace {
+        try await self.contract.connector.features.replace(connectorId: self.connectorId, ElasticElasticsearchContracts2.Connector.Features.Request.Replace(features: features))
     }
 }

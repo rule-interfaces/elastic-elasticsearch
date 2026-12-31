@@ -3,28 +3,19 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ConnectorRegexValidation: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.ConnectorRegexValidation.TypeValue
-        public var constraint: String
+    public struct ConnectorCustomSchedulingConfigurationOverrides: Hashable, Sendable, JSON.Coded {
+        public var maxCrawlDepth: Int64?
+        public var sitemapDiscoveryDisabled: Bool?
+        public var domainAllowlist: [String]?
+        public var sitemapUrls: [String]?
+        public var seedUrls: [String]?
 
-        public init(constraint: String) {
-            self.constraint = constraint
-            self.type = .regex
+        public init(maxCrawlDepth: Int64? = nil, sitemapDiscoveryDisabled: Bool? = nil, domainAllowlist: [String]? = nil, sitemapUrls: [String]? = nil, seedUrls: [String]? = nil) {
+            self.maxCrawlDepth = maxCrawlDepth
+            self.sitemapDiscoveryDisabled = sitemapDiscoveryDisabled
+            self.domainAllowlist = domainAllowlist
+            self.sitemapUrls = sitemapUrls
+            self.seedUrls = seedUrls
         }
-
-        private init(type: Elastic.Elasticsearch.ConnectorRegexValidation.TypeValue, constraint: String) {
-            self.type = type
-            self.constraint = constraint
-        }
-    }
-}
-
-extension Elastic.Elasticsearch.ConnectorRegexValidation.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Elastic.Elasticsearch.ConnectorRegexValidation {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case regex
     }
 }

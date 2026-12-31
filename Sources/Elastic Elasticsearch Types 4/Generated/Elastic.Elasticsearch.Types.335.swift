@@ -5,73 +5,51 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NodesInfoNodeJvmInfo: Hashable, Sendable, JSON.Coded {
-        public var gcCollectors: [String]
-        public var mem: Elastic.Elasticsearch.NodesInfoNodeInfoJvmMemory
-        public var memoryPools: [String]
-        public var pid: Int64
-        public var startTimeInMillis: Int64
-        public var version: String
-        public var vmName: String
-        public var vmVendor: String
-        public var vmVersion: String
-        public var usingBundledJdk: Bool
-        public var inputArguments: [String]
-        public var usingCompressedOrdinaryObjectPointers: Elastic.Elasticsearch.NodesInfoNodeJvmInfo.UsingCompressedOrdinaryObjectPointers?
+    public struct SnapshotSnapshotShardsStatus: Hashable, Sendable, JSON.Coded {
+        public var stage: Elastic.Elasticsearch.SnapshotSnapshotShardsStatus.Stage
+        public var stats: Elastic.Elasticsearch.SnapshotShardsStatsSummary
 
-        public init(
-            gcCollectors: [String],
-            mem: Elastic.Elasticsearch.NodesInfoNodeInfoJvmMemory,
-            memoryPools: [String],
-            pid: Int64,
-            startTimeInMillis: Int64,
-            version: String,
-            vmName: String,
-            vmVendor: String,
-            vmVersion: String,
-            usingBundledJdk: Bool,
-            inputArguments: [String],
-            usingCompressedOrdinaryObjectPointers: Elastic.Elasticsearch.NodesInfoNodeJvmInfo.UsingCompressedOrdinaryObjectPointers? = nil
-        ) {
-            self.gcCollectors = gcCollectors
-            self.mem = mem
-            self.memoryPools = memoryPools
-            self.pid = pid
-            self.startTimeInMillis = startTimeInMillis
-            self.version = version
-            self.vmName = vmName
-            self.vmVendor = vmVendor
-            self.vmVersion = vmVersion
-            self.usingBundledJdk = usingBundledJdk
-            self.inputArguments = inputArguments
-            self.usingCompressedOrdinaryObjectPointers = usingCompressedOrdinaryObjectPointers
+        public init(stage: Elastic.Elasticsearch.SnapshotSnapshotShardsStatus.Stage, stats: Elastic.Elasticsearch.SnapshotShardsStatsSummary) {
+            self.stage = stage
+            self.stats = stats
         }
     }
 }
 
-extension Elastic.Elasticsearch.NodesInfoNodeJvmInfo.UsingCompressedOrdinaryObjectPointers {
-    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .flag(let value): try Bool.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
+extension Elastic.Elasticsearch.SnapshotSnapshotShardsStatus.Stage {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "DONE": .done
+            case "FAILURE": .failure
+            case "FINALIZE": .finalize
+            case "INIT": .`init`
+            case "STARTED": .started
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .done: "DONE"
+        case .failure: "FAILURE"
+        case .finalize: "FINALIZE"
+        case .`init`: "INIT"
+        case .started: "STARTED"
+        case .other(let value): value
+        }
     }
 }
 
-extension Elastic.Elasticsearch.NodesInfoNodeJvmInfo {
-    public enum UsingCompressedOrdinaryObjectPointers: Hashable, Sendable, JSON.Coded {
-        indirect case flag(Bool)
-        indirect case text(String)
-        case other(JSON)
+extension Elastic.Elasticsearch.SnapshotSnapshotShardsStatus {
+    public enum Stage: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case done
+        case failure
+        case finalize
+        case `init`
+        case started
+        case other(String)
     }
 }

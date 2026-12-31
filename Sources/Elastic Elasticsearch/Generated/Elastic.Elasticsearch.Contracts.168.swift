@@ -1,29 +1,24 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
 
-extension Elastic.Elasticsearch.Path.Watcher.Watch {
-    public struct Execute: Sendable {
+extension Elastic.Elasticsearch.Path.Watcher.WatchStep {
+    public struct Action: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let watchId: String
+        package let actionId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.Watch {
-    public var execute: Elastic.Elasticsearch.Path.Watcher.Watch.Execute { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Watcher.WatchStep {
+    public func action(_ actionId: String) -> Elastic.Elasticsearch.Path.Watcher.WatchStep.Action { .init(contract: contract, watchId: watchId, actionId: actionId) }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.Watch.Execute {
-    public func callAsFunction(
-        _ query: ElasticElasticsearchContracts8.Watcher.Watch.Execute.RequestValues.CallAsFunctionQuery2,
-        _ request: ElasticElasticsearchContracts8.Watcher.Watch.Execute.RequestValues.CallAsFunctionQuery
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Execute.Reply.CallAsFunctionQuery {
-        try await self.contract.watcher.watch.execute(query, request)
+extension Elastic.Elasticsearch.Path.Watcher.WatchStep.Action {
+    public func callAsFunction() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Ack.Reply.CallAsFunctionWatchIdActionId {
+        try await self.contract.watcher.watch.ack(watchId: self.watchId, actionId: self.actionId)
     }
 
-    public func put(
-        _ query: ElasticElasticsearchContracts8.Watcher.Watch.Execute.RequestValues.PutQuery2,
-        _ request: ElasticElasticsearchContracts8.Watcher.Watch.Execute.RequestValues.PutQuery
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Execute.Reply.PutQuery {
-        try await self.contract.watcher.watch.execute.put(query, request)
+    public func put() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Ack.Reply.PutWatchIdActionId {
+        try await self.contract.watcher.watch.ack.put(watchId: self.watchId, actionId: self.actionId)
     }
 }

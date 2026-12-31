@@ -11,6 +11,7 @@ extension Elastic.Elasticsearch {
         public var hot: Elastic.Elasticsearch.IlmPhase?
         public var warm: Elastic.Elasticsearch.IlmPhase?
 
+        @inline(never)
         public init(
             cold: Elastic.Elasticsearch.IlmPhase? = nil,
             delete: Elastic.Elasticsearch.IlmPhase? = nil,

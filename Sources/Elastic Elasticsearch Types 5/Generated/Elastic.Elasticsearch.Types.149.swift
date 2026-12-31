@@ -36,6 +36,7 @@ extension Elastic.Elasticsearch {
         public var phaseExecution: Elastic.Elasticsearch.IlmExplainLifecycleLifecycleExplainPhaseExecution?
         public var timeSinceIndexCreation: Elastic.Elasticsearch.Duration?
 
+        @inline(never)
         public init(
             index: String,
             skip: Bool,

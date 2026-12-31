@@ -1,6 +1,7 @@
 import Coder_Macros
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -88,6 +89,7 @@ extension ElasticElasticsearchContracts3.IndexTemplate.Simulate.RequestValues {
         public var ignoreMissingComponentTemplates: [String]?
         public var deprecated: Bool?
 
+        @inline(never)
         public init(
             allowAutoCreate: Bool? = nil,
             indexPatterns: Elastic.Elasticsearch.Indices? = nil,
@@ -146,6 +148,7 @@ extension ElasticElasticsearchContracts3.IndexTemplate.Simulate.RequestValues {
         public var ignoreMissingComponentTemplates: [String]?
         public var deprecated: Bool?
 
+        @inline(never)
         public init(
             allowAutoCreate: Bool? = nil,
             indexPatterns: Elastic.Elasticsearch.Indices? = nil,
@@ -182,6 +185,7 @@ extension ElasticElasticsearchContracts3.IndexTemplate.Simulate.Reply {
         public var template: Elastic.Elasticsearch.IndicesSimulateTemplateTemplate
         public var overlapping: [Elastic.Elasticsearch.IndicesSimulateTemplateOverlapping]?
 
+        @inline(never)
         public init(template: Elastic.Elasticsearch.IndicesSimulateTemplateTemplate, overlapping: [Elastic.Elasticsearch.IndicesSimulateTemplateOverlapping]? = nil) {
             self.template = template
             self.overlapping = overlapping
@@ -195,6 +199,7 @@ extension ElasticElasticsearchContracts3.IndexTemplate.Simulate.Reply {
         public var template: Elastic.Elasticsearch.IndicesSimulateTemplateTemplate
         public var overlapping: [Elastic.Elasticsearch.IndicesSimulateTemplateOverlapping]?
 
+        @inline(never)
         public init(template: Elastic.Elasticsearch.IndicesSimulateTemplateTemplate, overlapping: [Elastic.Elasticsearch.IndicesSimulateTemplateOverlapping]? = nil) {
             self.template = template
             self.overlapping = overlapping

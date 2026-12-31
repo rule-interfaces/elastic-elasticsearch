@@ -5,8 +5,8 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisFrenchAnalyzer: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisFrenchAnalyzer.TypeValue
+    public struct AnalysisGalicianAnalyzer: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisGalicianAnalyzer.TypeValue
         public var stopwords: Elastic.Elasticsearch.AnalysisStopWords?
         public var stopwordsPath: String?
         public var stopwordsCase: Bool?
@@ -17,11 +17,11 @@ extension Elastic.Elasticsearch {
             self.stopwordsPath = stopwordsPath
             self.stopwordsCase = stopwordsCase
             self.stemExclusion = stemExclusion
-            self.type = .french
+            self.type = .galician
         }
 
         private init(
-            type: Elastic.Elasticsearch.AnalysisFrenchAnalyzer.TypeValue,
+            type: Elastic.Elasticsearch.AnalysisGalicianAnalyzer.TypeValue,
             stopwords: Elastic.Elasticsearch.AnalysisStopWords?,
             stopwordsPath: String?,
             stopwordsCase: Bool?,
@@ -36,12 +36,12 @@ extension Elastic.Elasticsearch {
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisFrenchAnalyzer.TypeValue {
+extension Elastic.Elasticsearch.AnalysisGalicianAnalyzer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisFrenchAnalyzer {
+extension Elastic.Elasticsearch.AnalysisGalicianAnalyzer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case french
+        case galician
     }
 }

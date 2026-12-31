@@ -3,66 +3,80 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InferenceDecisionChoiceDecisionQuestion: Hashable, Sendable, JSON.Coded {
-        public var instructions: String
-        public let type: Elastic.Elasticsearch.InferenceDecisionChoiceDecisionQuestion.TypeValue
-        public var choices: [String: Elastic.Elasticsearch.InferenceDecisionChoiceDecisionQuestion.Choices]
+    public struct InferenceDocumentExtractionDocumentExtractionContentObjectItem: Hashable, Sendable, JSON.Coded {
+        public var type: Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem.TypeValue
+        public var value: String
+        public var format: Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem.Format?
 
-        public init(instructions: String, choices: [String: Elastic.Elasticsearch.InferenceDecisionChoiceDecisionQuestion.Choices]) {
-            self.instructions = instructions
-            self.choices = choices
-            self.type = .choice
-        }
-
-        private init(
-            instructions: String,
-            type: Elastic.Elasticsearch.InferenceDecisionChoiceDecisionQuestion.TypeValue,
-            choices: [String: Elastic.Elasticsearch.InferenceDecisionChoiceDecisionQuestion.Choices]
+        public init(
+            type: Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem.TypeValue,
+            value: String,
+            format: Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem.Format? = nil
         ) {
-            self.instructions = instructions
             self.type = type
-            self.choices = choices
+            self.value = value
+            self.format = format
         }
     }
 }
 
-extension Elastic.Elasticsearch.InferenceDecisionChoiceDecisionQuestion.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Elastic.Elasticsearch.InferenceDecisionChoiceDecisionQuestion.Choices {
-    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString {
-                    do throws(JSON.Error) {
-                        return .text(try String.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isString { return .text2(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .text2(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
+extension Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "image": .image
+            case "pdf": .pdf
+            case "html": .html
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .image: "image"
+        case .pdf: "pdf"
+        case .html: "html"
+        case .other(let value): value
+        }
     }
 }
 
-extension Elastic.Elasticsearch.InferenceDecisionChoiceDecisionQuestion {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case choice
+extension Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem.Format {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "base64": .base64
+            case "url": .url
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .base64: "base64"
+        case .url: "url"
+        case .other(let value): value
+        }
     }
 }
 
-extension Elastic.Elasticsearch.InferenceDecisionChoiceDecisionQuestion {
-    public enum Choices: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case text2(String)
-        case other(JSON)
+extension Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case image
+        case pdf
+        case html
+        case other(String)
+    }
+}
+
+extension Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem {
+    public enum Format: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case base64
+        case url
+        case other(String)
     }
 }

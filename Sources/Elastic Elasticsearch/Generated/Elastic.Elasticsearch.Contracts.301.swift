@@ -1,47 +1,92 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_3
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_2
+public import Elastic_Elasticsearch_Types_5
 
-extension Elastic.Elasticsearch.Path.Item {
-    public struct Settings: Sendable {
+extension Elastic.Elasticsearch.Path.Item.Validate {
+    public struct Query: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let index: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Item {
-    public var settings: Elastic.Elasticsearch.Path.Item.Settings { .init(contract: contract, index: index) }
+extension Elastic.Elasticsearch.Path.Item.Validate {
+    public var query: Elastic.Elasticsearch.Path.Item.Validate.Query { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.Item.Settings {
+extension Elastic.Elasticsearch.Path.Item.Validate.Query {
     public func get(
         allowNoIndices: Bool? = nil,
+        allShards: Bool? = nil,
+        analyzer: String? = nil,
+        analyzeWildcard: Bool? = nil,
+        defaultOperator: ElasticElasticsearchContracts3.Validate.Query.RequestValues.GetIndexQuery.DefaultOperator? = nil,
+        df: String? = nil,
         expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
-        flatSettings: Bool? = nil,
+        explain: Bool? = nil,
         ignoreUnavailable: Bool? = nil,
-        includeDefaults: Bool? = nil,
-        local: Bool? = nil,
-        masterTimeout: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> [String: Elastic.Elasticsearch.IndicesIndexState] {
-        try await self.contract.settings.get(
+        lenient: Bool? = nil,
+        rewrite: Bool? = nil,
+        q: String? = nil,
+        routing: Elastic.Elasticsearch.TypesRoutingForm? = nil,
+        query: Elastic.Elasticsearch.Indirect<Elastic.Elasticsearch.QueryDslQueryContainer>? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts3.Validate.Query.Reply.GetIndex {
+        try await self.contract.validate.query.get(
             index: self.index,
-            ElasticElasticsearchContracts3.Settings.Request.GetIndexQuery(
+            ElasticElasticsearchContracts3.Validate.Query.RequestValues.GetIndexQuery(
                 allowNoIndices: allowNoIndices,
+                allShards: allShards,
+                analyzer: analyzer,
+                analyzeWildcard: analyzeWildcard,
+                defaultOperator: defaultOperator,
+                df: df,
                 expandWildcards: expandWildcards,
-                flatSettings: flatSettings,
+                explain: explain,
                 ignoreUnavailable: ignoreUnavailable,
-                includeDefaults: includeDefaults,
-                local: local,
-                masterTimeout: masterTimeout
-            )
+                lenient: lenient,
+                rewrite: rewrite,
+                q: q,
+                routing: routing
+            ),
+            ElasticElasticsearchContracts3.Validate.Query.RequestValues.GetIndex(query: query)
         )
     }
 
-    public func replace(
-        _ query: ElasticElasticsearchContracts3.Settings.Request.ReplaceIndexQuery,
-        _ request: ElasticElasticsearchContracts3.Settings.Request.ReplaceIndex
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.settings.replace(index: self.index, query, request)
+    public func callAsFunction(
+        allowNoIndices: Bool? = nil,
+        allShards: Bool? = nil,
+        analyzer: String? = nil,
+        analyzeWildcard: Bool? = nil,
+        defaultOperator: ElasticElasticsearchContracts3.Validate.Query.RequestValues.CallAsFunctionIndexQuery.DefaultOperator? = nil,
+        df: String? = nil,
+        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
+        explain: Bool? = nil,
+        ignoreUnavailable: Bool? = nil,
+        lenient: Bool? = nil,
+        rewrite: Bool? = nil,
+        q: String? = nil,
+        routing: Elastic.Elasticsearch.TypesRoutingForm? = nil,
+        query: Elastic.Elasticsearch.Indirect<Elastic.Elasticsearch.QueryDslQueryContainer>? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts3.Validate.Query.Reply.CallAsFunctionIndex {
+        try await self.contract.validate.query(
+            index: self.index,
+            ElasticElasticsearchContracts3.Validate.Query.RequestValues.CallAsFunctionIndexQuery(
+                allowNoIndices: allowNoIndices,
+                allShards: allShards,
+                analyzer: analyzer,
+                analyzeWildcard: analyzeWildcard,
+                defaultOperator: defaultOperator,
+                df: df,
+                expandWildcards: expandWildcards,
+                explain: explain,
+                ignoreUnavailable: ignoreUnavailable,
+                lenient: lenient,
+                rewrite: rewrite,
+                q: q,
+                routing: routing
+            ),
+            ElasticElasticsearchContracts3.Validate.Query.RequestValues.CallAsFunctionIndex(query: query)
+        )
     }
 }

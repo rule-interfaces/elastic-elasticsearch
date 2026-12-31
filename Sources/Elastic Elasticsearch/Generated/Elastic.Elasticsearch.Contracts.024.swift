@@ -1,40 +1,35 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_5
+public import JSON
 
-extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1 {
-    public struct Query: Sendable {
+extension Elastic.Elasticsearch.Path.Render.Template {
+    public struct Item: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let index: String
+        package let id: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1 {
-    public var query: Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Query { .init(contract: contract, index: index) }
+extension Elastic.Elasticsearch.Path.Render.Template {
+    public func callAsFunction(_ id: String) -> Elastic.Elasticsearch.Path.Render.Template.Item { .init(contract: contract, id: id) }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Query {
+extension Elastic.Elasticsearch.Path.Render.Template.Item {
     public func get(
-        query: String,
-        time: String? = nil,
-        limit: Int64? = nil,
-        timeout: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Prometheus.Api.V1.Query.Reply.GetIndex {
-        try await self.contract.prometheus.api.v1.query.get(
-            index: self.index,
-            ElasticElasticsearchContracts6.Prometheus.Api.V1.Query.RequestValues.GetIndexQuery(query: query, time: time, limit: limit, timeout: timeout)
-        )
+        id: String? = nil,
+        file: String? = nil,
+        params: [String: JSON]? = nil,
+        source: Elastic.Elasticsearch.ScriptSource? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Render.Template.Reply.GetId {
+        try await self.contract.render.template.get(id: self.id, ElasticElasticsearchContracts6.Render.Template.RequestValues.GetId(id: id, file: file, params: params, source: source))
     }
 
     public func callAsFunction(
-        query: String,
-        time: String? = nil,
-        limit: Int64? = nil,
-        timeout: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Prometheus.Api.V1.Query.Reply.CallAsFunctionIndex {
-        try await self.contract.prometheus.api.v1.query(
-            index: self.index,
-            ElasticElasticsearchContracts6.Prometheus.Api.V1.Query.RequestValues.CallAsFunctionIndexQuery(query: query, time: time, limit: limit, timeout: timeout)
-        )
+        id: String? = nil,
+        file: String? = nil,
+        params: [String: JSON]? = nil,
+        source: Elastic.Elasticsearch.ScriptSource? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Render.Template.Reply.CallAsFunctionId {
+        try await self.contract.render.template(id: self.id, ElasticElasticsearchContracts6.Render.Template.RequestValues.CallAsFunctionId(id: id, file: file, params: params, source: source))
     }
 }

@@ -5,28 +5,31 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InferenceChatCompletionMessage: Hashable, Sendable, JSON.Coded {
-        public var content: String?
-        public var refusal: String?
-        public var role: String?
-        public var reasoning: String?
-        public var toolCalls: [Elastic.Elasticsearch.InferenceChatCompletionToolCall]?
-        public var reasoningDetails: [Elastic.Elasticsearch.InferenceReasoningDetail]?
+    public struct InferenceDecisionScoreDecisionQuestion: Hashable, Sendable, JSON.Coded {
+        public var instructions: String
+        public let type: Elastic.Elasticsearch.InferenceDecisionScoreDecisionQuestion.TypeValue
+        public var levels: [Elastic.Elasticsearch.InferenceDecisionDecisionScoreLevel]
 
-        public init(
-            content: String? = nil,
-            refusal: String? = nil,
-            role: String? = nil,
-            reasoning: String? = nil,
-            toolCalls: [Elastic.Elasticsearch.InferenceChatCompletionToolCall]? = nil,
-            reasoningDetails: [Elastic.Elasticsearch.InferenceReasoningDetail]? = nil
-        ) {
-            self.content = content
-            self.refusal = refusal
-            self.role = role
-            self.reasoning = reasoning
-            self.toolCalls = toolCalls
-            self.reasoningDetails = reasoningDetails
+        public init(instructions: String, levels: [Elastic.Elasticsearch.InferenceDecisionDecisionScoreLevel]) {
+            self.instructions = instructions
+            self.levels = levels
+            self.type = .score
         }
+
+        private init(instructions: String, type: Elastic.Elasticsearch.InferenceDecisionScoreDecisionQuestion.TypeValue, levels: [Elastic.Elasticsearch.InferenceDecisionDecisionScoreLevel]) {
+            self.instructions = instructions
+            self.type = type
+            self.levels = levels
+        }
+    }
+}
+
+extension Elastic.Elasticsearch.InferenceDecisionScoreDecisionQuestion.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Elastic.Elasticsearch.InferenceDecisionScoreDecisionQuestion {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case score
     }
 }

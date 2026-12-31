@@ -1,20 +1,38 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_4
+public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_3
 
-extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public struct Native: Sendable {
+extension Elastic.Elasticsearch.Path {
+    public struct AmazonbedrockInference: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let connectorId: String
+        package let taskType: String
+        package let amazonbedrockInferenceId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public var native: Elastic.Elasticsearch.Path.ConnectorStep.Native { .init(contract: contract, connectorId: connectorId) }
+extension Elastic.Elasticsearch.Path {
+    public func amazonbedrockInference(_ taskType: String, _ amazonbedrockInferenceId: String) -> Elastic.Elasticsearch.Path.AmazonbedrockInference {
+        .init(contract: contract, taskType: taskType, amazonbedrockInferenceId: amazonbedrockInferenceId)
+    }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep.Native {
-    public func replace(isNative: Bool) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Native.Reply.Replace {
-        try await self.contract.connector.native.replace(connectorId: self.connectorId, ElasticElasticsearchContracts2.Connector.Native.Request.Replace(isNative: isNative))
+extension Elastic.Elasticsearch.Path.AmazonbedrockInference {
+    public func replace(
+        serviceSettings: Elastic.Elasticsearch.InferenceAmazonBedrockServiceSettings,
+        timeout: String? = nil,
+        chunkingSettings: Elastic.Elasticsearch.InferenceInferenceChunkingSettings? = nil,
+        taskSettings: Elastic.Elasticsearch.InferenceAmazonBedrockTaskSettings? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceInferenceEndpointInfoAmazonBedrock {
+        try await self.contract.inference.replace(
+            taskType: self.taskType,
+            amazonbedrockInferenceId: self.amazonbedrockInferenceId,
+            ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeAmazonbedrockInferenceIdQuery(timeout: timeout),
+            ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeAmazonbedrockInferenceId(
+                serviceSettings: serviceSettings,
+                chunkingSettings: chunkingSettings,
+                taskSettings: taskSettings
+            )
+        )
     }
 }

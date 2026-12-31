@@ -1,29 +1,21 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_3
-public import Elastic_Elasticsearch_Types_4
 
 extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public struct Filtering: Sendable {
+    public struct Status: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let connectorId: String
     }
 }
 
 extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public var filtering: Elastic.Elasticsearch.Path.ConnectorStep.Filtering { .init(contract: contract, connectorId: connectorId) }
+    public var status: Elastic.Elasticsearch.Path.ConnectorStep.Status { .init(contract: contract, connectorId: connectorId) }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep.Filtering {
+extension Elastic.Elasticsearch.Path.ConnectorStep.Status {
     public func replace(
-        filtering: [Elastic.Elasticsearch.ConnectorFilteringConfig]? = nil,
-        rules: [Elastic.Elasticsearch.ConnectorFilteringRule]? = nil,
-        advancedSnippet: Elastic.Elasticsearch.ConnectorFilteringAdvancedSnippet? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Filtering.Reply.Replace {
-        try await self.contract.connector.filtering.replace(
-            connectorId: self.connectorId,
-            ElasticElasticsearchContracts2.Connector.Filtering.Request.Replace(filtering: filtering, rules: rules, advancedSnippet: advancedSnippet)
-        )
+        status: ElasticElasticsearchContracts2.Connector.Status.Request.Replace.Status
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Status.Reply.Replace {
+        try await self.contract.connector.status.replace(connectorId: self.connectorId, ElasticElasticsearchContracts2.Connector.Status.Request.Replace(status: status))
     }
 }

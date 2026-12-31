@@ -4,6 +4,7 @@ public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_2
 public import Elastic_Elasticsearch_Types_4
 public import Elastic_Elasticsearch_Types_5
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -389,6 +390,7 @@ extension ElasticElasticsearchContracts1.Search.Template.Reply {
         public var suggest: [String: [Elastic.Elasticsearch.SearchSuggest]]?
         public var terminatedEarly: Bool?
 
+        @inline(never)
         public init(
             took: Int64,
             timedOut: Bool,
@@ -444,6 +446,7 @@ extension ElasticElasticsearchContracts1.Search.Template.Reply {
         public var suggest: [String: [Elastic.Elasticsearch.SearchSuggest]]?
         public var terminatedEarly: Bool?
 
+        @inline(never)
         public init(
             took: Int64,
             timedOut: Bool,
@@ -499,6 +502,7 @@ extension ElasticElasticsearchContracts1.Search.Template.Reply {
         public var suggest: [String: [Elastic.Elasticsearch.SearchSuggest]]?
         public var terminatedEarly: Bool?
 
+        @inline(never)
         public init(
             took: Int64,
             timedOut: Bool,
@@ -554,6 +558,7 @@ extension ElasticElasticsearchContracts1.Search.Template.Reply {
         public var suggest: [String: [Elastic.Elasticsearch.SearchSuggest]]?
         public var terminatedEarly: Bool?
 
+        @inline(never)
         public init(
             took: Int64,
             timedOut: Bool,

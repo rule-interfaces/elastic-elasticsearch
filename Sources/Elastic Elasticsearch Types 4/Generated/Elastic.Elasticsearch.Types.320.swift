@@ -1,53 +1,33 @@
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_3
 public import JSON
-public import JSON_Macros
 
 extension Elastic.Elasticsearch {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct IndicesSegmentsSegment: Hashable, Sendable, JSON.Coded {
-        public var committed: Bool
-        public var deletedDocs: Int64
-        public var generation: Int64
-        public var search: Bool
-        public var sizeInBytes: Double
-        public var numDocs: Int64
-        public var attributes: [String: String]?
-        public var compound: Bool?
-        public var mergeId: String?
-        public var sort: [Elastic.Elasticsearch.IndicesSegmentsSegmentSort]?
-        public var size: Elastic.Elasticsearch.ByteSize?
-        public var version: String?
-        public var autoCalibration: [String: Elastic.Elasticsearch.IndicesSegmentsOsqSegmentAutoCalibration]?
+    public enum InferenceContentObject: Hashable, Sendable, JSON.Coded {
+        indirect case inferenceTextContent(Elastic.Elasticsearch.InferenceTextContent)
+        indirect case inferenceImageUrlContent(Elastic.Elasticsearch.InferenceImageUrlContent)
+        indirect case inferenceFileContentPart(Elastic.Elasticsearch.InferenceFileContentPart)
+        case other(JSON)
+    }
+}
 
-        public init(
-            committed: Bool,
-            deletedDocs: Int64,
-            generation: Int64,
-            search: Bool,
-            sizeInBytes: Double,
-            numDocs: Int64,
-            attributes: [String: String]? = nil,
-            compound: Bool? = nil,
-            mergeId: String? = nil,
-            sort: [Elastic.Elasticsearch.IndicesSegmentsSegmentSort]? = nil,
-            size: Elastic.Elasticsearch.ByteSize? = nil,
-            version: String? = nil,
-            autoCalibration: [String: Elastic.Elasticsearch.IndicesSegmentsOsqSegmentAutoCalibration]? = nil
-        ) {
-            self.committed = committed
-            self.deletedDocs = deletedDocs
-            self.generation = generation
-            self.search = search
-            self.sizeInBytes = sizeInBytes
-            self.numDocs = numDocs
-            self.attributes = attributes
-            self.compound = compound
-            self.mergeId = mergeId
-            self.sort = sort
-            self.size = size
-            self.version = version
-            self.autoCalibration = autoCalibration
-        }
+extension Elastic.Elasticsearch.InferenceContentObject {
+    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("text") { return .inferenceTextContent(try Elastic.Elasticsearch.InferenceTextContent.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("image_url") { return .inferenceImageUrlContent(try Elastic.Elasticsearch.InferenceImageUrlContent.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("file") { return .inferenceFileContentPart(try Elastic.Elasticsearch.InferenceFileContentPart.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .inferenceTextContent(let value): try Elastic.Elasticsearch.InferenceTextContent.coder.json(value)
+                case .inferenceImageUrlContent(let value): try Elastic.Elasticsearch.InferenceImageUrlContent.coder.json(value)
+                case .inferenceFileContentPart(let value): try Elastic.Elasticsearch.InferenceFileContentPart.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

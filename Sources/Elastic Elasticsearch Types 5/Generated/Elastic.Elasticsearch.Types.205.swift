@@ -36,6 +36,7 @@ extension Elastic.Elasticsearch {
         public var aggregations: [String: Elastic.Elasticsearch.NodesInfoNodeInfoAggregation]?
         public var remoteClusterServer: Elastic.Elasticsearch.NodesInfoRemoveClusterServer?
 
+        @inline(never)
         public init(
             attributes: [String: String],
             buildFlavor: String,

@@ -1,43 +1,30 @@
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_2
 public import JSON
-public import JSON_Macros
 
 extension Elastic.Elasticsearch {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct IndicesDataStreamLifecycleRolloverConditions: Hashable, Sendable, JSON.Coded {
-        public var minAge: Elastic.Elasticsearch.Duration?
-        public var maxAge: String?
-        public var minDocs: Int64?
-        public var maxDocs: Int64?
-        public var minSize: Elastic.Elasticsearch.ByteSize?
-        public var maxSize: Elastic.Elasticsearch.ByteSize?
-        public var minPrimaryShardSize: Elastic.Elasticsearch.ByteSize?
-        public var maxPrimaryShardSize: Elastic.Elasticsearch.ByteSize?
-        public var minPrimaryShardDocs: Int64?
-        public var maxPrimaryShardDocs: Int64?
+    public enum MappingDocValues: Hashable, Sendable, JSON.Coded {
+        indirect case flag(Bool)
+        indirect case mappingDocValuesConfig(Elastic.Elasticsearch.MappingDocValuesConfig)
+        case other(JSON)
+    }
+}
 
-        public init(
-            minAge: Elastic.Elasticsearch.Duration? = nil,
-            maxAge: String? = nil,
-            minDocs: Int64? = nil,
-            maxDocs: Int64? = nil,
-            minSize: Elastic.Elasticsearch.ByteSize? = nil,
-            maxSize: Elastic.Elasticsearch.ByteSize? = nil,
-            minPrimaryShardSize: Elastic.Elasticsearch.ByteSize? = nil,
-            maxPrimaryShardSize: Elastic.Elasticsearch.ByteSize? = nil,
-            minPrimaryShardDocs: Int64? = nil,
-            maxPrimaryShardDocs: Int64? = nil
-        ) {
-            self.minAge = minAge
-            self.maxAge = maxAge
-            self.minDocs = minDocs
-            self.maxDocs = maxDocs
-            self.minSize = minSize
-            self.maxSize = maxSize
-            self.minPrimaryShardSize = minPrimaryShardSize
-            self.maxPrimaryShardSize = maxPrimaryShardSize
-            self.minPrimaryShardDocs = minPrimaryShardDocs
-            self.maxPrimaryShardDocs = maxPrimaryShardDocs
-        }
+extension Elastic.Elasticsearch.MappingDocValues {
+    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                if json.isObject { return .mappingDocValuesConfig(try Elastic.Elasticsearch.MappingDocValuesConfig.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .flag(let value): try Bool.coder.json(value)
+                case .mappingDocValuesConfig(let value): try Elastic.Elasticsearch.MappingDocValuesConfig.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

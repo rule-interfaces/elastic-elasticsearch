@@ -3,15 +3,13 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IndicesStatsShardSequenceNumber: Hashable, Sendable, JSON.Coded {
-        public var globalCheckpoint: Int64
-        public var localCheckpoint: Int64
-        public var maxSeqNo: Int64
+    public struct InferenceToolCallFunction: Hashable, Sendable, JSON.Coded {
+        public var arguments: String
+        public var name: String
 
-        public init(globalCheckpoint: Int64, localCheckpoint: Int64, maxSeqNo: Int64) {
-            self.globalCheckpoint = globalCheckpoint
-            self.localCheckpoint = localCheckpoint
-            self.maxSeqNo = maxSeqNo
+        public init(arguments: String, name: String) {
+            self.arguments = arguments
+            self.name = name
         }
     }
 }

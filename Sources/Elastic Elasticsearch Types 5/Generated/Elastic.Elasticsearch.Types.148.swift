@@ -23,6 +23,7 @@ extension Elastic.Elasticsearch {
         public var mappings: Elastic.Elasticsearch.ClusterStatsFieldTypesMappings?
         public var versions: [Elastic.Elasticsearch.ClusterStatsIndicesVersions]?
 
+        @inline(never)
         public init(
             completion: Elastic.Elasticsearch.CompletionStats,
             count: Int64,

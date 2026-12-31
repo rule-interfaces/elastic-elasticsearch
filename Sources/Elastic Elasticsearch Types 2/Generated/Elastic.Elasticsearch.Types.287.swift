@@ -4,17 +4,13 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MlPutTrainedModelTargetMeanEncodingPreprocessor: Hashable, Sendable, JSON.Coded {
+    public struct MlPutTrainedModelOneHotEncodingPreprocessor: Hashable, Sendable, JSON.Coded {
         public var field: String
-        public var featureName: String
-        public var targetMap: [String: Double]
-        public var defaultValue: Double
+        public var hotMap: [String: String]
 
-        public init(field: String, featureName: String, targetMap: [String: Double], defaultValue: Double) {
+        public init(field: String, hotMap: [String: String]) {
             self.field = field
-            self.featureName = featureName
-            self.targetMap = targetMap
-            self.defaultValue = defaultValue
+            self.hotMap = hotMap
         }
     }
 }

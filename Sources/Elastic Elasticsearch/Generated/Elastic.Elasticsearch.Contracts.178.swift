@@ -1,24 +1,22 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_2
 
-extension Elastic.Elasticsearch.Path.Watcher.WatchStep {
-    public struct Ack: Sendable {
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public struct ApiKeyId: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let watchId: String
+        package let connectorId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.WatchStep {
-    public var ack: Elastic.Elasticsearch.Path.Watcher.WatchStep.Ack { .init(contract: contract, watchId: watchId) }
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public var apiKeyId: Elastic.Elasticsearch.Path.ConnectorStep.ApiKeyId { .init(contract: contract, connectorId: connectorId) }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.WatchStep.Ack {
-    public func callAsFunction() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Ack.Reply.CallAsFunctionWatchId {
-        try await self.contract.watcher.watch.ack(watchId: self.watchId)
-    }
-
-    public func put() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Ack.Reply.PutWatchId {
-        try await self.contract.watcher.watch.ack.put(watchId: self.watchId)
+extension Elastic.Elasticsearch.Path.ConnectorStep.ApiKeyId {
+    public func replace(apiKeyId: String? = nil, apiKeySecretId: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.ApiKeyId.Reply.Replace {
+        try await self.contract.connector.apiKeyId.replace(
+            connectorId: self.connectorId,
+            ElasticElasticsearchContracts2.Connector.ApiKeyId.Request.Replace(apiKeyId: apiKeyId, apiKeySecretId: apiKeySecretId)
+        )
     }
 }

@@ -4,17 +4,13 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MlJobStatistics: Hashable, Sendable, JSON.Coded {
-        public var avg: Double
-        public var max: Double
-        public var min: Double
-        public var total: Double
+    public struct MlTrainedModelInferenceClassImportance: Hashable, Sendable, JSON.Coded {
+        public var className: String
+        public var importance: Double
 
-        public init(avg: Double, max: Double, min: Double, total: Double) {
-            self.avg = avg
-            self.max = max
-            self.min = min
-            self.total = total
+        public init(className: String, importance: Double) {
+            self.className = className
+            self.importance = importance
         }
     }
 }

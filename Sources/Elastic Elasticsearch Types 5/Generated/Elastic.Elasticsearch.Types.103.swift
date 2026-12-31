@@ -45,6 +45,7 @@ extension Elastic.Elasticsearch {
         public var runtimeMappings: [String: Elastic.Elasticsearch.MappingRuntimeField]?
         public var stats: [String]?
 
+        @inline(never)
         public init(
             aggregations: [String: Elastic.Elasticsearch.AggregationsAggregationContainer]? = nil,
             collapse: Elastic.Elasticsearch.SearchFieldCollapse? = nil,

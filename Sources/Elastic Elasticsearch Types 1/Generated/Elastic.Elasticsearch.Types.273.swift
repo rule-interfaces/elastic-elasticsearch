@@ -3,34 +3,31 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisStemmerOverrideTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisStemmerOverrideTokenFilter.TypeValue
+    public struct AnalysisStemmerTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisStemmerTokenFilter.TypeValue
         public var version: String?
-        public var rules: [String]?
-        public var rulesPath: String?
+        public var language: String?
 
-        public init(version: String? = nil, rules: [String]? = nil, rulesPath: String? = nil) {
+        public init(version: String? = nil, language: String? = nil) {
             self.version = version
-            self.rules = rules
-            self.rulesPath = rulesPath
-            self.type = .stemmerOverride
+            self.language = language
+            self.type = .stemmer
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisStemmerOverrideTokenFilter.TypeValue, version: String?, rules: [String]?, rulesPath: String?) {
+        private init(type: Elastic.Elasticsearch.AnalysisStemmerTokenFilter.TypeValue, version: String?, language: String?) {
             self.type = type
             self.version = version
-            self.rules = rules
-            self.rulesPath = rulesPath
+            self.language = language
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisStemmerOverrideTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisStemmerTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisStemmerOverrideTokenFilter {
+extension Elastic.Elasticsearch.AnalysisStemmerTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case stemmerOverride = "stemmer_override"
+        case stemmer
     }
 }

@@ -1,28 +1,19 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_1
 
-extension Elastic.Elasticsearch.Path.SnapshotStep {
-    public struct Status: Sendable {
+extension Elastic.Elasticsearch.Path.Item.Ccr {
+    public struct Stats: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let repository: String
-        package let snapshot: String
+        package let index: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.SnapshotStep {
-    public var status: Elastic.Elasticsearch.Path.SnapshotStep.Status { .init(contract: contract, repository: repository, snapshot: snapshot) }
+extension Elastic.Elasticsearch.Path.Item.Ccr {
+    public var stats: Elastic.Elasticsearch.Path.Item.Ccr.Stats { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.SnapshotStep.Status {
-    public func get(
-        ignoreUnavailable: Bool? = nil,
-        masterTimeout: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Snapshot.Status.Reply.GetRepositorySnapshot {
-        try await self.contract.snapshot.status.get(
-            repository: self.repository,
-            snapshot: self.snapshot,
-            ElasticElasticsearchContracts6.Snapshot.Status.Request.GetRepositorySnapshotQuery(ignoreUnavailable: ignoreUnavailable, masterTimeout: masterTimeout)
-        )
+extension Elastic.Elasticsearch.Path.Item.Ccr.Stats {
+    public func get(timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts1.Ccr.Stats.Reply.GetIndex {
+        try await self.contract.ccr.stats.get(index: self.index, ElasticElasticsearchContracts1.Ccr.Stats.Request.GetIndexQuery(timeout: timeout))
     }
 }

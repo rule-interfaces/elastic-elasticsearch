@@ -1,23 +1,33 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_4
+public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_3
 
-extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public struct Scheduling: Sendable {
+extension Elastic.Elasticsearch.Path {
+    public struct AnthropicInference: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let connectorId: String
+        package let taskType: String
+        package let anthropicInferenceId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public var scheduling: Elastic.Elasticsearch.Path.ConnectorStep.Scheduling { .init(contract: contract, connectorId: connectorId) }
+extension Elastic.Elasticsearch.Path {
+    public func anthropicInference(_ taskType: String, _ anthropicInferenceId: String) -> Elastic.Elasticsearch.Path.AnthropicInference {
+        .init(contract: contract, taskType: taskType, anthropicInferenceId: anthropicInferenceId)
+    }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep.Scheduling {
+extension Elastic.Elasticsearch.Path.AnthropicInference {
     public func replace(
-        scheduling: Elastic.Elasticsearch.ConnectorSchedulingConfiguration
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Scheduling.Reply.Replace {
-        try await self.contract.connector.scheduling.replace(connectorId: self.connectorId, ElasticElasticsearchContracts2.Connector.Scheduling.Request.Replace(scheduling: scheduling))
+        serviceSettings: Elastic.Elasticsearch.InferenceAnthropicServiceSettings,
+        timeout: String? = nil,
+        taskSettings: Elastic.Elasticsearch.InferenceAnthropicTaskSettings? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceInferenceEndpointInfoAnthropic {
+        try await self.contract.inference.replace(
+            taskType: self.taskType,
+            anthropicInferenceId: self.anthropicInferenceId,
+            ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeAnthropicInferenceIdQuery(timeout: timeout),
+            ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeAnthropicInferenceId(serviceSettings: serviceSettings, taskSettings: taskSettings)
+        )
     }
 }

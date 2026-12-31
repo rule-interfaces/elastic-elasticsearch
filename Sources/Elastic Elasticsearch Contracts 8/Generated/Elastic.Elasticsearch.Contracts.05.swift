@@ -1,5 +1,6 @@
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_3
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -127,6 +128,7 @@ extension ElasticElasticsearchContracts8.TextStructure.FindStructure.Reply {
         public var timestampField: String?
         public var shouldTrimFields: Bool?
 
+        @inline(never)
         public init(
             charset: String,
             hasByteOrderMarker: Bool,

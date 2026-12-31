@@ -17,6 +17,7 @@ extension Elastic.Elasticsearch {
         public var clusterStateEncryption: Elastic.Elasticsearch.HealthReportProjectEncryptionKeyIndicator?
         public var dlmFrozenTransitions: Elastic.Elasticsearch.HealthReportDlmFrozenTransitionsIndicator?
 
+        @inline(never)
         public init(
             masterIsStable: Elastic.Elasticsearch.HealthReportMasterIsStableIndicator? = nil,
             shardsAvailability: Elastic.Elasticsearch.HealthReportShardsAvailabilityIndicator? = nil,

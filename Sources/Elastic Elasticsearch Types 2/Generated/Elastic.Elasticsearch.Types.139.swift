@@ -30,6 +30,7 @@ extension Elastic.Elasticsearch {
         public var stdDeviationAsString: String?
         public var stdDeviationBoundsAsString: Elastic.Elasticsearch.AggregationsStandardDeviationBoundsAsString?
 
+        @inline(never)
         public init(
             count: Int64,
             min: Elastic.Elasticsearch.AggregationsExtendedStatsAggregate.Min,

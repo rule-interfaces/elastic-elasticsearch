@@ -1,36 +1,29 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_3
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Contracts_5
 
 extension Elastic.Elasticsearch.Path.Item {
-    public struct Segments: Sendable {
+    public struct Mtermvectors: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let index: String
     }
 }
 
 extension Elastic.Elasticsearch.Path.Item {
-    public var segments: Elastic.Elasticsearch.Path.Item.Segments { .init(contract: contract, index: index) }
+    public var mtermvectors: Elastic.Elasticsearch.Path.Item.Mtermvectors { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.Item.Segments {
+extension Elastic.Elasticsearch.Path.Item.Mtermvectors {
     public func get(
-        allowNoIndices: Bool? = nil,
-        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
-        ignoreUnavailable: Bool? = nil,
-        includeAutoCalibration: Bool? = nil,
-        vectorFormats: Bool? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts3.Segments.Reply.GetIndex {
-        try await self.contract.segments.get(
-            index: self.index,
-            ElasticElasticsearchContracts3.Segments.Request.GetIndexQuery(
-                allowNoIndices: allowNoIndices,
-                expandWildcards: expandWildcards,
-                ignoreUnavailable: ignoreUnavailable,
-                includeAutoCalibration: includeAutoCalibration,
-                vectorFormats: vectorFormats
-            )
-        )
+        _ query: ElasticElasticsearchContracts5.Mtermvectors.RequestValues.GetIndexQuery,
+        _ request: ElasticElasticsearchContracts5.Mtermvectors.RequestValues.GetIndex
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts5.Mtermvectors.Reply.GetIndex {
+        try await self.contract.mtermvectors.get(index: self.index, query, request)
+    }
+
+    public func callAsFunction(
+        _ query: ElasticElasticsearchContracts5.Mtermvectors.RequestValues.CallAsFunctionIndexQuery,
+        _ request: ElasticElasticsearchContracts5.Mtermvectors.RequestValues.CallAsFunctionIndex
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts5.Mtermvectors.Reply.CallAsFunctionIndex {
+        try await self.contract.mtermvectors(index: self.index, query, request)
     }
 }

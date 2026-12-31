@@ -3,31 +3,31 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisSimplePatternSplitTokenizer: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisSimplePatternSplitTokenizer.TypeValue
+    public struct AnalysisStandardTokenizer: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisStandardTokenizer.TypeValue
         public var version: String?
-        public var pattern: String?
+        public var maxTokenLength: Int64?
 
-        public init(version: String? = nil, pattern: String? = nil) {
+        public init(version: String? = nil, maxTokenLength: Int64? = nil) {
             self.version = version
-            self.pattern = pattern
-            self.type = .simplePatternSplit
+            self.maxTokenLength = maxTokenLength
+            self.type = .standard
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisSimplePatternSplitTokenizer.TypeValue, version: String?, pattern: String?) {
+        private init(type: Elastic.Elasticsearch.AnalysisStandardTokenizer.TypeValue, version: String?, maxTokenLength: Int64?) {
             self.type = type
             self.version = version
-            self.pattern = pattern
+            self.maxTokenLength = maxTokenLength
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisSimplePatternSplitTokenizer.TypeValue {
+extension Elastic.Elasticsearch.AnalysisStandardTokenizer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisSimplePatternSplitTokenizer {
+extension Elastic.Elasticsearch.AnalysisStandardTokenizer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case simplePatternSplit = "simple_pattern_split"
+        case standard
     }
 }

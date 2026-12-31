@@ -3,21 +3,31 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HealthReportProjectEncryptionKeyDetails: Hashable, Sendable, JSON.Coded {
-        public var activePasswordId: String
-        public var encryptionRequired: Bool
-        public var state: String
-        public var activeKeyId: String?
-        public var keyCount: Int64?
-        public var metadataPasswordId: String?
+    public struct AnalysisHtmlStripCharFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisHtmlStripCharFilter.TypeValue
+        public var version: String?
+        public var escapedTags: [String]?
 
-        public init(activePasswordId: String, encryptionRequired: Bool, state: String, activeKeyId: String? = nil, keyCount: Int64? = nil, metadataPasswordId: String? = nil) {
-            self.activePasswordId = activePasswordId
-            self.encryptionRequired = encryptionRequired
-            self.state = state
-            self.activeKeyId = activeKeyId
-            self.keyCount = keyCount
-            self.metadataPasswordId = metadataPasswordId
+        public init(version: String? = nil, escapedTags: [String]? = nil) {
+            self.version = version
+            self.escapedTags = escapedTags
+            self.type = .htmlStrip
         }
+
+        private init(type: Elastic.Elasticsearch.AnalysisHtmlStripCharFilter.TypeValue, version: String?, escapedTags: [String]?) {
+            self.type = type
+            self.version = version
+            self.escapedTags = escapedTags
+        }
+    }
+}
+
+extension Elastic.Elasticsearch.AnalysisHtmlStripCharFilter.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Elastic.Elasticsearch.AnalysisHtmlStripCharFilter {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case htmlStrip = "html_strip"
     }
 }

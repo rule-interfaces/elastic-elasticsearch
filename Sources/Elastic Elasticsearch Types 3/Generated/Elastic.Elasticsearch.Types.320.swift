@@ -1,5 +1,4 @@
 public import Elastic_Elasticsearch_Types_1
-public import Elastic_Elasticsearch_Types_2
 public import JSON
 public import JSON_Macros
 

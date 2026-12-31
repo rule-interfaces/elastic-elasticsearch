@@ -1,19 +1,22 @@
+public import Byte
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_6
+public import JSON
 
-extension Elastic.Elasticsearch.Path.Prometheus.Api.V1.Status {
-    public struct Buildinfo: Sendable {
+extension Elastic.Elasticsearch.Path.Prometheus.Namespace.Api.V1 {
+    public struct Write: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let dataset: String
+        package let namespace: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Api.V1.Status {
-    public var buildinfo: Elastic.Elasticsearch.Path.Prometheus.Api.V1.Status.Buildinfo { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Prometheus.Namespace.Api.V1 {
+    public var write: Elastic.Elasticsearch.Path.Prometheus.Namespace.Api.V1.Write { .init(contract: contract, dataset: dataset, namespace: namespace) }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Api.V1.Status.Buildinfo {
-    public func get() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Prometheus.Api.V1.Status.Buildinfo.Reply.Get {
-        try await self.contract.prometheus.api.v1.status.buildinfo.get()
+extension Elastic.Elasticsearch.Path.Prometheus.Namespace.Api.V1.Write {
+    public func callAsFunction(_ request: [Byte]) async throws(Elastic.Elasticsearch.Failure) -> JSON {
+        try await self.contract.prometheus.metrics.api.v1.write(dataset: self.dataset, namespace: self.namespace, request)
     }
 }

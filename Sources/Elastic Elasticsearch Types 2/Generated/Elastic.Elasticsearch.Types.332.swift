@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct XpackUsageSecurityRolesFile: Hashable, Sendable, JSON.Coded {
+    public struct XpackUsageSecurityRolesNative: Hashable, Sendable, JSON.Coded {
         public var dls: Bool
         public var fls: Bool
         public var size: Int64

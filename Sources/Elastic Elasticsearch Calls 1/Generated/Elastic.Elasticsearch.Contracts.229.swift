@@ -1,5 +1,6 @@
 public import Elastic_Elasticsearch_Contracts_4
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_6
 
 extension Elastic.Elasticsearch.Path.Ingest {
     public struct Simulate: Sendable {
@@ -13,16 +14,44 @@ extension Elastic.Elasticsearch.Path.Ingest {
 
 extension Elastic.Elasticsearch.Path.Ingest.Simulate {
     public func get(
-        _ query: ElasticElasticsearchContracts4.Ingest.Simulate.RequestValues.GetQuery2,
-        _ request: ElasticElasticsearchContracts4.Ingest.Simulate.RequestValues.GetQuery
+        docs: [Elastic.Elasticsearch.IngestDocument],
+        pipeline: String? = nil,
+        mergeType: ElasticElasticsearchContracts4.Ingest.Simulate.RequestValues.GetQuery2.MergeType? = nil,
+        componentTemplateSubstitutions: [String: Elastic.Elasticsearch.ClusterComponentTemplateNode]? = nil,
+        indexTemplateSubstitutions: [String: Elastic.Elasticsearch.IndicesIndexTemplate]? = nil,
+        mappingAddition: Elastic.Elasticsearch.MappingTypeMapping? = nil,
+        pipelineSubstitutions: [String: Elastic.Elasticsearch.IngestPipeline]? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts4.Ingest.Simulate.Reply.GetQuery {
-        try await self.contract.ingest.simulate.get(query, request)
+        try await self.contract.ingest.simulate.get(
+            ElasticElasticsearchContracts4.Ingest.Simulate.RequestValues.GetQuery2(pipeline: pipeline, mergeType: mergeType),
+            ElasticElasticsearchContracts4.Ingest.Simulate.RequestValues.GetQuery(
+                docs: docs,
+                componentTemplateSubstitutions: componentTemplateSubstitutions,
+                indexTemplateSubstitutions: indexTemplateSubstitutions,
+                mappingAddition: mappingAddition,
+                pipelineSubstitutions: pipelineSubstitutions
+            )
+        )
     }
 
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts4.Ingest.Simulate.RequestValues.CallAsFunctionQuery2,
-        _ request: ElasticElasticsearchContracts4.Ingest.Simulate.RequestValues.CallAsFunctionQuery
+        docs: [Elastic.Elasticsearch.IngestDocument],
+        pipeline: String? = nil,
+        mergeType: ElasticElasticsearchContracts4.Ingest.Simulate.RequestValues.CallAsFunctionQuery2.MergeType? = nil,
+        componentTemplateSubstitutions: [String: Elastic.Elasticsearch.ClusterComponentTemplateNode]? = nil,
+        indexTemplateSubstitutions: [String: Elastic.Elasticsearch.IndicesIndexTemplate]? = nil,
+        mappingAddition: Elastic.Elasticsearch.MappingTypeMapping? = nil,
+        pipelineSubstitutions: [String: Elastic.Elasticsearch.IngestPipeline]? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts4.Ingest.Simulate.Reply.CallAsFunctionQuery {
-        try await self.contract.ingest.simulate(query, request)
+        try await self.contract.ingest.simulate(
+            ElasticElasticsearchContracts4.Ingest.Simulate.RequestValues.CallAsFunctionQuery2(pipeline: pipeline, mergeType: mergeType),
+            ElasticElasticsearchContracts4.Ingest.Simulate.RequestValues.CallAsFunctionQuery(
+                docs: docs,
+                componentTemplateSubstitutions: componentTemplateSubstitutions,
+                indexTemplateSubstitutions: indexTemplateSubstitutions,
+                mappingAddition: mappingAddition,
+                pipelineSubstitutions: pipelineSubstitutions
+            )
+        )
     }
 }

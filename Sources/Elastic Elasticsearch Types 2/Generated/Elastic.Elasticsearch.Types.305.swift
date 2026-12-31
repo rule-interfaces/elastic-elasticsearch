@@ -4,11 +4,15 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NodesInfoNodeInfoAggregation: Hashable, Sendable, JSON.Coded {
-        public var types: [String]
+    public struct NodesInfoNodeInfoTransport: Hashable, Sendable, JSON.Coded {
+        public var boundAddress: [String]
+        public var publishAddress: String
+        public var profiles: [String: String]
 
-        public init(types: [String]) {
-            self.types = types
+        public init(boundAddress: [String], publishAddress: String, profiles: [String: String]) {
+            self.boundAddress = boundAddress
+            self.publishAddress = publishAddress
+            self.profiles = profiles
         }
     }
 }

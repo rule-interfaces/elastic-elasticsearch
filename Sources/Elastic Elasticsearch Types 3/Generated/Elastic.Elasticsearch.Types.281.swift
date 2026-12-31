@@ -4,13 +4,22 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EqlHitsSequence: Hashable, Sendable, JSON.Coded {
-        public var events: [Elastic.Elasticsearch.EqlHitsEvent]
-        public var joinKeys: [JSON]?
+    public struct HealthReportMasterIsStableIndicatorDetails: Hashable, Sendable, JSON.Coded {
+        public var currentMaster: Elastic.Elasticsearch.HealthReportIndicatorNode
+        public var recentMasters: [Elastic.Elasticsearch.HealthReportIndicatorNode]
+        public var exceptionFetchingHistory: Elastic.Elasticsearch.HealthReportMasterIsStableIndicatorExceptionFetchingHistory?
+        public var clusterFormation: [Elastic.Elasticsearch.HealthReportMasterIsStableIndicatorClusterFormationNode]?
 
-        public init(events: [Elastic.Elasticsearch.EqlHitsEvent], joinKeys: [JSON]? = nil) {
-            self.events = events
-            self.joinKeys = joinKeys
+        public init(
+            currentMaster: Elastic.Elasticsearch.HealthReportIndicatorNode,
+            recentMasters: [Elastic.Elasticsearch.HealthReportIndicatorNode],
+            exceptionFetchingHistory: Elastic.Elasticsearch.HealthReportMasterIsStableIndicatorExceptionFetchingHistory? = nil,
+            clusterFormation: [Elastic.Elasticsearch.HealthReportMasterIsStableIndicatorClusterFormationNode]? = nil
+        ) {
+            self.currentMaster = currentMaster
+            self.recentMasters = recentMasters
+            self.exceptionFetchingHistory = exceptionFetchingHistory
+            self.clusterFormation = clusterFormation
         }
     }
 }

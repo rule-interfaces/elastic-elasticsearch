@@ -1,30 +1,47 @@
 public import Elastic_Elasticsearch_Types_1
-public import Elastic_Elasticsearch_Types_2
 public import Elastic_Elasticsearch_Types_3
 public import JSON
 public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NodesProcess: Hashable, Sendable, JSON.Coded {
-        public var cpu: Elastic.Elasticsearch.NodesCpu?
-        public var mem: Elastic.Elasticsearch.NodesMemoryStats?
-        public var openFileDescriptors: Int64?
-        public var maxFileDescriptors: Int64?
-        public var timestamp: Int64?
+    public struct NodesTransport: Hashable, Sendable, JSON.Coded {
+        public var inboundHandlingTimeHistogram: [Elastic.Elasticsearch.NodesTransportHistogram]?
+        public var outboundHandlingTimeHistogram: [Elastic.Elasticsearch.NodesTransportHistogram]?
+        public var rxCount: Int64?
+        public var rxSize: String?
+        public var rxSizeInBytes: Int64?
+        public var serverOpen: Int64?
+        public var txCount: Int64?
+        public var txSize: String?
+        public var txSizeInBytes: Int64?
+        public var totalOutboundConnections: Int64?
+        public var actions: [String: Elastic.Elasticsearch.NodesTransportActionStats]?
 
         public init(
-            cpu: Elastic.Elasticsearch.NodesCpu? = nil,
-            mem: Elastic.Elasticsearch.NodesMemoryStats? = nil,
-            openFileDescriptors: Int64? = nil,
-            maxFileDescriptors: Int64? = nil,
-            timestamp: Int64? = nil
+            inboundHandlingTimeHistogram: [Elastic.Elasticsearch.NodesTransportHistogram]? = nil,
+            outboundHandlingTimeHistogram: [Elastic.Elasticsearch.NodesTransportHistogram]? = nil,
+            rxCount: Int64? = nil,
+            rxSize: String? = nil,
+            rxSizeInBytes: Int64? = nil,
+            serverOpen: Int64? = nil,
+            txCount: Int64? = nil,
+            txSize: String? = nil,
+            txSizeInBytes: Int64? = nil,
+            totalOutboundConnections: Int64? = nil,
+            actions: [String: Elastic.Elasticsearch.NodesTransportActionStats]? = nil
         ) {
-            self.cpu = cpu
-            self.mem = mem
-            self.openFileDescriptors = openFileDescriptors
-            self.maxFileDescriptors = maxFileDescriptors
-            self.timestamp = timestamp
+            self.inboundHandlingTimeHistogram = inboundHandlingTimeHistogram
+            self.outboundHandlingTimeHistogram = outboundHandlingTimeHistogram
+            self.rxCount = rxCount
+            self.rxSize = rxSize
+            self.rxSizeInBytes = rxSizeInBytes
+            self.serverOpen = serverOpen
+            self.txCount = txCount
+            self.txSize = txSize
+            self.txSizeInBytes = txSizeInBytes
+            self.totalOutboundConnections = totalOutboundConnections
+            self.actions = actions
         }
     }
 }

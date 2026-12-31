@@ -1,6 +1,7 @@
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_5
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -149,6 +150,7 @@ extension ElasticElasticsearchContracts3.Template.RequestValues {
         public var settings: Elastic.Elasticsearch.IndicesIndexSettings?
         public var version: Int64?
 
+        @inline(never)
         public init(
             aliases: [String: Elastic.Elasticsearch.IndicesAlias]? = nil,
             indexPatterns: ElasticElasticsearchContracts3.Template.RequestValues.CallAsFunction.IndexPatterns? = nil,
@@ -194,6 +196,7 @@ extension ElasticElasticsearchContracts3.Template.RequestValues {
         public var settings: Elastic.Elasticsearch.IndicesIndexSettings?
         public var version: Int64?
 
+        @inline(never)
         public init(
             aliases: [String: Elastic.Elasticsearch.IndicesAlias]? = nil,
             indexPatterns: ElasticElasticsearchContracts3.Template.RequestValues.Put.IndexPatterns? = nil,

@@ -186,6 +186,7 @@ extension Elastic.Elasticsearch {
         @Named("bulk.avg_size_in_bytes")
         public var bulkAvgSizeInBytes: String?
 
+        @inline(never)
         public init(
             id: String? = nil,
             pid: String? = nil,

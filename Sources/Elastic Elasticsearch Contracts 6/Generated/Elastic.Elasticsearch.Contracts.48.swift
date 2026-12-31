@@ -2,6 +2,7 @@ public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_2
 public import Elastic_Elasticsearch_Types_4
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -644,6 +645,7 @@ extension ElasticElasticsearchContracts6.Snapshot.Request {
         public var renameReplacement: String?
         public var restoreOverExisting: Bool?
 
+        @inline(never)
         public init(
             featureStates: [String]? = nil,
             ignoreIndexSettings: [String]? = nil,
@@ -786,6 +788,7 @@ extension ElasticElasticsearchContracts6.Snapshot.Reply {
         public var seed: Int64
         public var summary: Elastic.Elasticsearch.SnapshotRepositoryAnalyzeSummaryInfo
 
+        @inline(never)
         public init(
             blobCount: Int64,
             blobPath: String,

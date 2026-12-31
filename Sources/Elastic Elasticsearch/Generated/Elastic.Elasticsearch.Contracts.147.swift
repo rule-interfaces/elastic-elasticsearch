@@ -1,19 +1,23 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_8
 
-extension Elastic.Elasticsearch.Path.Streams {
-    public struct Status: Sendable {
+extension Elastic.Elasticsearch.Path {
+    public struct Transform: Sendable {
         package let contract: ElasticElasticsearchContracts.API
     }
 }
 
-extension Elastic.Elasticsearch.Path.Streams {
-    public var status: Elastic.Elasticsearch.Path.Streams.Status { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path {
+    public var transform: Elastic.Elasticsearch.Path.Transform { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Streams.Status {
-    public func get(masterTimeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Streams.Status.Reply.Get {
-        try await self.contract.streams.status.get(ElasticElasticsearchContracts7.Streams.Status.Request.GetQuery(masterTimeout: masterTimeout))
+extension Elastic.Elasticsearch.Path.Transform {
+    public func get(
+        allowNoMatch: Bool? = nil,
+        from: Int64? = nil,
+        size: Int64? = nil,
+        excludeGenerated: Bool? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Transform.Reply.GetQuery {
+        try await self.contract.transform.get(ElasticElasticsearchContracts8.Transform.Request.GetQuery(allowNoMatch: allowNoMatch, from: from, size: size, excludeGenerated: excludeGenerated))
     }
 }

@@ -3,34 +3,28 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisKuromojiIterationMarkCharFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisKuromojiIterationMarkCharFilter.TypeValue
-        public var normalizeKana: Bool
-        public var normalizeKanji: Bool
+    public struct AnalysisApostropheTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisApostropheTokenFilter.TypeValue
         public var version: String?
 
-        public init(normalizeKana: Bool, normalizeKanji: Bool, version: String? = nil) {
-            self.normalizeKana = normalizeKana
-            self.normalizeKanji = normalizeKanji
+        public init(version: String? = nil) {
             self.version = version
-            self.type = .kuromojiIterationMark
+            self.type = .apostrophe
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisKuromojiIterationMarkCharFilter.TypeValue, normalizeKana: Bool, normalizeKanji: Bool, version: String?) {
+        private init(type: Elastic.Elasticsearch.AnalysisApostropheTokenFilter.TypeValue, version: String?) {
             self.type = type
-            self.normalizeKana = normalizeKana
-            self.normalizeKanji = normalizeKanji
             self.version = version
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisKuromojiIterationMarkCharFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisApostropheTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisKuromojiIterationMarkCharFilter {
+extension Elastic.Elasticsearch.AnalysisApostropheTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case kuromojiIterationMark = "kuromoji_iteration_mark"
+        case apostrophe
     }
 }

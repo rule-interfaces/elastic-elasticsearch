@@ -1,18 +1,22 @@
 public import Elastic_Elasticsearch_Calls_1
-import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_3
+public import Elastic_Elasticsearch_Contracts_8
+public import JSON
 
-extension Elastic.Elasticsearch.Path.Ssl {
-    public struct Certificates: Sendable {
+extension Elastic.Elasticsearch.Path.TextStructure {
+    public struct FindStructure: Sendable {
         package let contract: ElasticElasticsearchContracts.API
     }
 }
 
-extension Elastic.Elasticsearch.Path.Ssl {
-    public var certificates: Elastic.Elasticsearch.Path.Ssl.Certificates { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.TextStructure {
+    public var findStructure: Elastic.Elasticsearch.Path.TextStructure.FindStructure { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Ssl.Certificates {
-    public func list() async throws(Elastic.Elasticsearch.Failure) -> [Elastic.Elasticsearch.SslCertificatesCertificateInformation] { try await self.contract.ssl.certificates.list() }
+extension Elastic.Elasticsearch.Path.TextStructure.FindStructure {
+    public func callAsFunction(
+        _ query: ElasticElasticsearchContracts8.TextStructure.FindStructure.RequestValues.CallAsFunctionQuery,
+        _ request: [JSON]
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.TextStructure.FindStructure.Reply.CallAsFunction {
+        try await self.contract.textStructure.findStructure(query, request)
+    }
 }

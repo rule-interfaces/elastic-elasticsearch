@@ -1,5 +1,5 @@
 public import Elastic_Elasticsearch_Contracts_1
-public import Elastic_Elasticsearch_Types
+public import JSON
 
 extension Elastic.Elasticsearch.Path.Cluster {
     public struct Settings: Sendable {
@@ -24,9 +24,15 @@ extension Elastic.Elasticsearch.Path.Cluster.Settings {
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts1.Cluster.Settings.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts1.Cluster.Settings.Request.Replace
+        flatSettings: Bool? = nil,
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        persistent: [String: JSON]? = nil,
+        transient: [String: JSON]? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts1.Cluster.Settings.Reply.Replace {
-        try await self.contract.cluster.settings.replace(query, request)
+        try await self.contract.cluster.settings.replace(
+            ElasticElasticsearchContracts1.Cluster.Settings.Request.ReplaceQuery(flatSettings: flatSettings, masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts1.Cluster.Settings.Request.Replace(persistent: persistent, transient: transient)
+        )
     }
 }

@@ -3,31 +3,28 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisStandardTokenizer: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisStandardTokenizer.TypeValue
+    public struct AnalysisThaiTokenizer: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisThaiTokenizer.TypeValue
         public var version: String?
-        public var maxTokenLength: Int64?
 
-        public init(version: String? = nil, maxTokenLength: Int64? = nil) {
+        public init(version: String? = nil) {
             self.version = version
-            self.maxTokenLength = maxTokenLength
-            self.type = .standard
+            self.type = .thai
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisStandardTokenizer.TypeValue, version: String?, maxTokenLength: Int64?) {
+        private init(type: Elastic.Elasticsearch.AnalysisThaiTokenizer.TypeValue, version: String?) {
             self.type = type
             self.version = version
-            self.maxTokenLength = maxTokenLength
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisStandardTokenizer.TypeValue {
+extension Elastic.Elasticsearch.AnalysisThaiTokenizer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisStandardTokenizer {
+extension Elastic.Elasticsearch.AnalysisThaiTokenizer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case standard
+        case thai
     }
 }

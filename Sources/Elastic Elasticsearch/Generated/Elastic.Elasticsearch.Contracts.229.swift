@@ -1,27 +1,25 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_4
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_3
+public import Elastic_Elasticsearch_Contracts_6
 
-extension Elastic.Elasticsearch.Path {
-    public struct NvidiaInference: Sendable {
+extension Elastic.Elasticsearch.Path.Repository {
+    public struct Status: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let taskType: String
-        package let nvidiaInferenceId: String
+        package let repository: String
     }
 }
 
-extension Elastic.Elasticsearch.Path {
-    public func nvidiaInference(_ taskType: String, _ nvidiaInferenceId: String) -> Elastic.Elasticsearch.Path.NvidiaInference {
-        .init(contract: contract, taskType: taskType, nvidiaInferenceId: nvidiaInferenceId)
-    }
+extension Elastic.Elasticsearch.Path.Repository {
+    public var status: Elastic.Elasticsearch.Path.Repository.Status { .init(contract: contract, repository: repository) }
 }
 
-extension Elastic.Elasticsearch.Path.NvidiaInference {
-    public func replace(
-        _ query: ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeNvidiaInferenceIdQuery,
-        _ request: ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeNvidiaInferenceId
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceInferenceEndpointInfoNvidia {
-        try await self.contract.inference.replace(taskType: self.taskType, nvidiaInferenceId: self.nvidiaInferenceId, query, request)
+extension Elastic.Elasticsearch.Path.Repository.Status {
+    public func get(
+        ignoreUnavailable: Bool? = nil,
+        masterTimeout: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Snapshot.Status.Reply.GetRepositoryQuery {
+        try await self.contract.snapshot.status.get(
+            repository: self.repository,
+            ElasticElasticsearchContracts6.Snapshot.Status.Request.GetRepositoryQuery(ignoreUnavailable: ignoreUnavailable, masterTimeout: masterTimeout)
+        )
     }
 }

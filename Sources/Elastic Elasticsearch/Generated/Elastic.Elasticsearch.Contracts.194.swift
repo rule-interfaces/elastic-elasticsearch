@@ -1,21 +1,17 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_4
+public import Elastic_Elasticsearch_Contracts_4
 
-extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public struct Features: Sendable {
+extension Elastic.Elasticsearch.Path.TaskType {
+    public struct All: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let connectorId: String
+        package let taskType: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public var features: Elastic.Elasticsearch.Path.ConnectorStep.Features { .init(contract: contract, connectorId: connectorId) }
+extension Elastic.Elasticsearch.Path.TaskType {
+    public var all: Elastic.Elasticsearch.Path.TaskType.All { .init(contract: contract, taskType: taskType) }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep.Features {
-    public func replace(features: Elastic.Elasticsearch.ConnectorConnectorFeatures) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Features.Reply.Replace {
-        try await self.contract.connector.features.replace(connectorId: self.connectorId, ElasticElasticsearchContracts2.Connector.Features.Request.Replace(features: features))
-    }
+extension Elastic.Elasticsearch.Path.TaskType.All {
+    public func get() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts4.Inference.All.Reply.Get { try await self.contract.inference.all.get(taskType: self.taskType) }
 }

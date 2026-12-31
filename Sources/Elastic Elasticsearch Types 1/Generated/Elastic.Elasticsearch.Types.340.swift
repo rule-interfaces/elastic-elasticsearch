@@ -3,11 +3,13 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InferenceCompletionToolChoiceFunction: Hashable, Sendable, JSON.Coded {
-        public var name: String
+    public struct InferenceChatCompletionPromptTokensDetails: Hashable, Sendable, JSON.Coded {
+        public var cachedTokens: Int64?
+        public var cacheWriteTokens: Int64?
 
-        public init(name: String) {
-            self.name = name
+        public init(cachedTokens: Int64? = nil, cacheWriteTokens: Int64? = nil) {
+            self.cachedTokens = cachedTokens
+            self.cacheWriteTokens = cacheWriteTokens
         }
     }
 }

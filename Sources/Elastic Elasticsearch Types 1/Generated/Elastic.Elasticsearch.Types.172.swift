@@ -3,28 +3,22 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InferenceRankedDocument: Hashable, Sendable, JSON.Coded {
-        public var index: Int64
-        public var relevanceScore: Double
-        public var text: String?
+    public struct InferenceRateLimitSetting: Hashable, Sendable, JSON.Coded {
+        public var requestsPerMinute: Int64?
 
-        public init(index: Int64, relevanceScore: Double, text: String? = nil) {
-            self.index = index
-            self.relevanceScore = relevanceScore
-            self.text = text
+        public init(requestsPerMinute: Int64? = nil) {
+            self.requestsPerMinute = requestsPerMinute
         }
     }
 }
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InferenceSparseEmbeddingResult: Hashable, Sendable, JSON.Coded {
-        public var isTruncated: Bool
-        public var embedding: [String: Double]
+    public struct InferenceCustomRequestParams: Hashable, Sendable, JSON.Coded {
+        public var content: String
 
-        public init(isTruncated: Bool, embedding: [String: Double]) {
-            self.isTruncated = isTruncated
-            self.embedding = embedding
+        public init(content: String) {
+            self.content = content
         }
     }
 }

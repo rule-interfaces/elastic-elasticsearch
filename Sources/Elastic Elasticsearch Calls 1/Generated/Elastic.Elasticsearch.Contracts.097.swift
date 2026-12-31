@@ -1,6 +1,6 @@
 public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_6
 
 extension Elastic.Elasticsearch.Path.Scripts {
     public struct Item: Sendable {
@@ -19,17 +19,29 @@ extension Elastic.Elasticsearch.Path.Scripts.Item {
     }
 
     public func post(
-        _ query: ElasticElasticsearchContracts2.Scripts.Request.PostIdQuery2,
-        _ request: ElasticElasticsearchContracts2.Scripts.Request.PostIdQuery
+        script: Elastic.Elasticsearch.StoredScript,
+        context: String? = nil,
+        masterTimeout: String? = nil,
+        timeout: String? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.scripts.post(id: self.id, query, request)
+        try await self.contract.scripts.post(
+            id: self.id,
+            ElasticElasticsearchContracts2.Scripts.Request.PostIdQuery2(context: context, masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts2.Scripts.Request.PostIdQuery(script: script)
+        )
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts2.Scripts.Request.ReplaceIdQuery2,
-        _ request: ElasticElasticsearchContracts2.Scripts.Request.ReplaceIdQuery
+        script: Elastic.Elasticsearch.StoredScript,
+        context: String? = nil,
+        masterTimeout: String? = nil,
+        timeout: String? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.scripts.replace(id: self.id, query, request)
+        try await self.contract.scripts.replace(
+            id: self.id,
+            ElasticElasticsearchContracts2.Scripts.Request.ReplaceIdQuery2(context: context, masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts2.Scripts.Request.ReplaceIdQuery(script: script)
+        )
     }
 
     public func delete(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {

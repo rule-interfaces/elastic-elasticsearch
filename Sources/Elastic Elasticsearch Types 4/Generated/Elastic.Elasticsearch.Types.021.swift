@@ -38,6 +38,7 @@ extension Elastic.Elasticsearch {
         public var serviceType: String?
         public var syncCursor: JSON?
 
+        @inline(never)
         public init(
             configuration: [String: Elastic.Elasticsearch.ConnectorConnectorConfigProperties],
             customScheduling: [String: Elastic.Elasticsearch.ConnectorCustomScheduling],

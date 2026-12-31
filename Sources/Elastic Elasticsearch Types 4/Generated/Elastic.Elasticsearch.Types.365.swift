@@ -4,13 +4,15 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WatcherExecutionResultHttpInput: Hashable, Sendable, JSON.Coded {
-        public var request: Elastic.Elasticsearch.WatcherHttpInputRequestResult
-        public var statusCode: Int64?
+    public struct WatcherHttpEmailAttachment: Hashable, Sendable, JSON.Coded {
+        public var contentType: String?
+        public var inline: Bool?
+        public var request: Elastic.Elasticsearch.WatcherHttpInputRequestDefinition?
 
-        public init(request: Elastic.Elasticsearch.WatcherHttpInputRequestResult, statusCode: Int64? = nil) {
+        public init(contentType: String? = nil, inline: Bool? = nil, request: Elastic.Elasticsearch.WatcherHttpInputRequestDefinition? = nil) {
+            self.contentType = contentType
+            self.inline = inline
             self.request = request
-            self.statusCode = statusCode
         }
     }
 }

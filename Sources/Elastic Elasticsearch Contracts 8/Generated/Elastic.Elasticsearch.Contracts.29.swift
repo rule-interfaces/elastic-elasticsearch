@@ -65,6 +65,7 @@ extension ElasticElasticsearchContracts8.Xpack.Reply {
         public var license: Elastic.Elasticsearch.XpackInfoMinimalLicenseInformation
         public var tagline: String
 
+        @inline(never)
         public init(
             build: Elastic.Elasticsearch.XpackInfoBuildInformation,
             features: Elastic.Elasticsearch.XpackInfoFeatures,

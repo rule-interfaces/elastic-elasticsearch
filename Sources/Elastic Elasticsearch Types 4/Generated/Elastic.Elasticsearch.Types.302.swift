@@ -5,8 +5,8 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisIrishAnalyzer: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisIrishAnalyzer.TypeValue
+    public struct AnalysisItalianAnalyzer: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisItalianAnalyzer.TypeValue
         public var stopwords: Elastic.Elasticsearch.AnalysisStopWords?
         public var stopwordsPath: String?
         public var stopwordsCase: Bool?
@@ -17,11 +17,11 @@ extension Elastic.Elasticsearch {
             self.stopwordsPath = stopwordsPath
             self.stopwordsCase = stopwordsCase
             self.stemExclusion = stemExclusion
-            self.type = .irish
+            self.type = .italian
         }
 
         private init(
-            type: Elastic.Elasticsearch.AnalysisIrishAnalyzer.TypeValue,
+            type: Elastic.Elasticsearch.AnalysisItalianAnalyzer.TypeValue,
             stopwords: Elastic.Elasticsearch.AnalysisStopWords?,
             stopwordsPath: String?,
             stopwordsCase: Bool?,
@@ -36,12 +36,12 @@ extension Elastic.Elasticsearch {
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisIrishAnalyzer.TypeValue {
+extension Elastic.Elasticsearch.AnalysisItalianAnalyzer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisIrishAnalyzer {
+extension Elastic.Elasticsearch.AnalysisItalianAnalyzer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case irish
+        case italian
     }
 }

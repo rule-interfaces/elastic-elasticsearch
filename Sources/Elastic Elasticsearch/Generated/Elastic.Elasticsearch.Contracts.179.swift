@@ -1,24 +1,27 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_2
+public import Elastic_Elasticsearch_Types_4
+public import JSON
 
-extension Elastic.Elasticsearch.Path.Watcher.WatchStep {
-    public struct Activate: Sendable {
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public struct Configuration: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let watchId: String
+        package let connectorId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.WatchStep {
-    public var activate: Elastic.Elasticsearch.Path.Watcher.WatchStep.Activate { .init(contract: contract, watchId: watchId) }
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public var configuration: Elastic.Elasticsearch.Path.ConnectorStep.Configuration { .init(contract: contract, connectorId: connectorId) }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.WatchStep.Activate {
-    public func callAsFunction() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Activate.Reply.CallAsFunction {
-        try await self.contract.watcher.watch.activate(watchId: self.watchId)
-    }
-
-    public func put() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Activate.Reply.Put {
-        try await self.contract.watcher.watch.activate.put(watchId: self.watchId)
+extension Elastic.Elasticsearch.Path.ConnectorStep.Configuration {
+    public func replace(
+        configuration: [String: Elastic.Elasticsearch.ConnectorConnectorConfigProperties]? = nil,
+        values: [String: JSON]? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Configuration.Reply.Replace {
+        try await self.contract.connector.configuration.replace(
+            connectorId: self.connectorId,
+            ElasticElasticsearchContracts2.Connector.Configuration.Request.Replace(configuration: configuration, values: values)
+        )
     }
 }

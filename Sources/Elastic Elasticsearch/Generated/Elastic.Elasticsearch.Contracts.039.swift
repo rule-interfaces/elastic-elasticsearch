@@ -1,19 +1,21 @@
 public import Elastic_Elasticsearch_Calls_1
-import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_4
 
-extension Elastic.Elasticsearch.Path.Rollup.Data {
-    public struct Item: Sendable {
+extension Elastic.Elasticsearch.Path {
+    public struct SearchableSnapshots: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let id: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Rollup.Data {
-    public func callAsFunction(_ id: String) -> Elastic.Elasticsearch.Path.Rollup.Data.Item { .init(contract: contract, id: id) }
+extension Elastic.Elasticsearch.Path {
+    public var searchableSnapshots: Elastic.Elasticsearch.Path.SearchableSnapshots { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Rollup.Data.Item {
-    public func get() async throws(Elastic.Elasticsearch.Failure) -> [String: Elastic.Elasticsearch.RollupGetRollupCapsRollupCapabilities] { try await self.contract.rollup.data.get(id: self.id) }
+extension Elastic.Elasticsearch.Path.SearchableSnapshots {
+    public struct Cache: Sendable {
+        package let contract: ElasticElasticsearchContracts.API
+    }
+}
+
+extension Elastic.Elasticsearch.Path.SearchableSnapshots {
+    public var cache: Elastic.Elasticsearch.Path.SearchableSnapshots.Cache { .init(contract: contract) }
 }

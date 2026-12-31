@@ -1,19 +1,19 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_2
 
-extension Elastic.Elasticsearch.Path.Xpack {
-    public struct Usage: Sendable {
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public struct Native: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let connectorId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Xpack {
-    public var usage: Elastic.Elasticsearch.Path.Xpack.Usage { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public var native: Elastic.Elasticsearch.Path.ConnectorStep.Native { .init(contract: contract, connectorId: connectorId) }
 }
 
-extension Elastic.Elasticsearch.Path.Xpack.Usage {
-    public func get(masterTimeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Xpack.Usage.Reply.Get {
-        try await self.contract.xpack.usage.get(ElasticElasticsearchContracts8.Xpack.Usage.Request.GetQuery(masterTimeout: masterTimeout))
+extension Elastic.Elasticsearch.Path.ConnectorStep.Native {
+    public func replace(isNative: Bool) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Native.Reply.Replace {
+        try await self.contract.connector.native.replace(connectorId: self.connectorId, ElasticElasticsearchContracts2.Connector.Native.Request.Replace(isNative: isNative))
     }
 }

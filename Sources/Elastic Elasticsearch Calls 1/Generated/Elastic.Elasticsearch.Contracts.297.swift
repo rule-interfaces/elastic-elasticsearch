@@ -1,6 +1,6 @@
 public import Elastic_Elasticsearch_Contracts_5
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_2
 
 extension Elastic.Elasticsearch.Path.Ml {
     public struct Calendar: Sendable {
@@ -15,17 +15,27 @@ extension Elastic.Elasticsearch.Path.Ml {
 
 extension Elastic.Elasticsearch.Path.Ml.Calendar {
     public func get(
-        _ query: ElasticElasticsearchContracts5.Ml.Calendars.Request.GetCalendarIdQuery,
-        _ request: ElasticElasticsearchContracts5.Ml.Calendars.Request.GetCalendarId
+        from: Int64? = nil,
+        size: Int64? = nil,
+        page: Elastic.Elasticsearch.MlPage? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts5.Ml.Calendars.Reply.GetCalendarId {
-        try await self.contract.ml.calendars.get(calendarId: self.calendarId, query, request)
+        try await self.contract.ml.calendars.get(
+            calendarId: self.calendarId,
+            ElasticElasticsearchContracts5.Ml.Calendars.Request.GetCalendarIdQuery(from: from, size: size),
+            ElasticElasticsearchContracts5.Ml.Calendars.Request.GetCalendarId(page: page)
+        )
     }
 
     public func post(
-        _ query: ElasticElasticsearchContracts5.Ml.Calendars.Request.PostQuery,
-        _ request: ElasticElasticsearchContracts5.Ml.Calendars.Request.Post
+        from: Int64? = nil,
+        size: Int64? = nil,
+        page: Elastic.Elasticsearch.MlPage? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts5.Ml.Calendars.Reply.Post {
-        try await self.contract.ml.calendars.post(calendarId: self.calendarId, query, request)
+        try await self.contract.ml.calendars.post(
+            calendarId: self.calendarId,
+            ElasticElasticsearchContracts5.Ml.Calendars.Request.PostQuery(from: from, size: size),
+            ElasticElasticsearchContracts5.Ml.Calendars.Request.Post(page: page)
+        )
     }
 
     public func replace(jobIds: [String]? = nil, description: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts5.Ml.Calendars.Reply.Replace {

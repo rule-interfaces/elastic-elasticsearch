@@ -1,6 +1,8 @@
 public import Elastic_Elasticsearch_Contracts_4
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_5
+public import Elastic_Elasticsearch_Types_6
+public import JSON
 
 extension Elastic.Elasticsearch.Path.Ingest.Pipeline {
     public struct Item: Sendable {
@@ -19,10 +21,30 @@ extension Elastic.Elasticsearch.Path.Ingest.Pipeline.Item {
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts4.Ingest.Pipeline.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts4.Ingest.Pipeline.Request.Replace
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        ifVersion: Int64? = nil,
+        meta: [String: JSON]? = nil,
+        description: String? = nil,
+        onFailure: [Elastic.Elasticsearch.IngestProcessorContainer]? = nil,
+        processors: [Elastic.Elasticsearch.IngestProcessorContainer]? = nil,
+        version: Int64? = nil,
+        deprecated: Bool? = nil,
+        fieldAccessPattern: ElasticElasticsearchContracts4.Ingest.Pipeline.Request.Replace.FieldAccessPattern? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.ingest.pipeline.replace(id: self.id, query, request)
+        try await self.contract.ingest.pipeline.replace(
+            id: self.id,
+            ElasticElasticsearchContracts4.Ingest.Pipeline.Request.ReplaceQuery(masterTimeout: masterTimeout, timeout: timeout, ifVersion: ifVersion),
+            ElasticElasticsearchContracts4.Ingest.Pipeline.Request.Replace(
+                meta: meta,
+                description: description,
+                onFailure: onFailure,
+                processors: processors,
+                version: version,
+                deprecated: deprecated,
+                fieldAccessPattern: fieldAccessPattern
+            )
+        )
     }
 
     public func delete(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {

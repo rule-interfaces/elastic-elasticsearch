@@ -4,44 +4,21 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MappingSuggestContext: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var type: String
-        public var path: String?
-        public var precision: Elastic.Elasticsearch.MappingSuggestContext.Precision?
+    public struct MappingChunkingSettings: Hashable, Sendable, JSON.Coded {
+        public var strategy: String
+        public var maxChunkSize: Int64
+        public var overlap: Int64?
+        public var sentenceOverlap: Int64?
+        public var separatorGroup: String?
+        public var separators: [String]?
 
-        public init(name: String, type: String, path: String? = nil, precision: Elastic.Elasticsearch.MappingSuggestContext.Precision? = nil) {
-            self.name = name
-            self.type = type
-            self.path = path
-            self.precision = precision
+        public init(strategy: String, maxChunkSize: Int64, overlap: Int64? = nil, sentenceOverlap: Int64? = nil, separatorGroup: String? = nil, separators: [String]? = nil) {
+            self.strategy = strategy
+            self.maxChunkSize = maxChunkSize
+            self.overlap = overlap
+            self.sentenceOverlap = sentenceOverlap
+            self.separatorGroup = separatorGroup
+            self.separators = separators
         }
-    }
-}
-
-extension Elastic.Elasticsearch.MappingSuggestContext.Precision {
-    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .integer(let value): try Int64.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Elastic.Elasticsearch.MappingSuggestContext {
-    public enum Precision: Hashable, Sendable, JSON.Coded {
-        indirect case integer(Int64)
-        indirect case text(String)
-        case other(JSON)
     }
 }

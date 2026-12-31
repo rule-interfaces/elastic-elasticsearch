@@ -6,116 +6,13 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WatcherHttpInputRequestResult: Hashable, Sendable, JSON.Coded {
-        public var auth: Elastic.Elasticsearch.WatcherHttpInputAuthentication?
-        public var body: String?
-        public var connectionTimeout: Elastic.Elasticsearch.Duration?
-        public var headers: [String: String]?
-        public var host: String?
-        public var method: Elastic.Elasticsearch.WatcherHttpInputRequestResult.Method?
-        public var params: [String: String]?
-        public var path: String?
-        public var port: Int64?
-        public var proxy: Elastic.Elasticsearch.WatcherHttpInputProxy?
-        public var readTimeout: Elastic.Elasticsearch.Duration?
-        public var scheme: Elastic.Elasticsearch.WatcherHttpInputRequestResult.Scheme?
-        public var url: String?
+    public struct NodesInfoNodeInfoXpackSecurityAuthc: Hashable, Sendable, JSON.Coded {
+        public var realms: Elastic.Elasticsearch.NodesInfoNodeInfoXpackSecurityAuthcRealms?
+        public var token: Elastic.Elasticsearch.NodesInfoNodeInfoXpackSecurityAuthcToken?
 
-        public init(
-            auth: Elastic.Elasticsearch.WatcherHttpInputAuthentication? = nil,
-            body: String? = nil,
-            connectionTimeout: Elastic.Elasticsearch.Duration? = nil,
-            headers: [String: String]? = nil,
-            host: String? = nil,
-            method: Elastic.Elasticsearch.WatcherHttpInputRequestResult.Method? = nil,
-            params: [String: String]? = nil,
-            path: String? = nil,
-            port: Int64? = nil,
-            proxy: Elastic.Elasticsearch.WatcherHttpInputProxy? = nil,
-            readTimeout: Elastic.Elasticsearch.Duration? = nil,
-            scheme: Elastic.Elasticsearch.WatcherHttpInputRequestResult.Scheme? = nil,
-            url: String? = nil
-        ) {
-            self.auth = auth
-            self.body = body
-            self.connectionTimeout = connectionTimeout
-            self.headers = headers
-            self.host = host
-            self.method = method
-            self.params = params
-            self.path = path
-            self.port = port
-            self.proxy = proxy
-            self.readTimeout = readTimeout
-            self.scheme = scheme
-            self.url = url
+        public init(realms: Elastic.Elasticsearch.NodesInfoNodeInfoXpackSecurityAuthcRealms? = nil, token: Elastic.Elasticsearch.NodesInfoNodeInfoXpackSecurityAuthcToken? = nil) {
+            self.realms = realms
+            self.token = token
         }
-    }
-}
-
-extension Elastic.Elasticsearch.WatcherHttpInputRequestResult.Method {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "head": .head
-            case "get": .get
-            case "post": .post
-            case "put": .put
-            case "delete": .delete
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .head: "head"
-        case .get: "get"
-        case .post: "post"
-        case .put: "put"
-        case .delete: "delete"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Elastic.Elasticsearch.WatcherHttpInputRequestResult.Scheme {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "http": .http
-            case "https": .https
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .http: "http"
-        case .https: "https"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Elastic.Elasticsearch.WatcherHttpInputRequestResult {
-    public enum Method: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case head
-        case get
-        case post
-        case put
-        case delete
-        case other(String)
-    }
-}
-
-extension Elastic.Elasticsearch.WatcherHttpInputRequestResult {
-    public enum Scheme: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case http
-        case https
-        case other(String)
     }
 }

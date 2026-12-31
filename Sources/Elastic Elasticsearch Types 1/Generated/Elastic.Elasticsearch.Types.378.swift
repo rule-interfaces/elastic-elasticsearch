@@ -3,44 +3,17 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IndicesFailureStoreLifecycleTemplate: Hashable, Sendable, JSON.Coded {
-        public var dataRetention: Elastic.Elasticsearch.IndicesFailureStoreLifecycleTemplate.DataRetention?
-        public var enabled: Bool?
+    public struct EsqlEsqlShardInfo: Hashable, Sendable, JSON.Coded {
+        public var total: Int64
+        public var successful: Int64?
+        public var skipped: Int64?
+        public var failed: Int64?
 
-        public init(dataRetention: Elastic.Elasticsearch.IndicesFailureStoreLifecycleTemplate.DataRetention? = nil, enabled: Bool? = nil) {
-            self.dataRetention = dataRetention
-            self.enabled = enabled
+        public init(total: Int64, successful: Int64? = nil, skipped: Int64? = nil, failed: Int64? = nil) {
+            self.total = total
+            self.successful = successful
+            self.skipped = skipped
+            self.failed = failed
         }
-    }
-}
-
-extension Elastic.Elasticsearch.IndicesFailureStoreLifecycleTemplate.DataRetention {
-    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString {
-                    do throws(JSON.Error) {
-                        return .typesDurationString(try String.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .typesDurationString(let value): try String.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Elastic.Elasticsearch.IndicesFailureStoreLifecycleTemplate {
-    public enum DataRetention: Hashable, Sendable, JSON.Coded {
-        indirect case typesDurationString(String)
-        indirect case text(String)
-        case other(JSON)
     }
 }

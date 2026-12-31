@@ -1,30 +1,29 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_5
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_8
 
-extension Elastic.Elasticsearch.Path.Item.Msearch {
-    public struct Template: Sendable {
+extension Elastic.Elasticsearch.Path.Item {
+    public struct Termvectors: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let index: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Item.Msearch {
-    public var template: Elastic.Elasticsearch.Path.Item.Msearch.Template { .init(contract: contract, index: index) }
+extension Elastic.Elasticsearch.Path.Item {
+    public var termvectors: Elastic.Elasticsearch.Path.Item.Termvectors { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.Item.Msearch.Template {
+extension Elastic.Elasticsearch.Path.Item.Termvectors {
     public func get(
-        _ query: ElasticElasticsearchContracts5.Msearch.Template.RequestValues.GetIndexQuery,
-        _ request: [Elastic.Elasticsearch.MsearchTemplateRequestItem]
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.MsearchMultiSearchResult {
-        try await self.contract.msearch.template.get(index: self.index, query, request)
+        _ query: ElasticElasticsearchContracts8.Termvectors.RequestValues.GetIndexQuery2,
+        _ request: ElasticElasticsearchContracts8.Termvectors.RequestValues.GetIndexQuery
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Termvectors.Reply.GetIndexQuery {
+        try await self.contract.termvectors.get(index: self.index, query, request)
     }
 
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts5.Msearch.Template.RequestValues.CallAsFunctionIndexQuery,
-        _ request: [Elastic.Elasticsearch.MsearchTemplateRequestItem]
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.MsearchMultiSearchResult {
-        try await self.contract.msearch.template(index: self.index, query, request)
+        _ query: ElasticElasticsearchContracts8.Termvectors.RequestValues.CallAsFunctionIndexQuery2,
+        _ request: ElasticElasticsearchContracts8.Termvectors.RequestValues.CallAsFunctionIndexQuery
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Termvectors.Reply.CallAsFunctionIndexQuery {
+        try await self.contract.termvectors(index: self.index, query, request)
     }
 }

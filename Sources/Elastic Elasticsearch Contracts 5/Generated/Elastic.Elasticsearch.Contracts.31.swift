@@ -4,6 +4,7 @@ public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_2
 public import Elastic_Elasticsearch_Types_3
 public import Elastic_Elasticsearch_Types_4
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -170,6 +171,7 @@ extension ElasticElasticsearchContracts5.Ml.DataFrame.Analytics.Request {
         public var headers: [String: ElasticElasticsearchContracts5.Ml.DataFrame.Analytics.Request.Replace.Headers]?
         public var version: String?
 
+        @inline(never)
         public init(
             analysis: Elastic.Elasticsearch.MlDataframeAnalysisContainer,
             dest: Elastic.Elasticsearch.MlDataframeAnalyticsDestination,
@@ -336,6 +338,7 @@ extension ElasticElasticsearchContracts5.Ml.DataFrame.Analytics.Reply {
         @Named("_meta")
         public var meta: [String: JSON]?
 
+        @inline(never)
         public init(
             allowLazyStart: Bool,
             analysis: Elastic.Elasticsearch.MlDataframeAnalysisContainer,
@@ -421,6 +424,7 @@ extension ElasticElasticsearchContracts5.Ml.DataFrame.Analytics.Reply {
         public var analyzedFields: Elastic.Elasticsearch.MlDataframeAnalysisAnalyzedFields?
         public var description: String?
 
+        @inline(never)
         public init(
             allowLazyStart: Bool,
             analysis: Elastic.Elasticsearch.MlDataframeAnalysisContainer,

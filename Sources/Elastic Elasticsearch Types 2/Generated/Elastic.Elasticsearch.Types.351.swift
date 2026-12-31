@@ -4,19 +4,21 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ClusterStatsClusterIndicesShardsIndex: Hashable, Sendable, JSON.Coded {
-        public var primaries: Elastic.Elasticsearch.ClusterStatsClusterShardMetrics
-        public var replication: Elastic.Elasticsearch.ClusterStatsClusterShardMetrics
-        public var shards: Elastic.Elasticsearch.ClusterStatsClusterShardMetrics
+    public struct MappingChunkRescorerChunkingSettings: Hashable, Sendable, JSON.Coded {
+        public var maxChunkSize: Int64?
+        public var overlap: Int64?
+        public var sentenceOverlap: Int64?
+        public var separatorGroup: String?
+        public var separators: [String]?
+        public var strategy: String?
 
-        public init(
-            primaries: Elastic.Elasticsearch.ClusterStatsClusterShardMetrics,
-            replication: Elastic.Elasticsearch.ClusterStatsClusterShardMetrics,
-            shards: Elastic.Elasticsearch.ClusterStatsClusterShardMetrics
-        ) {
-            self.primaries = primaries
-            self.replication = replication
-            self.shards = shards
+        public init(maxChunkSize: Int64? = nil, overlap: Int64? = nil, sentenceOverlap: Int64? = nil, separatorGroup: String? = nil, separators: [String]? = nil, strategy: String? = nil) {
+            self.maxChunkSize = maxChunkSize
+            self.overlap = overlap
+            self.sentenceOverlap = sentenceOverlap
+            self.separatorGroup = separatorGroup
+            self.separators = separators
+            self.strategy = strategy
         }
     }
 }

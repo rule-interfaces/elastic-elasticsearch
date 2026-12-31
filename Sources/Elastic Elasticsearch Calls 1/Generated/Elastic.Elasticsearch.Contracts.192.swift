@@ -1,5 +1,7 @@
 public import Elastic_Elasticsearch_Contracts_3
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_2
+public import Elastic_Elasticsearch_Types_5
 
 extension Elastic.Elasticsearch.Path.Validate {
     public struct Query: Sendable {
@@ -13,16 +15,74 @@ extension Elastic.Elasticsearch.Path.Validate {
 
 extension Elastic.Elasticsearch.Path.Validate.Query {
     public func get(
-        _ query: ElasticElasticsearchContracts3.Validate.Query.RequestValues.GetQuery2,
-        _ request: ElasticElasticsearchContracts3.Validate.Query.RequestValues.GetQuery
+        allowNoIndices: Bool? = nil,
+        allShards: Bool? = nil,
+        analyzer: String? = nil,
+        analyzeWildcard: Bool? = nil,
+        defaultOperator: ElasticElasticsearchContracts3.Validate.Query.RequestValues.GetQuery2.DefaultOperator? = nil,
+        df: String? = nil,
+        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
+        explain: Bool? = nil,
+        ignoreUnavailable: Bool? = nil,
+        lenient: Bool? = nil,
+        rewrite: Bool? = nil,
+        q: String? = nil,
+        routing: Elastic.Elasticsearch.TypesRoutingForm? = nil,
+        query: Elastic.Elasticsearch.Indirect<Elastic.Elasticsearch.QueryDslQueryContainer>? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts3.Validate.Query.Reply.GetQuery {
-        try await self.contract.validate.query.get(query, request)
+        try await self.contract.validate.query.get(
+            ElasticElasticsearchContracts3.Validate.Query.RequestValues.GetQuery2(
+                allowNoIndices: allowNoIndices,
+                allShards: allShards,
+                analyzer: analyzer,
+                analyzeWildcard: analyzeWildcard,
+                defaultOperator: defaultOperator,
+                df: df,
+                expandWildcards: expandWildcards,
+                explain: explain,
+                ignoreUnavailable: ignoreUnavailable,
+                lenient: lenient,
+                rewrite: rewrite,
+                q: q,
+                routing: routing
+            ),
+            ElasticElasticsearchContracts3.Validate.Query.RequestValues.GetQuery(query: query)
+        )
     }
 
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts3.Validate.Query.RequestValues.CallAsFunctionQuery2,
-        _ request: ElasticElasticsearchContracts3.Validate.Query.RequestValues.CallAsFunctionQuery
+        allowNoIndices: Bool? = nil,
+        allShards: Bool? = nil,
+        analyzer: String? = nil,
+        analyzeWildcard: Bool? = nil,
+        defaultOperator: ElasticElasticsearchContracts3.Validate.Query.RequestValues.CallAsFunctionQuery2.DefaultOperator? = nil,
+        df: String? = nil,
+        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
+        explain: Bool? = nil,
+        ignoreUnavailable: Bool? = nil,
+        lenient: Bool? = nil,
+        rewrite: Bool? = nil,
+        q: String? = nil,
+        routing: Elastic.Elasticsearch.TypesRoutingForm? = nil,
+        query: Elastic.Elasticsearch.Indirect<Elastic.Elasticsearch.QueryDslQueryContainer>? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts3.Validate.Query.Reply.CallAsFunctionQuery {
-        try await self.contract.validate.query(query, request)
+        try await self.contract.validate.query(
+            ElasticElasticsearchContracts3.Validate.Query.RequestValues.CallAsFunctionQuery2(
+                allowNoIndices: allowNoIndices,
+                allShards: allShards,
+                analyzer: analyzer,
+                analyzeWildcard: analyzeWildcard,
+                defaultOperator: defaultOperator,
+                df: df,
+                expandWildcards: expandWildcards,
+                explain: explain,
+                ignoreUnavailable: ignoreUnavailable,
+                lenient: lenient,
+                rewrite: rewrite,
+                q: q,
+                routing: routing
+            ),
+            ElasticElasticsearchContracts3.Validate.Query.RequestValues.CallAsFunctionQuery(query: query)
+        )
     }
 }

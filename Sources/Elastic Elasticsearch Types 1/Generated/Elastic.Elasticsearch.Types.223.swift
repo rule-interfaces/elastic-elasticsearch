@@ -3,13 +3,21 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HealthReportFileSettingsIndicatorDetails: Hashable, Sendable, JSON.Coded {
-        public var failureStreak: Int64
-        public var mostRecentFailure: String
+    public struct HealthReportProjectEncryptionKeyDetails: Hashable, Sendable, JSON.Coded {
+        public var activePasswordId: String
+        public var encryptionRequired: Bool
+        public var state: String
+        public var activeKeyId: String?
+        public var keyCount: Int64?
+        public var metadataPasswordId: String?
 
-        public init(failureStreak: Int64, mostRecentFailure: String) {
-            self.failureStreak = failureStreak
-            self.mostRecentFailure = mostRecentFailure
+        public init(activePasswordId: String, encryptionRequired: Bool, state: String, activeKeyId: String? = nil, keyCount: Int64? = nil, metadataPasswordId: String? = nil) {
+            self.activePasswordId = activePasswordId
+            self.encryptionRequired = encryptionRequired
+            self.state = state
+            self.activeKeyId = activeKeyId
+            self.keyCount = keyCount
+            self.metadataPasswordId = metadataPasswordId
         }
     }
 }

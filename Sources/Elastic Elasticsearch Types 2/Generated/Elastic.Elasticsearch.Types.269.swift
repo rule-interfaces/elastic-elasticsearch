@@ -4,63 +4,34 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisShingleTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisShingleTokenFilter.TypeValue
+    public struct AnalysisPatternCaptureTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisPatternCaptureTokenFilter.TypeValue
+        public var patterns: [String]
         public var version: String?
-        public var fillerToken: String?
-        public var maxShingleSize: Elastic.Elasticsearch.Stringifiedinteger?
-        public var minShingleSize: Elastic.Elasticsearch.Stringifiedinteger?
-        public var outputUnigrams: Bool?
-        public var outputUnigramsIfNoShingles: Bool?
-        public var tokenSeparator: String?
+        public var preserveOriginal: Elastic.Elasticsearch.Stringifiedboolean?
 
-        public init(
-            version: String? = nil,
-            fillerToken: String? = nil,
-            maxShingleSize: Elastic.Elasticsearch.Stringifiedinteger? = nil,
-            minShingleSize: Elastic.Elasticsearch.Stringifiedinteger? = nil,
-            outputUnigrams: Bool? = nil,
-            outputUnigramsIfNoShingles: Bool? = nil,
-            tokenSeparator: String? = nil
-        ) {
+        public init(patterns: [String], version: String? = nil, preserveOriginal: Elastic.Elasticsearch.Stringifiedboolean? = nil) {
+            self.patterns = patterns
             self.version = version
-            self.fillerToken = fillerToken
-            self.maxShingleSize = maxShingleSize
-            self.minShingleSize = minShingleSize
-            self.outputUnigrams = outputUnigrams
-            self.outputUnigramsIfNoShingles = outputUnigramsIfNoShingles
-            self.tokenSeparator = tokenSeparator
-            self.type = .shingle
+            self.preserveOriginal = preserveOriginal
+            self.type = .patternCapture
         }
 
-        private init(
-            type: Elastic.Elasticsearch.AnalysisShingleTokenFilter.TypeValue,
-            version: String?,
-            fillerToken: String?,
-            maxShingleSize: Elastic.Elasticsearch.Stringifiedinteger?,
-            minShingleSize: Elastic.Elasticsearch.Stringifiedinteger?,
-            outputUnigrams: Bool?,
-            outputUnigramsIfNoShingles: Bool?,
-            tokenSeparator: String?
-        ) {
+        private init(type: Elastic.Elasticsearch.AnalysisPatternCaptureTokenFilter.TypeValue, patterns: [String], version: String?, preserveOriginal: Elastic.Elasticsearch.Stringifiedboolean?) {
             self.type = type
+            self.patterns = patterns
             self.version = version
-            self.fillerToken = fillerToken
-            self.maxShingleSize = maxShingleSize
-            self.minShingleSize = minShingleSize
-            self.outputUnigrams = outputUnigrams
-            self.outputUnigramsIfNoShingles = outputUnigramsIfNoShingles
-            self.tokenSeparator = tokenSeparator
+            self.preserveOriginal = preserveOriginal
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisShingleTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisPatternCaptureTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisShingleTokenFilter {
+extension Elastic.Elasticsearch.AnalysisPatternCaptureTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case shingle
+        case patternCapture = "pattern_capture"
     }
 }

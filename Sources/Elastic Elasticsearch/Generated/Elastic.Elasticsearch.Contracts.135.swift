@@ -1,26 +1,18 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
 
-extension Elastic.Elasticsearch.Path.Slm.PolicyStep {
-    public struct Execute: Sendable {
+extension Elastic.Elasticsearch.Path.Streams {
+    public struct Status: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let policyId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Slm.PolicyStep {
-    public var execute: Elastic.Elasticsearch.Path.Slm.PolicyStep.Execute { .init(contract: contract, policyId: policyId) }
+extension Elastic.Elasticsearch.Path.Streams {
+    public var status: Elastic.Elasticsearch.Path.Streams.Status { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Slm.PolicyStep.Execute {
-    public func callAsFunction(
-        masterTimeout: String? = nil,
-        timeout: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Slm.Policy.Execute.Reply.CallAsFunction {
-        try await self.contract.slm.policy.execute(
-            policyId: self.policyId,
-            ElasticElasticsearchContracts7.Slm.Policy.Execute.RequestValues.CallAsFunctionQuery(masterTimeout: masterTimeout, timeout: timeout)
-        )
+extension Elastic.Elasticsearch.Path.Streams.Status {
+    public func get(masterTimeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Streams.Status.Reply.Get {
+        try await self.contract.streams.status.get(ElasticElasticsearchContracts7.Streams.Status.Request.GetQuery(masterTimeout: masterTimeout))
     }
 }

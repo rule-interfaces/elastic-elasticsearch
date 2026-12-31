@@ -5,14 +5,17 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ClusterStatsDenseVectorFieldOffHeapStats: Hashable, Sendable, JSON.Coded {
-        public var autoCalibration: [Elastic.Elasticsearch.ClusterStatsOsqDenseVectorAutoCalibration]?
-        @Rest
-        public var additional: [String: Int64]
+    public struct NodesTransportActionMessageStats: Hashable, Sendable, JSON.Coded {
+        public var count: Int64
+        public var totalSizeInBytes: Int64
+        public var histogram: [Elastic.Elasticsearch.NodesTransportMessageSizeHistogramBucket]
+        public var totalSize: Elastic.Elasticsearch.ByteSize?
 
-        public init(autoCalibration: [Elastic.Elasticsearch.ClusterStatsOsqDenseVectorAutoCalibration]? = nil, additional: [String: Int64] = [:]) {
-            self.autoCalibration = autoCalibration
-            self.additional = additional
+        public init(count: Int64, totalSizeInBytes: Int64, histogram: [Elastic.Elasticsearch.NodesTransportMessageSizeHistogramBucket], totalSize: Elastic.Elasticsearch.ByteSize? = nil) {
+            self.count = count
+            self.totalSizeInBytes = totalSizeInBytes
+            self.histogram = histogram
+            self.totalSize = totalSize
         }
     }
 }

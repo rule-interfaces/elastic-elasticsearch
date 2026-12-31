@@ -14,6 +14,7 @@ extension Elastic.Elasticsearch {
         public var regex: String?
         public var text: String?
 
+        @inline(never)
         public init(
             completion: Elastic.Elasticsearch.SearchCompletionSuggester? = nil,
             phrase: Elastic.Elasticsearch.SearchPhraseSuggester? = nil,

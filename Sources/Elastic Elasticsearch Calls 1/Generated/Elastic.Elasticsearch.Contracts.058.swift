@@ -1,6 +1,6 @@
 public import Elastic_Elasticsearch_Contracts_1
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import JSON
 
 extension Elastic.Elasticsearch.Path.Ccr.AutoFollow {
     public struct Item: Sendable {
@@ -19,10 +19,44 @@ extension Elastic.Elasticsearch.Path.Ccr.AutoFollow.Item {
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts1.Ccr.AutoFollow.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts1.Ccr.AutoFollow.Request.Replace
+        remoteCluster: String,
+        masterTimeout: String? = nil,
+        followIndexPattern: String? = nil,
+        leaderIndexPatterns: [String]? = nil,
+        leaderIndexExclusionPatterns: [String]? = nil,
+        maxOutstandingReadRequests: Int64? = nil,
+        settings: [String: JSON]? = nil,
+        maxOutstandingWriteRequests: Int64? = nil,
+        readPollTimeout: Elastic.Elasticsearch.Duration? = nil,
+        maxReadRequestOperationCount: Int64? = nil,
+        maxReadRequestSize: Elastic.Elasticsearch.ByteSize? = nil,
+        maxRetryDelay: Elastic.Elasticsearch.Duration? = nil,
+        maxWriteBufferCount: Int64? = nil,
+        maxWriteBufferSize: Elastic.Elasticsearch.ByteSize? = nil,
+        maxWriteRequestOperationCount: Int64? = nil,
+        maxWriteRequestSize: Elastic.Elasticsearch.ByteSize? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.ccr.autoFollow.replace(name: self.name, query, request)
+        try await self.contract.ccr.autoFollow.replace(
+            name: self.name,
+            ElasticElasticsearchContracts1.Ccr.AutoFollow.Request.ReplaceQuery(masterTimeout: masterTimeout),
+            ElasticElasticsearchContracts1.Ccr.AutoFollow.Request.Replace(
+                remoteCluster: remoteCluster,
+                followIndexPattern: followIndexPattern,
+                leaderIndexPatterns: leaderIndexPatterns,
+                leaderIndexExclusionPatterns: leaderIndexExclusionPatterns,
+                maxOutstandingReadRequests: maxOutstandingReadRequests,
+                settings: settings,
+                maxOutstandingWriteRequests: maxOutstandingWriteRequests,
+                readPollTimeout: readPollTimeout,
+                maxReadRequestOperationCount: maxReadRequestOperationCount,
+                maxReadRequestSize: maxReadRequestSize,
+                maxRetryDelay: maxRetryDelay,
+                maxWriteBufferCount: maxWriteBufferCount,
+                maxWriteBufferSize: maxWriteBufferSize,
+                maxWriteRequestOperationCount: maxWriteRequestOperationCount,
+                maxWriteRequestSize: maxWriteRequestSize
+            )
+        )
     }
 
     public func delete(masterTimeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {

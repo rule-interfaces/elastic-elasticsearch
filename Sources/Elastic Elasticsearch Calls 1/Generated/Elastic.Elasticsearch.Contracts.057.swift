@@ -1,5 +1,4 @@
 public import Elastic_Elasticsearch_Contracts_1
-public import Elastic_Elasticsearch_Types
 
 extension Elastic.Elasticsearch.Path.Ccr {
     public struct AutoFollow: Sendable {

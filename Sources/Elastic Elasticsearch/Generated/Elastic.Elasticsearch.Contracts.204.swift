@@ -1,20 +1,32 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_4
+public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_3
 
 extension Elastic.Elasticsearch.Path {
-    public struct Feature: Sendable {
+    public struct CustomInference: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let feature: String
+        package let taskType: String
+        package let customInferenceId: String
     }
 }
 
 extension Elastic.Elasticsearch.Path {
-    public func feature(_ feature: String) -> Elastic.Elasticsearch.Path.Feature { .init(contract: contract, feature: feature) }
+    public func customInference(_ taskType: String, _ customInferenceId: String) -> Elastic.Elasticsearch.Path.CustomInference {
+        .init(contract: contract, taskType: taskType, customInferenceId: customInferenceId)
+    }
 }
 
-extension Elastic.Elasticsearch.Path.Feature {
-    public func get(timeout: String? = nil, verbose: Bool? = nil, size: Int64? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.HealthReport.Reply.GetFeature {
-        try await self.contract.healthReport.get(feature: self.feature, ElasticElasticsearchContracts2.HealthReport.Request.GetFeatureQuery(timeout: timeout, verbose: verbose, size: size))
+extension Elastic.Elasticsearch.Path.CustomInference {
+    public func replace(
+        serviceSettings: Elastic.Elasticsearch.InferenceCustomServiceSettings,
+        chunkingSettings: Elastic.Elasticsearch.InferenceInferenceChunkingSettings? = nil,
+        taskSettings: Elastic.Elasticsearch.InferenceCustomTaskSettings? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceInferenceEndpointInfoCustom {
+        try await self.contract.inference.replace(
+            taskType: self.taskType,
+            customInferenceId: self.customInferenceId,
+            ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeCustomInferenceId(serviceSettings: serviceSettings, chunkingSettings: chunkingSettings, taskSettings: taskSettings)
+        )
     }
 }

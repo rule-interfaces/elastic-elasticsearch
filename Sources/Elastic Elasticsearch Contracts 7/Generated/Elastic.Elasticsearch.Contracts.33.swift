@@ -1,5 +1,6 @@
 import Coder_Macros
 public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -84,6 +85,7 @@ extension ElasticElasticsearchContracts7.Security.Settings.Request {
         @Named("security-tokens")
         public var securityTokens: Elastic.Elasticsearch.SecuritySecuritySettings?
 
+        @inline(never)
         public init(
             security: Elastic.Elasticsearch.SecuritySecuritySettings? = nil,
             securityProfile: Elastic.Elasticsearch.SecuritySecuritySettings? = nil,
@@ -109,6 +111,7 @@ extension ElasticElasticsearchContracts7.Security.Settings.Reply {
         @Named("security-tokens")
         public var securityTokens: Elastic.Elasticsearch.SecuritySecuritySettings
 
+        @inline(never)
         public init(
             security: Elastic.Elasticsearch.SecuritySecuritySettings,
             securityProfile: Elastic.Elasticsearch.SecuritySecuritySettings,

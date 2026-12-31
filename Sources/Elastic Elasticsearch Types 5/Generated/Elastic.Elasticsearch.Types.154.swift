@@ -30,6 +30,7 @@ extension Elastic.Elasticsearch {
         public var bulk: Elastic.Elasticsearch.BulkStats?
         public var shardStats: Elastic.Elasticsearch.IndicesStatsShardsTotalStats?
 
+        @inline(never)
         public init(
             completion: Elastic.Elasticsearch.CompletionStats? = nil,
             denseVector: Elastic.Elasticsearch.ClusterStatsDenseVectorStats? = nil,

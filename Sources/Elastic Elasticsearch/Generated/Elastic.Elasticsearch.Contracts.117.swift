@@ -1,20 +1,19 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_7
+public import Elastic_Elasticsearch_Types_1
 
-extension Elastic.Elasticsearch.Path.Security {
-    public struct Ids: Sendable {
+extension Elastic.Elasticsearch.Path.Slm {
+    public struct ExecuteRetention: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let ids: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security {
-    public func ids(_ ids: String) -> Elastic.Elasticsearch.Path.Security.Ids { .init(contract: contract, ids: ids) }
+extension Elastic.Elasticsearch.Path.Slm {
+    public var executeRetention: Elastic.Elasticsearch.Path.Slm.ExecuteRetention { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.Ids {
-    public func clearCache() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.ApiKey.Reply.ClearCache {
-        try await self.contract.security.apiKey.clearCache(ids: self.ids)
+extension Elastic.Elasticsearch.Path.Slm.ExecuteRetention {
+    public func callAsFunction(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.slm.executeRetention(ElasticElasticsearchContracts7.Slm.ExecuteRetention.RequestValues.CallAsFunctionQuery(masterTimeout: masterTimeout, timeout: timeout))
     }
 }

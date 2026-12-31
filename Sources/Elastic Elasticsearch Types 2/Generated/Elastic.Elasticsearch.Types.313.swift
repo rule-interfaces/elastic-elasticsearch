@@ -4,13 +4,17 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TransformGetNodeStatsTransformSchedulerStats: Hashable, Sendable, JSON.Coded {
-        public var registeredTransformCount: Int64
-        public var peekTransform: String?
+    public struct TermvectorsToken: Hashable, Sendable, JSON.Coded {
+        public var position: Int64
+        public var endOffset: Int64?
+        public var payload: String?
+        public var startOffset: Int64?
 
-        public init(registeredTransformCount: Int64, peekTransform: String? = nil) {
-            self.registeredTransformCount = registeredTransformCount
-            self.peekTransform = peekTransform
+        public init(position: Int64, endOffset: Int64? = nil, payload: String? = nil, startOffset: Int64? = nil) {
+            self.position = position
+            self.endOffset = endOffset
+            self.payload = payload
+            self.startOffset = startOffset
         }
     }
 }

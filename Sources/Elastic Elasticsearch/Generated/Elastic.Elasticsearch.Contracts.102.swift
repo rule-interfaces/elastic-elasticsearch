@@ -1,29 +1,28 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_1
 
-extension Elastic.Elasticsearch.Path.Security.Query {
-    public struct ApiKey: Sendable {
+extension Elastic.Elasticsearch.Path.Security.Uid {
+    public struct Disable: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let uid: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security.Query {
-    public var apiKey: Elastic.Elasticsearch.Path.Security.Query.ApiKey { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Security.Uid {
+    public var disable: Elastic.Elasticsearch.Path.Security.Uid.Disable { .init(contract: contract, uid: uid) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.Query.ApiKey {
-    public func get(
-        _ query: ElasticElasticsearchContracts7.Security.Query.ApiKey.Request.GetQuery,
-        _ request: ElasticElasticsearchContracts7.Security.Query.ApiKey.Request.Get
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Query.ApiKey.Reply.Get {
-        try await self.contract.security.query.apiKey.get(query, request)
+extension Elastic.Elasticsearch.Path.Security.Uid.Disable {
+    public func callAsFunction(
+        refresh: ElasticElasticsearchContracts7.Security.Profile.Disable.RequestValues.CallAsFunctionQuery.Refresh? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.security.profile.disable(uid: self.uid, ElasticElasticsearchContracts7.Security.Profile.Disable.RequestValues.CallAsFunctionQuery(refresh: refresh))
     }
 
-    public func create(
-        _ query: ElasticElasticsearchContracts7.Security.Query.ApiKey.Request.CreateQuery,
-        _ request: ElasticElasticsearchContracts7.Security.Query.ApiKey.Request.Create
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Query.ApiKey.Reply.Create {
-        try await self.contract.security.query.apiKey.create(query, request)
+    public func put(
+        refresh: ElasticElasticsearchContracts7.Security.Profile.Disable.RequestValues.PutQuery.Refresh? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.security.profile.disable.put(uid: self.uid, ElasticElasticsearchContracts7.Security.Profile.Disable.RequestValues.PutQuery(refresh: refresh))
     }
 }

@@ -3,17 +3,17 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InferenceEndpointMetadataModelIdentity: Hashable, Sendable, JSON.Coded {
-        public var creator: String?
-        public var family: String?
-        public var tier: String?
-        public var version: String?
+    public struct InferenceEndpointMetadataRegion: Hashable, Sendable, JSON.Coded {
+        public var csp: String?
+        public var region: String?
+        public var geo: String?
+        public var regionDisplayName: String?
 
-        public init(creator: String? = nil, family: String? = nil, tier: String? = nil, version: String? = nil) {
-            self.creator = creator
-            self.family = family
-            self.tier = tier
-            self.version = version
+        public init(csp: String? = nil, region: String? = nil, geo: String? = nil, regionDisplayName: String? = nil) {
+            self.csp = csp
+            self.region = region
+            self.geo = geo
+            self.regionDisplayName = regionDisplayName
         }
     }
 }

@@ -1,12 +1,12 @@
 public import Elastic_Elasticsearch_Calls_1
 
-extension Elastic.Elasticsearch.Path.Item {
-    public struct SearchableSnapshots: Sendable {
+extension Elastic.Elasticsearch.Path {
+    public struct ItemStep: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let index: String
+        package let alias: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Item {
-    public var searchableSnapshots: Elastic.Elasticsearch.Path.Item.SearchableSnapshots { .init(contract: contract, index: index) }
+extension Elastic.Elasticsearch.Path {
+    public func callAsFunction(_ alias: String) -> Elastic.Elasticsearch.Path.ItemStep { .init(contract: contract, alias: alias) }
 }

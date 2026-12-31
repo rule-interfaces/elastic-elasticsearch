@@ -33,6 +33,7 @@ extension Elastic.Elasticsearch {
         public var indices: Elastic.Elasticsearch.Indirect<Elastic.Elasticsearch.IndicesStatsShardStats>?
         public var repositories: [String: Elastic.Elasticsearch.NodesRepositorySnapshotStats]?
 
+        @inline(never)
         public init(
             adaptiveSelection: [String: Elastic.Elasticsearch.NodesAdaptiveSelection]? = nil,
             allocations: Elastic.Elasticsearch.NodesAllocations? = nil,

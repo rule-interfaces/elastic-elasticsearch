@@ -3,31 +3,31 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisTruncateTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisTruncateTokenFilter.TypeValue
+    public struct AnalysisUniqueTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisUniqueTokenFilter.TypeValue
         public var version: String?
-        public var length: Int64?
+        public var onlyOnSamePosition: Bool?
 
-        public init(version: String? = nil, length: Int64? = nil) {
+        public init(version: String? = nil, onlyOnSamePosition: Bool? = nil) {
             self.version = version
-            self.length = length
-            self.type = .truncate
+            self.onlyOnSamePosition = onlyOnSamePosition
+            self.type = .unique
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisTruncateTokenFilter.TypeValue, version: String?, length: Int64?) {
+        private init(type: Elastic.Elasticsearch.AnalysisUniqueTokenFilter.TypeValue, version: String?, onlyOnSamePosition: Bool?) {
             self.type = type
             self.version = version
-            self.length = length
+            self.onlyOnSamePosition = onlyOnSamePosition
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisTruncateTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisUniqueTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisTruncateTokenFilter {
+extension Elastic.Elasticsearch.AnalysisUniqueTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case truncate
+        case unique
     }
 }

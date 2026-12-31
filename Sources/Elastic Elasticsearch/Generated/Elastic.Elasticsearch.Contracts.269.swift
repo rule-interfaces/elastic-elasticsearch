@@ -1,31 +1,77 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_3
+public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_3
+public import Elastic_Elasticsearch_Types_4
+public import Elastic_Elasticsearch_Types_5
 
-extension Elastic.Elasticsearch.Path.Item.Explain {
-    public struct Item: Sendable {
+extension Elastic.Elasticsearch.Path.Item {
+    public struct Analyze: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let index: String
-        package let id: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Item.Explain {
-    public func callAsFunction(_ id: String) -> Elastic.Elasticsearch.Path.Item.Explain.Item { .init(contract: contract, index: index, id: id) }
+extension Elastic.Elasticsearch.Path.Item {
+    public var analyze: Elastic.Elasticsearch.Path.Item.Analyze { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.Item.Explain.Item {
+extension Elastic.Elasticsearch.Path.Item.Analyze {
     public func get(
-        _ query: ElasticElasticsearchContracts2.Explain.RequestValues.GetQuery,
-        _ request: ElasticElasticsearchContracts2.Explain.RequestValues.Get
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Explain.Reply.Get {
-        try await self.contract.explain.get(index: self.index, id: self.id, query, request)
+        index: String? = nil,
+        analyzer: String? = nil,
+        attributes: [String]? = nil,
+        charFilter: [Elastic.Elasticsearch.AnalysisCharFilter]? = nil,
+        explain: Bool? = nil,
+        field: String? = nil,
+        filter: [Elastic.Elasticsearch.AnalysisTokenFilter]? = nil,
+        normalizer: String? = nil,
+        text: Elastic.Elasticsearch.IndicesAnalyzeTextToAnalyze? = nil,
+        tokenizer: Elastic.Elasticsearch.AnalysisTokenizer? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts3.Analyze.Reply.GetIndex {
+        try await self.contract.analyze.get(
+            index: self.index,
+            ElasticElasticsearchContracts3.Analyze.RequestValues.GetIndexQuery(index: index),
+            ElasticElasticsearchContracts3.Analyze.RequestValues.GetIndex(
+                analyzer: analyzer,
+                attributes: attributes,
+                charFilter: charFilter,
+                explain: explain,
+                field: field,
+                filter: filter,
+                normalizer: normalizer,
+                text: text,
+                tokenizer: tokenizer
+            )
+        )
     }
 
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts2.Explain.RequestValues.CallAsFunctionQuery,
-        _ request: ElasticElasticsearchContracts2.Explain.RequestValues.CallAsFunction
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Explain.Reply.CallAsFunction {
-        try await self.contract.explain(index: self.index, id: self.id, query, request)
+        index: String? = nil,
+        analyzer: String? = nil,
+        attributes: [String]? = nil,
+        charFilter: [Elastic.Elasticsearch.AnalysisCharFilter]? = nil,
+        explain: Bool? = nil,
+        field: String? = nil,
+        filter: [Elastic.Elasticsearch.AnalysisTokenFilter]? = nil,
+        normalizer: String? = nil,
+        text: Elastic.Elasticsearch.IndicesAnalyzeTextToAnalyze? = nil,
+        tokenizer: Elastic.Elasticsearch.AnalysisTokenizer? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts3.Analyze.Reply.CallAsFunctionIndex {
+        try await self.contract.analyze(
+            index: self.index,
+            ElasticElasticsearchContracts3.Analyze.RequestValues.CallAsFunctionIndexQuery(index: index),
+            ElasticElasticsearchContracts3.Analyze.RequestValues.CallAsFunctionIndex(
+                analyzer: analyzer,
+                attributes: attributes,
+                charFilter: charFilter,
+                explain: explain,
+                field: field,
+                filter: filter,
+                normalizer: normalizer,
+                text: text,
+                tokenizer: tokenizer
+            )
+        )
     }
 }

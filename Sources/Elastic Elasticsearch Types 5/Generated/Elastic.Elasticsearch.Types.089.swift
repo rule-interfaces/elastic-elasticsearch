@@ -12,6 +12,7 @@ extension Elastic.Elasticsearch {
         @Named("_name")
         public var name: String?
 
+        @inline(never)
         public init(big: Elastic.Elasticsearch.QueryDslSpanQuery, little: Elastic.Elasticsearch.QueryDslSpanQuery, boost: Double? = nil, name: String? = nil) {
             self.big = big
             self.little = little

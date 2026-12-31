@@ -3,28 +3,28 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisRussianStemTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisRussianStemTokenFilter.TypeValue
+    public struct AnalysisScandinavianFoldingTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisScandinavianFoldingTokenFilter.TypeValue
         public var version: String?
 
         public init(version: String? = nil) {
             self.version = version
-            self.type = .russianStem
+            self.type = .scandinavianFolding
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisRussianStemTokenFilter.TypeValue, version: String?) {
+        private init(type: Elastic.Elasticsearch.AnalysisScandinavianFoldingTokenFilter.TypeValue, version: String?) {
             self.type = type
             self.version = version
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisRussianStemTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisScandinavianFoldingTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisRussianStemTokenFilter {
+extension Elastic.Elasticsearch.AnalysisScandinavianFoldingTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case russianStem = "russian_stem"
+        case scandinavianFolding = "scandinavian_folding"
     }
 }

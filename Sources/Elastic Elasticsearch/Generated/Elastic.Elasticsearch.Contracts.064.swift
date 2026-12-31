@@ -1,33 +1,40 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
+public import JSON
 
-extension Elastic.Elasticsearch.Path.Security {
-    public struct Role: Sendable {
+extension Elastic.Elasticsearch.Path.Security.User.Item {
+    public struct Password: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let username: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security {
-    public var role: Elastic.Elasticsearch.Path.Security.Role { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Security.User.Item {
+    public var password: Elastic.Elasticsearch.Path.Security.User.Item.Password { .init(contract: contract, username: username) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.Role {
-    public func get(includeImplicit: Bool? = nil) async throws(Elastic.Elasticsearch.Failure) -> [String: Elastic.Elasticsearch.SecurityGetRoleRole] {
-        try await self.contract.security.role.get(ElasticElasticsearchContracts7.Security.Role.Request.GetQuery(includeImplicit: includeImplicit))
+extension Elastic.Elasticsearch.Path.Security.User.Item.Password {
+    public func callAsFunction(
+        refresh: ElasticElasticsearchContracts7.Security.User.Password.RequestValues.CallAsFunctionUsernameQuery.Refresh? = nil,
+        password: String? = nil,
+        passwordHash: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> JSON {
+        try await self.contract.security.user.password(
+            username: self.username,
+            ElasticElasticsearchContracts7.Security.User.Password.RequestValues.CallAsFunctionUsernameQuery(refresh: refresh),
+            ElasticElasticsearchContracts7.Security.User.Password.RequestValues.CallAsFunctionUsername(password: password, passwordHash: passwordHash)
+        )
     }
 
-    public func create(
-        _ query: ElasticElasticsearchContracts7.Security.Role.Request.CreateQuery,
-        _ request: ElasticElasticsearchContracts7.Security.Role.Request.Create
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Role.Reply.Create {
-        try await self.contract.security.role.create(query, request)
-    }
-
-    public func delete(
-        _ query: ElasticElasticsearchContracts7.Security.Role.Request.DeleteQuery2,
-        _ request: ElasticElasticsearchContracts7.Security.Role.Request.DeleteQuery
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Role.Reply.DeleteQuery {
-        try await self.contract.security.role.delete(query, request)
+    public func put(
+        refresh: ElasticElasticsearchContracts7.Security.User.Password.RequestValues.PutUsernameQuery.Refresh? = nil,
+        password: String? = nil,
+        passwordHash: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> JSON {
+        try await self.contract.security.user.password.put(
+            username: self.username,
+            ElasticElasticsearchContracts7.Security.User.Password.RequestValues.PutUsernameQuery(refresh: refresh),
+            ElasticElasticsearchContracts7.Security.User.Password.RequestValues.PutUsername(password: password, passwordHash: passwordHash)
+        )
     }
 }

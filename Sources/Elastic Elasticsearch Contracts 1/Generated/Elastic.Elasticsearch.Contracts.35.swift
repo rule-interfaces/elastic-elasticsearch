@@ -1,6 +1,7 @@
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_2
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -75,6 +76,7 @@ extension ElasticElasticsearchContracts1.Ccr.Follow.Request {
         public var readPollTimeout: Elastic.Elasticsearch.Duration?
         public var settings: Elastic.Elasticsearch.IndicesIndexSettings?
 
+        @inline(never)
         public init(
             leaderIndex: String,
             remoteCluster: String,

@@ -1,52 +1,30 @@
 public import Elastic_Elasticsearch_Calls_1
-import Elastic_Elasticsearch_Contracts_3
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_1
-public import Elastic_Elasticsearch_Types_4
+public import Elastic_Elasticsearch_Contracts_5
+public import Elastic_Elasticsearch_Types_6
 
-extension Elastic.Elasticsearch.Path.Item {
-    public struct ReloadSearchAnalyzers: Sendable {
+extension Elastic.Elasticsearch.Path.Item.Msearch {
+    public struct Template: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let index: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Item {
-    public var reloadSearchAnalyzers: Elastic.Elasticsearch.Path.Item.ReloadSearchAnalyzers { .init(contract: contract, index: index) }
+extension Elastic.Elasticsearch.Path.Item.Msearch {
+    public var template: Elastic.Elasticsearch.Path.Item.Msearch.Template { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.Item.ReloadSearchAnalyzers {
+extension Elastic.Elasticsearch.Path.Item.Msearch.Template {
     public func get(
-        allowNoIndices: Bool? = nil,
-        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
-        ignoreUnavailable: Bool? = nil,
-        resource: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.IndicesReloadSearchAnalyzersReloadResult {
-        try await self.contract.reloadSearchAnalyzers.get(
-            index: self.index,
-            ElasticElasticsearchContracts3.ReloadSearchAnalyzers.RequestValues.GetQuery(
-                allowNoIndices: allowNoIndices,
-                expandWildcards: expandWildcards,
-                ignoreUnavailable: ignoreUnavailable,
-                resource: resource
-            )
-        )
+        _ query: ElasticElasticsearchContracts5.Msearch.Template.RequestValues.GetIndexQuery,
+        _ request: [Elastic.Elasticsearch.MsearchTemplateRequestItem]
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.MsearchMultiSearchResult {
+        try await self.contract.msearch.template.get(index: self.index, query, request)
     }
 
     public func callAsFunction(
-        allowNoIndices: Bool? = nil,
-        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
-        ignoreUnavailable: Bool? = nil,
-        resource: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.IndicesReloadSearchAnalyzersReloadResult {
-        try await self.contract.reloadSearchAnalyzers(
-            index: self.index,
-            ElasticElasticsearchContracts3.ReloadSearchAnalyzers.RequestValues.CallAsFunctionQuery(
-                allowNoIndices: allowNoIndices,
-                expandWildcards: expandWildcards,
-                ignoreUnavailable: ignoreUnavailable,
-                resource: resource
-            )
-        )
+        _ query: ElasticElasticsearchContracts5.Msearch.Template.RequestValues.CallAsFunctionIndexQuery,
+        _ request: [Elastic.Elasticsearch.MsearchTemplateRequestItem]
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.MsearchMultiSearchResult {
+        try await self.contract.msearch.template(index: self.index, query, request)
     }
 }

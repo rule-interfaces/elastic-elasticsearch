@@ -11,6 +11,7 @@ extension Elastic.Elasticsearch {
         public var policy: Elastic.Elasticsearch.IlmPolicy
         public var version: Int64
 
+        @inline(never)
         public init(modifiedDate: Elastic.Elasticsearch.DateTime, policy: Elastic.Elasticsearch.IlmPolicy, version: Int64) {
             self.modifiedDate = modifiedDate
             self.policy = policy
@@ -26,6 +27,7 @@ extension Elastic.Elasticsearch {
         @Named("_meta")
         public var meta: [String: JSON]?
 
+        @inline(never)
         public init(phases: Elastic.Elasticsearch.IlmPhases, meta: [String: JSON]? = nil) {
             self.phases = phases
             self.meta = meta

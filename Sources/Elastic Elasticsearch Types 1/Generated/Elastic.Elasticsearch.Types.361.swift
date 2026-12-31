@@ -3,15 +3,13 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AggregationsNonStationary: Hashable, Sendable, JSON.Coded {
+    public struct AggregationsSpike: Hashable, Sendable, JSON.Coded {
         public var pValue: Double
-        public var rValue: Double
-        public var trend: String
+        public var changePoint: Int64
 
-        public init(pValue: Double, rValue: Double, trend: String) {
+        public init(pValue: Double, changePoint: Int64) {
             self.pValue = pValue
-            self.rValue = rValue
-            self.trend = trend
+            self.changePoint = changePoint
         }
     }
 }

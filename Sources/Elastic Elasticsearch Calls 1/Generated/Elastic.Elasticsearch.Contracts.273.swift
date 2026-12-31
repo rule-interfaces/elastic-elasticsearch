@@ -1,5 +1,4 @@
 public import Elastic_Elasticsearch_Contracts_5
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_4
 public import Elastic_Elasticsearch_Types_5
 

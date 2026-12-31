@@ -1,51 +1,49 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_3
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_1
-public import Elastic_Elasticsearch_Types_4
+public import Elastic_Elasticsearch_Types_2
+public import Elastic_Elasticsearch_Types_5
+public import JSON
 
-extension Elastic.Elasticsearch.Path.Item {
-    public struct Mapping: Sendable {
+extension Elastic.Elasticsearch.Path.Item.Split {
+    public struct Item: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let index: String
+        package let target: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Item {
-    public var mapping: Elastic.Elasticsearch.Path.Item.Mapping { .init(contract: contract, index: index) }
+extension Elastic.Elasticsearch.Path.Item.Split {
+    public func callAsFunction(_ target: String) -> Elastic.Elasticsearch.Path.Item.Split.Item { .init(contract: contract, index: index, target: target) }
 }
 
-extension Elastic.Elasticsearch.Path.Item.Mapping {
-    public func get(
-        allowNoIndices: Bool? = nil,
-        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
-        ignoreUnavailable: Bool? = nil,
-        local: Bool? = nil,
-        masterTimeout: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> [String: Elastic.Elasticsearch.IndicesGetMappingIndexMappingRecord] {
-        try await self.contract.mapping.get(
+extension Elastic.Elasticsearch.Path.Item.Split.Item {
+    public func callAsFunction(
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        waitForActiveShards: Elastic.Elasticsearch.TypesWaitForActiveShardsForm? = nil,
+        aliases: [String: Elastic.Elasticsearch.IndicesAlias]? = nil,
+        settings: [String: JSON]? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts3.Split.Reply.CallAsFunction {
+        try await self.contract.split(
             index: self.index,
-            ElasticElasticsearchContracts3.Mapping.Request.GetIndexQuery(
-                allowNoIndices: allowNoIndices,
-                expandWildcards: expandWildcards,
-                ignoreUnavailable: ignoreUnavailable,
-                local: local,
-                masterTimeout: masterTimeout
-            )
+            target: self.target,
+            ElasticElasticsearchContracts3.Split.RequestValues.CallAsFunctionQuery(masterTimeout: masterTimeout, timeout: timeout, waitForActiveShards: waitForActiveShards),
+            ElasticElasticsearchContracts3.Split.RequestValues.CallAsFunction(aliases: aliases, settings: settings)
         )
     }
 
-    public func create(
-        _ query: ElasticElasticsearchContracts3.Mapping.Request.CreateQuery,
-        _ request: ElasticElasticsearchContracts3.Mapping.Request.Create
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.IndicesResponseBase {
-        try await self.contract.mapping.create(index: self.index, query, request)
-    }
-
-    public func replace(
-        _ query: ElasticElasticsearchContracts3.Mapping.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts3.Mapping.Request.Replace
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.IndicesResponseBase {
-        try await self.contract.mapping.replace(index: self.index, query, request)
+    public func put(
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        waitForActiveShards: Elastic.Elasticsearch.TypesWaitForActiveShardsForm? = nil,
+        aliases: [String: Elastic.Elasticsearch.IndicesAlias]? = nil,
+        settings: [String: JSON]? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts3.Split.Reply.Put {
+        try await self.contract.split.put(
+            index: self.index,
+            target: self.target,
+            ElasticElasticsearchContracts3.Split.RequestValues.PutQuery(masterTimeout: masterTimeout, timeout: timeout, waitForActiveShards: waitForActiveShards),
+            ElasticElasticsearchContracts3.Split.RequestValues.Put(aliases: aliases, settings: settings)
+        )
     }
 }

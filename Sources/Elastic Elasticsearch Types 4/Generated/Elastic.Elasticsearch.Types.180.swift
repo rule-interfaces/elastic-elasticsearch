@@ -27,6 +27,7 @@ extension Elastic.Elasticsearch {
         public var stopTimeInMillis: Int64?
         public var totalTime: Elastic.Elasticsearch.Duration?
 
+        @inline(never)
         public init(
             id: Int64,
             index: Elastic.Elasticsearch.IndicesRecoveryRecoveryIndexStatus,

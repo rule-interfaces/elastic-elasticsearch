@@ -1,4 +1,4 @@
-public import Elastic_Elasticsearch_Contracts_2
+import Elastic_Elasticsearch_Contracts_2
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_5
@@ -20,10 +20,15 @@ extension Elastic.Elasticsearch.Path.Ilm.PolicyStep {
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts2.Ilm.Policy.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts2.Ilm.Policy.Request.Replace
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        policy: Elastic.Elasticsearch.IlmPolicy? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.ilm.policy.replace(policy: self.policy, query, request)
+        try await self.contract.ilm.policy.replace(
+            policy: self.policy,
+            ElasticElasticsearchContracts2.Ilm.Policy.Request.ReplaceQuery(masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts2.Ilm.Policy.Request.Replace(policy: policy)
+        )
     }
 
     public func delete(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {

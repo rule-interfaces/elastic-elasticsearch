@@ -4,35 +4,28 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WatcherTimeOfYear: Hashable, Sendable, JSON.Coded {
+    public struct WatcherTimeOfWeek: Hashable, Sendable, JSON.Coded {
         public var at: [String]
-        public var int: [Elastic.Elasticsearch.WatcherTimeOfYear.Int]
-        public var on: [Int64]
+        public var on: [Elastic.Elasticsearch.WatcherTimeOfWeek.On]
 
-        public init(at: [String], int: [Elastic.Elasticsearch.WatcherTimeOfYear.Int], on: [Int64]) {
+        public init(at: [String], on: [Elastic.Elasticsearch.WatcherTimeOfWeek.On]) {
             self.at = at
-            self.int = int
             self.on = on
         }
     }
 }
 
-extension Elastic.Elasticsearch.WatcherTimeOfYear.Int {
+extension Elastic.Elasticsearch.WatcherTimeOfWeek.On {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "january": .january
-            case "february": .february
-            case "march": .march
-            case "april": .april
-            case "may": .may
-            case "june": .june
-            case "july": .july
-            case "august": .august
-            case "september": .september
-            case "october": .october
-            case "november": .november
-            case "december": .december
+            case "sunday": .sunday
+            case "monday": .monday
+            case "tuesday": .tuesday
+            case "wednesday": .wednesday
+            case "thursday": .thursday
+            case "friday": .friday
+            case "saturday": .saturday
             default: .other(rawValue)
             }
     }
@@ -41,37 +34,27 @@ extension Elastic.Elasticsearch.WatcherTimeOfYear.Int {
 
     public var description: String {
         switch self {
-        case .january: "january"
-        case .february: "february"
-        case .march: "march"
-        case .april: "april"
-        case .may: "may"
-        case .june: "june"
-        case .july: "july"
-        case .august: "august"
-        case .september: "september"
-        case .october: "october"
-        case .november: "november"
-        case .december: "december"
+        case .sunday: "sunday"
+        case .monday: "monday"
+        case .tuesday: "tuesday"
+        case .wednesday: "wednesday"
+        case .thursday: "thursday"
+        case .friday: "friday"
+        case .saturday: "saturday"
         case .other(let value): value
         }
     }
 }
 
-extension Elastic.Elasticsearch.WatcherTimeOfYear {
-    public enum Int: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case january
-        case february
-        case march
-        case april
-        case may
-        case june
-        case july
-        case august
-        case september
-        case october
-        case november
-        case december
+extension Elastic.Elasticsearch.WatcherTimeOfWeek {
+    public enum On: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case sunday
+        case monday
+        case tuesday
+        case wednesday
+        case thursday
+        case friday
+        case saturday
         case other(String)
     }
 }

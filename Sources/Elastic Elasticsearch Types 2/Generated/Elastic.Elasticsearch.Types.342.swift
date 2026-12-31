@@ -4,40 +4,17 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ScoreSort: Hashable, Sendable, JSON.Coded {
-        public var order: Elastic.Elasticsearch.ScoreSort.Order?
+    public struct QueryDslTermsLookup: Hashable, Sendable, JSON.Coded {
+        public var index: String
+        public var id: String
+        public var path: String
+        public var routing: String?
 
-        public init(order: Elastic.Elasticsearch.ScoreSort.Order? = nil) {
-            self.order = order
+        public init(index: String, id: String, path: String, routing: String? = nil) {
+            self.index = index
+            self.id = id
+            self.path = path
+            self.routing = routing
         }
-    }
-}
-
-extension Elastic.Elasticsearch.ScoreSort.Order {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "asc": .asc
-            case "desc": .desc
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .asc: "asc"
-        case .desc: "desc"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Elastic.Elasticsearch.ScoreSort {
-    public enum Order: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case asc
-        case desc
-        case other(String)
     }
 }

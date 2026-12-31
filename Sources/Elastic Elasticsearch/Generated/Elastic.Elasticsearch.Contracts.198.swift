@@ -1,21 +1,38 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_4
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_3
 
-extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public struct Pipeline: Sendable {
+extension Elastic.Elasticsearch.Path {
+    public struct AmazonsagemakerInference: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let connectorId: String
+        package let taskType: String
+        package let amazonsagemakerInferenceId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public var pipeline: Elastic.Elasticsearch.Path.ConnectorStep.Pipeline { .init(contract: contract, connectorId: connectorId) }
+extension Elastic.Elasticsearch.Path {
+    public func amazonsagemakerInference(_ taskType: String, _ amazonsagemakerInferenceId: String) -> Elastic.Elasticsearch.Path.AmazonsagemakerInference {
+        .init(contract: contract, taskType: taskType, amazonsagemakerInferenceId: amazonsagemakerInferenceId)
+    }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep.Pipeline {
-    public func replace(pipeline: Elastic.Elasticsearch.ConnectorIngestPipelineParams) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Pipeline.Reply.Replace {
-        try await self.contract.connector.pipeline.replace(connectorId: self.connectorId, ElasticElasticsearchContracts2.Connector.Pipeline.Request.Replace(pipeline: pipeline))
+extension Elastic.Elasticsearch.Path.AmazonsagemakerInference {
+    public func replace(
+        serviceSettings: Elastic.Elasticsearch.InferenceAmazonSageMakerServiceSettings,
+        timeout: String? = nil,
+        chunkingSettings: Elastic.Elasticsearch.InferenceInferenceChunkingSettings? = nil,
+        taskSettings: Elastic.Elasticsearch.InferenceAmazonSageMakerTaskSettings? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceInferenceEndpointInfoAmazonSageMaker {
+        try await self.contract.inference.replace(
+            taskType: self.taskType,
+            amazonsagemakerInferenceId: self.amazonsagemakerInferenceId,
+            ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeAmazonsagemakerInferenceIdQuery(timeout: timeout),
+            ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeAmazonsagemakerInferenceId(
+                serviceSettings: serviceSettings,
+                chunkingSettings: chunkingSettings,
+                taskSettings: taskSettings
+            )
+        )
     }
 }

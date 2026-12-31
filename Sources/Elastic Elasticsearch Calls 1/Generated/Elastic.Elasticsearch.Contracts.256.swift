@@ -1,5 +1,4 @@
 public import Elastic_Elasticsearch_Contracts_5
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
 
 extension Elastic.Elasticsearch.Path.Ml.AnomalyDetectors.Item.Results {

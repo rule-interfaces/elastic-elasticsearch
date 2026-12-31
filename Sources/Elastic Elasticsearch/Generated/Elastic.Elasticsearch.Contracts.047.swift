@@ -1,12 +1,21 @@
 public import Elastic_Elasticsearch_Calls_1
 
-extension Elastic.Elasticsearch.Path.Application.Collection {
-    public struct Event: Sendable {
+extension Elastic.Elasticsearch.Path {
+    public struct Security: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let collectionName: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Application.Collection {
-    public var event: Elastic.Elasticsearch.Path.Application.Collection.Event { .init(contract: contract, collectionName: collectionName) }
+extension Elastic.Elasticsearch.Path {
+    public var security: Elastic.Elasticsearch.Path.Security { .init(contract: contract) }
+}
+
+extension Elastic.Elasticsearch.Path.Security {
+    public struct Profile: Sendable {
+        package let contract: ElasticElasticsearchContracts.API
+    }
+}
+
+extension Elastic.Elasticsearch.Path.Security {
+    public var profile: Elastic.Elasticsearch.Path.Security.Profile { .init(contract: contract) }
 }

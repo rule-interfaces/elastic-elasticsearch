@@ -1,36 +1,31 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_5
-public import JSON
+import Elastic_Elasticsearch_Contracts_6
+public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_2
+public import Elastic_Elasticsearch_Types_3
 
-extension Elastic.Elasticsearch.Path.Render.Template {
+extension Elastic.Elasticsearch.Path.Application.Analytics {
     public struct Item: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let id: String
+        package let name: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Render.Template {
-    public func callAsFunction(_ id: String) -> Elastic.Elasticsearch.Path.Render.Template.Item { .init(contract: contract, id: id) }
+extension Elastic.Elasticsearch.Path.Application.Analytics {
+    public func callAsFunction(_ name: String) -> Elastic.Elasticsearch.Path.Application.Analytics.Item { .init(contract: contract, name: name) }
 }
 
-extension Elastic.Elasticsearch.Path.Render.Template.Item {
-    public func get(
-        id: String? = nil,
-        file: String? = nil,
-        params: [String: JSON]? = nil,
-        source: Elastic.Elasticsearch.ScriptSource? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Render.Template.Reply.GetId {
-        try await self.contract.render.template.get(id: self.id, ElasticElasticsearchContracts6.Render.Template.RequestValues.GetId(id: id, file: file, params: params, source: source))
+extension Elastic.Elasticsearch.Path.Application.Analytics.Item {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func get() async throws(Elastic.Elasticsearch.Failure) -> [String: Elastic.Elasticsearch.SearchApplicationAnalyticsCollection] {
+        try await self.contract.application.analytics.get(name: self.name)
     }
 
-    public func callAsFunction(
-        id: String? = nil,
-        file: String? = nil,
-        params: [String: JSON]? = nil,
-        source: Elastic.Elasticsearch.ScriptSource? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Render.Template.Reply.CallAsFunctionId {
-        try await self.contract.render.template(id: self.id, ElasticElasticsearchContracts6.Render.Template.RequestValues.CallAsFunctionId(id: id, file: file, params: params, source: source))
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func replace() async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.SearchApplicationPutBehavioralAnalyticsAnalyticsAcknowledgeResponseBase {
+        try await self.contract.application.analytics.replace(name: self.name)
     }
+
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func delete() async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase { try await self.contract.application.analytics.delete(name: self.name) }
 }

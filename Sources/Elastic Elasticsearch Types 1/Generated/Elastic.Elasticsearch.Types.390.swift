@@ -3,17 +3,28 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IndicesStatsShardLease: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var retainingSeqNo: Int64
-        public var timestamp: Int64
-        public var source: String
+    public struct InferenceTextContent: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.InferenceTextContent.TypeValue
+        public var text: String
 
-        public init(id: String, retainingSeqNo: Int64, timestamp: Int64, source: String) {
-            self.id = id
-            self.retainingSeqNo = retainingSeqNo
-            self.timestamp = timestamp
-            self.source = source
+        public init(text: String) {
+            self.text = text
+            self.type = .text
         }
+
+        private init(type: Elastic.Elasticsearch.InferenceTextContent.TypeValue, text: String) {
+            self.type = type
+            self.text = text
+        }
+    }
+}
+
+extension Elastic.Elasticsearch.InferenceTextContent.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Elastic.Elasticsearch.InferenceTextContent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case text
     }
 }

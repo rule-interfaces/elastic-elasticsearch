@@ -1,39 +1,18 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_2
-public import Elastic_Elasticsearch_Types_4
+public import Elastic_Elasticsearch_Contracts_8
 
-extension Elastic.Elasticsearch.Path {
-    public struct Tasks: Sendable {
+extension Elastic.Elasticsearch.Path.Transform {
+    public struct Upgrade: Sendable {
         package let contract: ElasticElasticsearchContracts.API
     }
 }
 
-extension Elastic.Elasticsearch.Path {
-    public var tasks: Elastic.Elasticsearch.Path.Tasks { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Transform {
+    public var upgrade: Elastic.Elasticsearch.Path.Transform.Upgrade { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Tasks {
-    public func get(
-        actions: ElasticElasticsearchContracts7.Tasks.Request.GetQuery.Actions? = nil,
-        detailed: Bool? = nil,
-        groupBy: ElasticElasticsearchContracts7.Tasks.Request.GetQuery.GroupBy? = nil,
-        nodes: Elastic.Elasticsearch.NodeIdsForm? = nil,
-        parentTaskId: String? = nil,
-        timeout: String? = nil,
-        waitForCompletion: Bool? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.TasksTaskListResponseBase {
-        try await self.contract.tasks.get(
-            ElasticElasticsearchContracts7.Tasks.Request.GetQuery(
-                actions: actions,
-                detailed: detailed,
-                groupBy: groupBy,
-                nodes: nodes,
-                parentTaskId: parentTaskId,
-                timeout: timeout,
-                waitForCompletion: waitForCompletion
-            )
-        )
+extension Elastic.Elasticsearch.Path.Transform.Upgrade {
+    public func callAsFunction(dryRun: Bool? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Transform.Upgrade.Reply.CallAsFunction {
+        try await self.contract.transform.upgrade(ElasticElasticsearchContracts8.Transform.Upgrade.RequestValues.CallAsFunctionQuery(dryRun: dryRun, timeout: timeout))
     }
 }

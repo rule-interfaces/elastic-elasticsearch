@@ -3,26 +3,26 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisSynonymGraphTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter.TypeValue
+    public struct AnalysisSynonymTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisSynonymTokenFilter.TypeValue
         public var version: String?
         public var expand: Bool?
-        public var format: Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter.Format?
+        public var format: Elastic.Elasticsearch.AnalysisSynonymTokenFilter.Format?
         public var lenient: Bool?
         public var synonyms: [String]?
         public var synonymsPath: String?
-        public var synonymsSet: Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter.SynonymsSet?
+        public var synonymsSet: Elastic.Elasticsearch.AnalysisSynonymTokenFilter.SynonymsSet?
         public var tokenizer: String?
         public var updateable: Bool?
 
         public init(
             version: String? = nil,
             expand: Bool? = nil,
-            format: Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter.Format? = nil,
+            format: Elastic.Elasticsearch.AnalysisSynonymTokenFilter.Format? = nil,
             lenient: Bool? = nil,
             synonyms: [String]? = nil,
             synonymsPath: String? = nil,
-            synonymsSet: Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter.SynonymsSet? = nil,
+            synonymsSet: Elastic.Elasticsearch.AnalysisSynonymTokenFilter.SynonymsSet? = nil,
             tokenizer: String? = nil,
             updateable: Bool? = nil
         ) {
@@ -35,18 +35,18 @@ extension Elastic.Elasticsearch {
             self.synonymsSet = synonymsSet
             self.tokenizer = tokenizer
             self.updateable = updateable
-            self.type = .synonymGraph
+            self.type = .synonym
         }
 
         private init(
-            type: Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter.TypeValue,
+            type: Elastic.Elasticsearch.AnalysisSynonymTokenFilter.TypeValue,
             version: String?,
             expand: Bool?,
-            format: Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter.Format?,
+            format: Elastic.Elasticsearch.AnalysisSynonymTokenFilter.Format?,
             lenient: Bool?,
             synonyms: [String]?,
             synonymsPath: String?,
-            synonymsSet: Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter.SynonymsSet?,
+            synonymsSet: Elastic.Elasticsearch.AnalysisSynonymTokenFilter.SynonymsSet?,
             tokenizer: String?,
             updateable: Bool?
         ) {
@@ -64,7 +64,7 @@ extension Elastic.Elasticsearch {
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter.Format {
+extension Elastic.Elasticsearch.AnalysisSynonymTokenFilter.Format {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -85,7 +85,7 @@ extension Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter.Format {
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter.SynonymsSet {
+extension Elastic.Elasticsearch.AnalysisSynonymTokenFilter.SynonymsSet {
     public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -104,11 +104,11 @@ extension Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter.SynonymsSet {
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisSynonymTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter {
+extension Elastic.Elasticsearch.AnalysisSynonymTokenFilter {
     public enum Format: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case solr
         case wordnet
@@ -116,7 +116,7 @@ extension Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter {
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter {
+extension Elastic.Elasticsearch.AnalysisSynonymTokenFilter {
     public enum SynonymsSet: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
         indirect case list([String])
@@ -124,8 +124,8 @@ extension Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter {
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisSynonymGraphTokenFilter {
+extension Elastic.Elasticsearch.AnalysisSynonymTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case synonymGraph = "synonym_graph"
+        case synonym
     }
 }

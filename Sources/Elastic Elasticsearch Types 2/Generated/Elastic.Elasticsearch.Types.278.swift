@@ -4,37 +4,31 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BulkStats: Hashable, Sendable, JSON.Coded {
-        public var totalOperations: Int64
-        public var totalTimeInMillis: Int64
-        public var totalSizeInBytes: Int64
-        public var avgTimeInMillis: Int64
-        public var avgSizeInBytes: Int64
-        public var totalTime: Elastic.Elasticsearch.Duration?
-        public var totalSize: Elastic.Elasticsearch.ByteSize?
-        public var avgTime: Elastic.Elasticsearch.Duration?
-        public var avgSize: Elastic.Elasticsearch.ByteSize?
+    public struct TranslogStats: Hashable, Sendable, JSON.Coded {
+        public var earliestLastModifiedAge: Int64
+        public var operations: Int64
+        public var sizeInBytes: Int64
+        public var uncommittedOperations: Int64
+        public var uncommittedSizeInBytes: Int64
+        public var size: String?
+        public var uncommittedSize: String?
 
         public init(
-            totalOperations: Int64,
-            totalTimeInMillis: Int64,
-            totalSizeInBytes: Int64,
-            avgTimeInMillis: Int64,
-            avgSizeInBytes: Int64,
-            totalTime: Elastic.Elasticsearch.Duration? = nil,
-            totalSize: Elastic.Elasticsearch.ByteSize? = nil,
-            avgTime: Elastic.Elasticsearch.Duration? = nil,
-            avgSize: Elastic.Elasticsearch.ByteSize? = nil
+            earliestLastModifiedAge: Int64,
+            operations: Int64,
+            sizeInBytes: Int64,
+            uncommittedOperations: Int64,
+            uncommittedSizeInBytes: Int64,
+            size: String? = nil,
+            uncommittedSize: String? = nil
         ) {
-            self.totalOperations = totalOperations
-            self.totalTimeInMillis = totalTimeInMillis
-            self.totalSizeInBytes = totalSizeInBytes
-            self.avgTimeInMillis = avgTimeInMillis
-            self.avgSizeInBytes = avgSizeInBytes
-            self.totalTime = totalTime
-            self.totalSize = totalSize
-            self.avgTime = avgTime
-            self.avgSize = avgSize
+            self.earliestLastModifiedAge = earliestLastModifiedAge
+            self.operations = operations
+            self.sizeInBytes = sizeInBytes
+            self.uncommittedOperations = uncommittedOperations
+            self.uncommittedSizeInBytes = uncommittedSizeInBytes
+            self.size = size
+            self.uncommittedSize = uncommittedSize
         }
     }
 }

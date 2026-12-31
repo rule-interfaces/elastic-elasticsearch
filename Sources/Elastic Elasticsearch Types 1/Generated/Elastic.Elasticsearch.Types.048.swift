@@ -38,6 +38,7 @@ extension Elastic.Elasticsearch {
         public var indexedDocumentsExpAvg: String?
         public var processedDocumentsExpAvg: String?
 
+        @inline(never)
         public init(
             id: String? = nil,
             state: String? = nil,

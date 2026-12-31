@@ -1,30 +1,27 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
 
-extension Elastic.Elasticsearch.Path.Item {
-    public struct Count: Sendable {
+extension Elastic.Elasticsearch.Path.Item.Fleet {
+    public struct GlobalCheckpoints: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let index: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Item {
-    public var count: Elastic.Elasticsearch.Path.Item.Count { .init(contract: contract, index: index) }
+extension Elastic.Elasticsearch.Path.Item.Fleet {
+    public var globalCheckpoints: Elastic.Elasticsearch.Path.Item.Fleet.GlobalCheckpoints { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.Item.Count {
+extension Elastic.Elasticsearch.Path.Item.Fleet.GlobalCheckpoints {
     public func get(
-        _ query: ElasticElasticsearchContracts2.Count.RequestValues.GetIndexQuery,
-        _ request: ElasticElasticsearchContracts2.Count.RequestValues.GetIndex
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Count.Reply.GetIndex {
-        try await self.contract.count.get(index: self.index, query, request)
-    }
-
-    public func callAsFunction(
-        _ query: ElasticElasticsearchContracts2.Count.RequestValues.CallAsFunctionIndexQuery,
-        _ request: ElasticElasticsearchContracts2.Count.RequestValues.CallAsFunctionIndex
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Count.Reply.CallAsFunctionIndex {
-        try await self.contract.count(index: self.index, query, request)
+        waitForAdvance: Bool? = nil,
+        waitForIndex: Bool? = nil,
+        checkpoints: [Int64]? = nil,
+        timeout: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Fleet.GlobalCheckpoints.Reply.Get {
+        try await self.contract.fleet.globalCheckpoints.get(
+            index: self.index,
+            ElasticElasticsearchContracts2.Fleet.GlobalCheckpoints.Request.GetQuery(waitForAdvance: waitForAdvance, waitForIndex: waitForIndex, checkpoints: checkpoints, timeout: timeout)
+        )
     }
 }

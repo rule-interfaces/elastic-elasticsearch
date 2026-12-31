@@ -1,27 +1,27 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_4
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_3
+public import Elastic_Elasticsearch_Contracts_6
 
-extension Elastic.Elasticsearch.Path {
-    public struct JinaaiInference: Sendable {
+extension Elastic.Elasticsearch.Path.SnapshotStep {
+    public struct Status: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let taskType: String
-        package let jinaaiInferenceId: String
+        package let repository: String
+        package let snapshot: String
     }
 }
 
-extension Elastic.Elasticsearch.Path {
-    public func jinaaiInference(_ taskType: String, _ jinaaiInferenceId: String) -> Elastic.Elasticsearch.Path.JinaaiInference {
-        .init(contract: contract, taskType: taskType, jinaaiInferenceId: jinaaiInferenceId)
-    }
+extension Elastic.Elasticsearch.Path.SnapshotStep {
+    public var status: Elastic.Elasticsearch.Path.SnapshotStep.Status { .init(contract: contract, repository: repository, snapshot: snapshot) }
 }
 
-extension Elastic.Elasticsearch.Path.JinaaiInference {
-    public func replace(
-        _ query: ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeJinaaiInferenceIdQuery,
-        _ request: ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeJinaaiInferenceId
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceInferenceEndpointInfoJinaAi {
-        try await self.contract.inference.replace(taskType: self.taskType, jinaaiInferenceId: self.jinaaiInferenceId, query, request)
+extension Elastic.Elasticsearch.Path.SnapshotStep.Status {
+    public func get(
+        ignoreUnavailable: Bool? = nil,
+        masterTimeout: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Snapshot.Status.Reply.GetRepositorySnapshot {
+        try await self.contract.snapshot.status.get(
+            repository: self.repository,
+            snapshot: self.snapshot,
+            ElasticElasticsearchContracts6.Snapshot.Status.Request.GetRepositorySnapshotQuery(ignoreUnavailable: ignoreUnavailable, masterTimeout: masterTimeout)
+        )
     }
 }

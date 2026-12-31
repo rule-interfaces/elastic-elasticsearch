@@ -18,6 +18,7 @@ extension Elastic.Elasticsearch {
         public var openTime: Elastic.Elasticsearch.DateTime?
         public var deleting: Bool?
 
+        @inline(never)
         public init(
             dataCounts: Elastic.Elasticsearch.MlDataCounts,
             forecastsStats: Elastic.Elasticsearch.MlJobForecastStatistics,

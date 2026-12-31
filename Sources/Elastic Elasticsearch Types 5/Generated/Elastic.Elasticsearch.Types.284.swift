@@ -8,6 +8,7 @@ extension Elastic.Elasticsearch {
         public var retriever: Elastic.Elasticsearch.RetrieverContainer
         public var weight: Double?
 
+        @inline(never)
         public init(retriever: Elastic.Elasticsearch.RetrieverContainer, weight: Double? = nil) {
             self.retriever = retriever
             self.weight = weight

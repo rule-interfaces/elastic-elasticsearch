@@ -4,14 +4,11 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IndicesIndexRoutingAllocationInclude: Hashable, Sendable, JSON.Coded {
-        @Named("_tier_preference")
-        public var tierPreference: String?
+    public struct IndicesIndexRoutingAllocationInitialRecovery: Hashable, Sendable, JSON.Coded {
         @Named("_id")
         public var id: String?
 
-        public init(tierPreference: String? = nil, id: String? = nil) {
-            self.tierPreference = tierPreference
+        public init(id: String? = nil) {
             self.id = id
         }
     }

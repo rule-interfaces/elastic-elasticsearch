@@ -1,5 +1,5 @@
 public import Elastic_Elasticsearch_Contracts_5
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_6
 
 extension Elastic.Elasticsearch.Path.Ml.DataFrame.Analytics {
     public struct Preview: Sendable {

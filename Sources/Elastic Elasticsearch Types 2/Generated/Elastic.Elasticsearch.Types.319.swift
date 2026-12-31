@@ -4,13 +4,11 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WatcherTimeOfMonth: Hashable, Sendable, JSON.Coded {
-        public var at: [String]
-        public var on: [Int64]
+    public struct WatcherHourlySchedule: Hashable, Sendable, JSON.Coded {
+        public var minute: [Int64]
 
-        public init(at: [String], on: [Int64]) {
-            self.at = at
-            self.on = on
+        public init(minute: [Int64]) {
+            self.minute = minute
         }
     }
 }

@@ -1,34 +1,22 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
 
-extension Elastic.Elasticsearch.Path.Watcher.Watch {
-    public struct Item: Sendable {
+extension Elastic.Elasticsearch.Path.Watcher {
+    public struct Metric: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let id: String
+        package let metric: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.Watch {
-    public func callAsFunction(_ id: String) -> Elastic.Elasticsearch.Path.Watcher.Watch.Item { .init(contract: contract, id: id) }
+extension Elastic.Elasticsearch.Path.Watcher {
+    public func metric(_ metric: String) -> Elastic.Elasticsearch.Path.Watcher.Metric { .init(contract: contract, metric: metric) }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.Watch.Item {
-    public func get() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Reply.Get { try await self.contract.watcher.watch.get(id: self.id) }
-
-    public func post(
-        _ query: ElasticElasticsearchContracts8.Watcher.Watch.Request.PostQuery,
-        _ request: ElasticElasticsearchContracts8.Watcher.Watch.Request.Post
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Reply.Post {
-        try await self.contract.watcher.watch.post(id: self.id, query, request)
+extension Elastic.Elasticsearch.Path.Watcher.Metric {
+    public func get(
+        emitStacktraces: Bool? = nil,
+        metric: ElasticElasticsearchContracts8.Watcher.Stats.Request.GetMetricQuery.Metric? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Stats.Reply.GetMetric {
+        try await self.contract.watcher.stats.get(metric: self.metric, ElasticElasticsearchContracts8.Watcher.Stats.Request.GetMetricQuery(emitStacktraces: emitStacktraces, metric: metric))
     }
-
-    public func replace(
-        _ query: ElasticElasticsearchContracts8.Watcher.Watch.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts8.Watcher.Watch.Request.Replace
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Reply.Replace {
-        try await self.contract.watcher.watch.replace(id: self.id, query, request)
-    }
-
-    public func delete() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Reply.Delete { try await self.contract.watcher.watch.delete(id: self.id) }
 }

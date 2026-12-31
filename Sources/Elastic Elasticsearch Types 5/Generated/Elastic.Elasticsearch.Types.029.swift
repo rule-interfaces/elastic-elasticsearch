@@ -54,6 +54,7 @@ extension Elastic.Elasticsearch {
         public var uriParts: Elastic.Elasticsearch.IngestUriPartsProcessor?
         public var userAgent: Elastic.Elasticsearch.IngestUserAgentProcessor?
 
+        @inline(never)
         public init(
             append: Elastic.Elasticsearch.IngestAppendProcessor? = nil,
             attachment: Elastic.Elasticsearch.IngestAttachmentProcessor? = nil,

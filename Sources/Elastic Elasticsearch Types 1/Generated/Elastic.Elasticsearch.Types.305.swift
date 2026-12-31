@@ -3,31 +3,31 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisWhitespaceTokenizer: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisWhitespaceTokenizer.TypeValue
+    public struct AnalysisIcuTokenizer: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisIcuTokenizer.TypeValue
+        public var ruleFiles: String
         public var version: String?
-        public var maxTokenLength: Int64?
 
-        public init(version: String? = nil, maxTokenLength: Int64? = nil) {
+        public init(ruleFiles: String, version: String? = nil) {
+            self.ruleFiles = ruleFiles
             self.version = version
-            self.maxTokenLength = maxTokenLength
-            self.type = .whitespace
+            self.type = .icuTokenizer
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisWhitespaceTokenizer.TypeValue, version: String?, maxTokenLength: Int64?) {
+        private init(type: Elastic.Elasticsearch.AnalysisIcuTokenizer.TypeValue, ruleFiles: String, version: String?) {
             self.type = type
+            self.ruleFiles = ruleFiles
             self.version = version
-            self.maxTokenLength = maxTokenLength
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisWhitespaceTokenizer.TypeValue {
+extension Elastic.Elasticsearch.AnalysisIcuTokenizer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisWhitespaceTokenizer {
+extension Elastic.Elasticsearch.AnalysisIcuTokenizer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case whitespace
+        case icuTokenizer = "icu_tokenizer"
     }
 }

@@ -1,30 +1,57 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_3
+public import Elastic_Elasticsearch_Types_6
 
-extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Label.Item {
-    public struct Values: Sendable {
+extension Elastic.Elasticsearch.Path {
+    public struct RankEval: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let index: String
-        package let name: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Label.Item {
-    public var values: Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Label.Item.Values { .init(contract: contract, index: index, name: name) }
+extension Elastic.Elasticsearch.Path {
+    public var rankEval: Elastic.Elasticsearch.Path.RankEval { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Label.Item.Values {
+extension Elastic.Elasticsearch.Path.RankEval {
     public func get(
-        match: [String]? = nil,
-        start: String? = nil,
-        end: String? = nil,
-        limit: Int64? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Prometheus.Api.V1.Label.Values.Reply.GetIndex {
-        try await self.contract.prometheus.api.v1.label.values.get(
-            index: self.index,
-            name: self.name,
-            ElasticElasticsearchContracts6.Prometheus.Api.V1.Label.Values.Request.GetIndexQuery(match: match, start: start, end: end, limit: limit)
+        requests: [Elastic.Elasticsearch.RankEvalRankEvalRequestItem],
+        allowNoIndices: Bool? = nil,
+        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
+        ignoreUnavailable: Bool? = nil,
+        searchType: ElasticElasticsearchContracts6.RankEval.RequestValues.GetQuery2.SearchType? = nil,
+        metric: Elastic.Elasticsearch.RankEvalRankEvalMetric? = nil,
+        templates: [Elastic.Elasticsearch.RankEvalRankEvalTemplate]? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.RankEval.Reply.GetQuery {
+        try await self.contract.rankEval.get(
+            ElasticElasticsearchContracts6.RankEval.RequestValues.GetQuery2(
+                allowNoIndices: allowNoIndices,
+                expandWildcards: expandWildcards,
+                ignoreUnavailable: ignoreUnavailable,
+                searchType: searchType
+            ),
+            ElasticElasticsearchContracts6.RankEval.RequestValues.GetQuery(requests: requests, metric: metric, templates: templates)
+        )
+    }
+
+    public func callAsFunction(
+        requests: [Elastic.Elasticsearch.RankEvalRankEvalRequestItem],
+        allowNoIndices: Bool? = nil,
+        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
+        ignoreUnavailable: Bool? = nil,
+        searchType: ElasticElasticsearchContracts6.RankEval.RequestValues.CallAsFunctionQuery2.SearchType? = nil,
+        metric: Elastic.Elasticsearch.RankEvalRankEvalMetric? = nil,
+        templates: [Elastic.Elasticsearch.RankEvalRankEvalTemplate]? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.RankEval.Reply.CallAsFunctionQuery {
+        try await self.contract.rankEval(
+            ElasticElasticsearchContracts6.RankEval.RequestValues.CallAsFunctionQuery2(
+                allowNoIndices: allowNoIndices,
+                expandWildcards: expandWildcards,
+                ignoreUnavailable: ignoreUnavailable,
+                searchType: searchType
+            ),
+            ElasticElasticsearchContracts6.RankEval.RequestValues.CallAsFunctionQuery(requests: requests, metric: metric, templates: templates)
         )
     }
 }

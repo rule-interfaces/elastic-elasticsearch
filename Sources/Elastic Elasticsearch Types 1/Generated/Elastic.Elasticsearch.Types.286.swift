@@ -3,36 +3,38 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisIcuNormalizationTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisIcuNormalizationTokenFilter.TypeValue
-        public var name: Elastic.Elasticsearch.AnalysisIcuNormalizationTokenFilter.Name
+    public struct AnalysisIcuTransformTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisIcuTransformTokenFilter.TypeValue
+        public var id: String
         public var version: String?
+        public var dir: Elastic.Elasticsearch.AnalysisIcuTransformTokenFilter.Dir?
 
-        public init(name: Elastic.Elasticsearch.AnalysisIcuNormalizationTokenFilter.Name, version: String? = nil) {
-            self.name = name
+        public init(id: String, version: String? = nil, dir: Elastic.Elasticsearch.AnalysisIcuTransformTokenFilter.Dir? = nil) {
+            self.id = id
             self.version = version
-            self.type = .icuNormalizer
+            self.dir = dir
+            self.type = .icuTransform
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisIcuNormalizationTokenFilter.TypeValue, name: Elastic.Elasticsearch.AnalysisIcuNormalizationTokenFilter.Name, version: String?) {
+        private init(type: Elastic.Elasticsearch.AnalysisIcuTransformTokenFilter.TypeValue, id: String, version: String?, dir: Elastic.Elasticsearch.AnalysisIcuTransformTokenFilter.Dir?) {
             self.type = type
-            self.name = name
+            self.id = id
             self.version = version
+            self.dir = dir
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisIcuNormalizationTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisIcuTransformTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisIcuNormalizationTokenFilter.Name {
+extension Elastic.Elasticsearch.AnalysisIcuTransformTokenFilter.Dir {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "nfc": .nfc
-            case "nfkc": .nfkc
-            case "nfkc_cf": .nfkcCf
+            case "forward": .forward
+            case "reverse": .reverse
             default: .other(rawValue)
             }
     }
@@ -41,25 +43,23 @@ extension Elastic.Elasticsearch.AnalysisIcuNormalizationTokenFilter.Name {
 
     public var description: String {
         switch self {
-        case .nfc: "nfc"
-        case .nfkc: "nfkc"
-        case .nfkcCf: "nfkc_cf"
+        case .forward: "forward"
+        case .reverse: "reverse"
         case .other(let value): value
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisIcuNormalizationTokenFilter {
+extension Elastic.Elasticsearch.AnalysisIcuTransformTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case icuNormalizer = "icu_normalizer"
+        case icuTransform = "icu_transform"
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisIcuNormalizationTokenFilter {
-    public enum Name: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case nfc
-        case nfkc
-        case nfkcCf
+extension Elastic.Elasticsearch.AnalysisIcuTransformTokenFilter {
+    public enum Dir: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case forward
+        case reverse
         case other(String)
     }
 }

@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BulkIndexOperation: Hashable, Sendable, JSON.Coded {
+    public struct BulkCreateOperation: Hashable, Sendable, JSON.Coded {
         @Named("_id")
         public var id: String?
         @Named("_index")
@@ -13,14 +13,13 @@ extension Elastic.Elasticsearch {
         public var ifPrimaryTerm: Int64?
         public var ifSeqNo: Int64?
         public var version: Int64?
-        public var versionType: Elastic.Elasticsearch.BulkIndexOperation.VersionType?
+        public var versionType: Elastic.Elasticsearch.BulkCreateOperation.VersionType?
         public var dynamicTemplates: [String: String]?
         public var dynamicTemplateParams: [String: [String: String]]?
         public var pipeline: String?
         public var requireAlias: Bool?
         public var requireDataStream: Bool?
         public var listExecutedPipelines: Bool?
-        public var opType: Elastic.Elasticsearch.BulkIndexOperation.OpType?
 
         public init(
             id: String? = nil,
@@ -29,14 +28,13 @@ extension Elastic.Elasticsearch {
             ifPrimaryTerm: Int64? = nil,
             ifSeqNo: Int64? = nil,
             version: Int64? = nil,
-            versionType: Elastic.Elasticsearch.BulkIndexOperation.VersionType? = nil,
+            versionType: Elastic.Elasticsearch.BulkCreateOperation.VersionType? = nil,
             dynamicTemplates: [String: String]? = nil,
             dynamicTemplateParams: [String: [String: String]]? = nil,
             pipeline: String? = nil,
             requireAlias: Bool? = nil,
             requireDataStream: Bool? = nil,
-            listExecutedPipelines: Bool? = nil,
-            opType: Elastic.Elasticsearch.BulkIndexOperation.OpType? = nil
+            listExecutedPipelines: Bool? = nil
         ) {
             self.id = id
             self.index = index
@@ -51,12 +49,11 @@ extension Elastic.Elasticsearch {
             self.requireAlias = requireAlias
             self.requireDataStream = requireDataStream
             self.listExecutedPipelines = listExecutedPipelines
-            self.opType = opType
         }
     }
 }
 
-extension Elastic.Elasticsearch.BulkIndexOperation.VersionType {
+extension Elastic.Elasticsearch.BulkCreateOperation.VersionType {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -79,40 +76,11 @@ extension Elastic.Elasticsearch.BulkIndexOperation.VersionType {
     }
 }
 
-extension Elastic.Elasticsearch.BulkIndexOperation.OpType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "index": .index
-            case "create": .create
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .index: "index"
-        case .create: "create"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Elastic.Elasticsearch.BulkIndexOperation {
+extension Elastic.Elasticsearch.BulkCreateOperation {
     public enum VersionType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case `internal`
         case external
         case externalGte
-        case other(String)
-    }
-}
-
-extension Elastic.Elasticsearch.BulkIndexOperation {
-    public enum OpType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case index
-        case create
         case other(String)
     }
 }

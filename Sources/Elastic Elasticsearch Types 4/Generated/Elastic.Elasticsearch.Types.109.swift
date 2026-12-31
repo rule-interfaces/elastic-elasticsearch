@@ -14,6 +14,7 @@ extension Elastic.Elasticsearch {
         public var node: Elastic.Elasticsearch.NodeAttributes?
         public var reason: String?
 
+        @inline(never)
         public init(
             checkpointing: Elastic.Elasticsearch.TransformGetTransformStatsCheckpointing,
             id: String,

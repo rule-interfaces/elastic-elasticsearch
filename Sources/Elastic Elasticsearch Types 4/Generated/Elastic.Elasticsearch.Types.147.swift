@@ -19,6 +19,7 @@ extension Elastic.Elasticsearch {
         public var process: Elastic.Elasticsearch.ClusterStatsClusterProcess
         public var versions: [String]
 
+        @inline(never)
         public init(
             count: Elastic.Elasticsearch.ClusterStatsClusterNodeCount,
             discoveryTypes: [String: Int64],

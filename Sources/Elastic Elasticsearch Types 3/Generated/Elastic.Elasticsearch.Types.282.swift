@@ -4,22 +4,15 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HealthReportMasterIsStableIndicatorDetails: Hashable, Sendable, JSON.Coded {
-        public var currentMaster: Elastic.Elasticsearch.HealthReportIndicatorNode
-        public var recentMasters: [Elastic.Elasticsearch.HealthReportIndicatorNode]
-        public var exceptionFetchingHistory: Elastic.Elasticsearch.HealthReportMasterIsStableIndicatorExceptionFetchingHistory?
-        public var clusterFormation: [Elastic.Elasticsearch.HealthReportMasterIsStableIndicatorClusterFormationNode]?
+    public struct HealthReportDataStreamLifecycleDetails: Hashable, Sendable, JSON.Coded {
+        public var stagnatingBackingIndicesCount: Int64
+        public var totalBackingIndicesInError: Int64
+        public var stagnatingBackingIndices: [Elastic.Elasticsearch.HealthReportStagnatingBackingIndices]?
 
-        public init(
-            currentMaster: Elastic.Elasticsearch.HealthReportIndicatorNode,
-            recentMasters: [Elastic.Elasticsearch.HealthReportIndicatorNode],
-            exceptionFetchingHistory: Elastic.Elasticsearch.HealthReportMasterIsStableIndicatorExceptionFetchingHistory? = nil,
-            clusterFormation: [Elastic.Elasticsearch.HealthReportMasterIsStableIndicatorClusterFormationNode]? = nil
-        ) {
-            self.currentMaster = currentMaster
-            self.recentMasters = recentMasters
-            self.exceptionFetchingHistory = exceptionFetchingHistory
-            self.clusterFormation = clusterFormation
+        public init(stagnatingBackingIndicesCount: Int64, totalBackingIndicesInError: Int64, stagnatingBackingIndices: [Elastic.Elasticsearch.HealthReportStagnatingBackingIndices]? = nil) {
+            self.stagnatingBackingIndicesCount = stagnatingBackingIndicesCount
+            self.totalBackingIndicesInError = totalBackingIndicesInError
+            self.stagnatingBackingIndices = stagnatingBackingIndices
         }
     }
 }

@@ -1,22 +1,31 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_4
+public import Elastic_Elasticsearch_Types_3
 
-extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public struct IndexName: Sendable {
+extension Elastic.Elasticsearch.Path {
+    public struct Ai21Inference: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let connectorId: String
+        package let taskType: String
+        package let ai21InferenceId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public var indexName: Elastic.Elasticsearch.Path.ConnectorStep.IndexName { .init(contract: contract, connectorId: connectorId) }
+extension Elastic.Elasticsearch.Path {
+    public func ai21Inference(_ taskType: String, _ ai21InferenceId: String) -> Elastic.Elasticsearch.Path.Ai21Inference {
+        .init(contract: contract, taskType: taskType, ai21InferenceId: ai21InferenceId)
+    }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep.IndexName {
+extension Elastic.Elasticsearch.Path.Ai21Inference {
     public func replace(
-        indexName: ElasticElasticsearchContracts2.Connector.IndexName.Request.Replace.IndexName
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.IndexName.Reply.Replace {
-        try await self.contract.connector.indexName.replace(connectorId: self.connectorId, ElasticElasticsearchContracts2.Connector.IndexName.Request.Replace(indexName: indexName))
+        serviceSettings: Elastic.Elasticsearch.InferenceAi21ServiceSettings,
+        timeout: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceInferenceEndpointInfoAi21 {
+        try await self.contract.inference.replace(
+            taskType: self.taskType,
+            ai21InferenceId: self.ai21InferenceId,
+            ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeAi21InferenceIdQuery(timeout: timeout),
+            ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeAi21InferenceId(serviceSettings: serviceSettings)
+        )
     }
 }

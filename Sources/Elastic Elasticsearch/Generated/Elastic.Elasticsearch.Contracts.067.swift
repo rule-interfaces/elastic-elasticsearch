@@ -1,28 +1,31 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_1
-public import JSON
+public import Elastic_Elasticsearch_Types_2
 
-extension Elastic.Elasticsearch.Path.Security.ApiKey {
-    public struct BulkUpdate: Sendable {
+extension Elastic.Elasticsearch.Path.Security {
+    public struct Privilege: Sendable {
         package let contract: ElasticElasticsearchContracts.API
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security.ApiKey {
-    public var bulkUpdate: Elastic.Elasticsearch.Path.Security.ApiKey.BulkUpdate { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Security {
+    public var privilege: Elastic.Elasticsearch.Path.Security.Privilege { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.ApiKey.BulkUpdate {
+extension Elastic.Elasticsearch.Path.Security.Privilege {
+    public func get() async throws(Elastic.Elasticsearch.Failure) -> [String: [String: Elastic.Elasticsearch.SecurityPutPrivilegesActions]] { try await self.contract.security.privilege.get() }
+
     public func create(
-        ids: ElasticElasticsearchContracts7.Security.ApiKey.BulkUpdate.Request.Create.Ids,
-        expiration: Elastic.Elasticsearch.Duration? = nil,
-        metadata: [String: JSON]? = nil,
-        roleDescriptors: [String: Elastic.Elasticsearch.SecurityRoleDescriptor]? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.ApiKey.BulkUpdate.Reply.Create {
-        try await self.contract.security.apiKey.bulkUpdate.create(
-            ElasticElasticsearchContracts7.Security.ApiKey.BulkUpdate.Request.Create(ids: ids, expiration: expiration, metadata: metadata, roleDescriptors: roleDescriptors)
-        )
+        _ query: ElasticElasticsearchContracts7.Security.Privilege.Request.CreateQuery,
+        _ request: [String: [String: Elastic.Elasticsearch.SecurityPutPrivilegesActions]]
+    ) async throws(Elastic.Elasticsearch.Failure) -> [String: [String: Elastic.Elasticsearch.SecurityCreatedStatus]] {
+        try await self.contract.security.privilege.create(query, request)
+    }
+
+    public func replace(
+        _ query: ElasticElasticsearchContracts7.Security.Privilege.Request.ReplaceQuery,
+        _ request: [String: [String: Elastic.Elasticsearch.SecurityPutPrivilegesActions]]
+    ) async throws(Elastic.Elasticsearch.Failure) -> [String: [String: Elastic.Elasticsearch.SecurityCreatedStatus]] {
+        try await self.contract.security.privilege.replace(query, request)
     }
 }

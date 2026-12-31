@@ -1,5 +1,4 @@
 public import Elastic_Elasticsearch_Contracts_3
-public import Elastic_Elasticsearch_Types
 
 extension Elastic.Elasticsearch.Path.Lifecycle {
     public struct Stats: Sendable {

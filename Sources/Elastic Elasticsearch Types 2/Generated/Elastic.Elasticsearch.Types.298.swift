@@ -4,15 +4,15 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NodesRepositoryLocation: Hashable, Sendable, JSON.Coded {
-        public var basePath: String
-        public var container: String?
-        public var bucket: String?
+    public struct MlExponentialAverageCalculationContext: Hashable, Sendable, JSON.Coded {
+        public var incrementalMetricValueMs: Double
+        public var latestTimestamp: Int64?
+        public var previousExponentialAverageMs: Double?
 
-        public init(basePath: String, container: String? = nil, bucket: String? = nil) {
-            self.basePath = basePath
-            self.container = container
-            self.bucket = bucket
+        public init(incrementalMetricValueMs: Double, latestTimestamp: Int64? = nil, previousExponentialAverageMs: Double? = nil) {
+            self.incrementalMetricValueMs = incrementalMetricValueMs
+            self.latestTimestamp = latestTimestamp
+            self.previousExponentialAverageMs = previousExponentialAverageMs
         }
     }
 }

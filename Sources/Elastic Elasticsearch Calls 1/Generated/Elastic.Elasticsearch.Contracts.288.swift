@@ -1,5 +1,6 @@
 public import Elastic_Elasticsearch_Contracts_5
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_2
 
 extension Elastic.Elasticsearch.Path.Ml.Model.Deployment {
     public struct Start: Sendable {
@@ -14,9 +15,29 @@ extension Elastic.Elasticsearch.Path.Ml.Model.Deployment {
 
 extension Elastic.Elasticsearch.Path.Ml.Model.Deployment.Start {
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts5.Ml.TrainedModels.Deployment.Start.RequestValues.CallAsFunctionQuery,
-        _ request: ElasticElasticsearchContracts5.Ml.TrainedModels.Deployment.Start.RequestValues.CallAsFunction
+        cacheSize: Elastic.Elasticsearch.ByteSizeForm? = nil,
+        deploymentId: String? = nil,
+        numberOfAllocations: Int64? = nil,
+        priority: ElasticElasticsearchContracts5.Ml.TrainedModels.Deployment.Start.RequestValues.CallAsFunctionQuery.Priority? = nil,
+        queueCapacity: Int64? = nil,
+        threadsPerAllocation: Int64? = nil,
+        timeout: String? = nil,
+        waitFor: ElasticElasticsearchContracts5.Ml.TrainedModels.Deployment.Start.RequestValues.CallAsFunctionQuery.WaitFor? = nil,
+        adaptiveAllocations: Elastic.Elasticsearch.MlAdaptiveAllocationsSettings? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts5.Ml.TrainedModels.Deployment.Start.Reply.CallAsFunction {
-        try await self.contract.ml.trainedModels.deployment.start(modelId: self.modelId, query, request)
+        try await self.contract.ml.trainedModels.deployment.start(
+            modelId: self.modelId,
+            ElasticElasticsearchContracts5.Ml.TrainedModels.Deployment.Start.RequestValues.CallAsFunctionQuery(
+                cacheSize: cacheSize,
+                deploymentId: deploymentId,
+                numberOfAllocations: numberOfAllocations,
+                priority: priority,
+                queueCapacity: queueCapacity,
+                threadsPerAllocation: threadsPerAllocation,
+                timeout: timeout,
+                waitFor: waitFor
+            ),
+            ElasticElasticsearchContracts5.Ml.TrainedModels.Deployment.Start.RequestValues.CallAsFunction(adaptiveAllocations: adaptiveAllocations)
+        )
     }
 }

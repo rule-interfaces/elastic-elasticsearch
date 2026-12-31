@@ -1,28 +1,27 @@
 public import JSON
+public import JSON_Macros
 
 extension Elastic.Elasticsearch {
-    public enum AggregationsBucketsVoid: Hashable, Sendable, JSON.Coded {
-        indirect case object([String: JSON])
-        indirect case list([JSON])
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AggregationsMatrixStatsFields: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var count: Int64
+        public var mean: Double
+        public var variance: Double
+        public var skewness: Double
+        public var kurtosis: Double
+        public var covariance: [String: Double]
+        public var correlation: [String: Double]
 
-extension Elastic.Elasticsearch.AggregationsBucketsVoid {
-    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .object(try JSON.Dictionary(JSON.coder).parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(JSON.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .object(let value): try JSON.Dictionary(JSON.coder).json(value)
-                case .list(let value): try JSON.Array(JSON.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(name: String, count: Int64, mean: Double, variance: Double, skewness: Double, kurtosis: Double, covariance: [String: Double], correlation: [String: Double]) {
+            self.name = name
+            self.count = count
+            self.mean = mean
+            self.variance = variance
+            self.skewness = skewness
+            self.kurtosis = kurtosis
+            self.covariance = covariance
+            self.correlation = correlation
+        }
     }
 }

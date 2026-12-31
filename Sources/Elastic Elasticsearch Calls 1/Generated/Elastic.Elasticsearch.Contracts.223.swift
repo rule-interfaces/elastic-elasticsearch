@@ -1,5 +1,6 @@
 import Elastic_Elasticsearch_Contracts_4
 public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_6
 
 extension Elastic.Elasticsearch.Path.Ingest {
     public struct Pipeline: Sendable {

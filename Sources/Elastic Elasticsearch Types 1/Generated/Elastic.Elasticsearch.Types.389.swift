@@ -3,21 +3,17 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IndicesShardStoresShardStoreNode: Hashable, Sendable, JSON.Coded {
-        public var attributes: [String: String]
-        public var name: String
-        public var roles: [String]
-        public var transportAddress: String
-        public var ephemeralId: String?
-        public var externalId: String?
+    public struct IndicesStatsShardLease: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var retainingSeqNo: Int64
+        public var timestamp: Int64
+        public var source: String
 
-        public init(attributes: [String: String], name: String, roles: [String], transportAddress: String, ephemeralId: String? = nil, externalId: String? = nil) {
-            self.attributes = attributes
-            self.name = name
-            self.roles = roles
-            self.transportAddress = transportAddress
-            self.ephemeralId = ephemeralId
-            self.externalId = externalId
+        public init(id: String, retainingSeqNo: Int64, timestamp: Int64, source: String) {
+            self.id = id
+            self.retainingSeqNo = retainingSeqNo
+            self.timestamp = timestamp
+            self.source = source
         }
     }
 }

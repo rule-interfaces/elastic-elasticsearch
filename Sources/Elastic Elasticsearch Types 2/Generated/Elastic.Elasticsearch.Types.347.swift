@@ -4,34 +4,46 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SearchFetchProfileBreakdown: Hashable, Sendable, JSON.Coded {
-        public var loadSource: Int64?
-        public var loadSourceCount: Int64?
-        public var loadStoredFields: Int64?
-        public var loadStoredFieldsCount: Int64?
-        public var nextReader: Int64?
-        public var nextReaderCount: Int64?
-        public var processCount: Int64?
-        public var process: Int64?
+    public struct SearchAggregationBreakdown: Hashable, Sendable, JSON.Coded {
+        public var buildAggregation: Int64
+        public var buildAggregationCount: Int64
+        public var buildLeafCollector: Int64
+        public var buildLeafCollectorCount: Int64
+        public var collect: Int64
+        public var collectCount: Int64
+        public var initialize: Int64
+        public var initializeCount: Int64
+        public var reduce: Int64
+        public var reduceCount: Int64
+        public var postCollection: Int64?
+        public var postCollectionCount: Int64?
 
         public init(
-            loadSource: Int64? = nil,
-            loadSourceCount: Int64? = nil,
-            loadStoredFields: Int64? = nil,
-            loadStoredFieldsCount: Int64? = nil,
-            nextReader: Int64? = nil,
-            nextReaderCount: Int64? = nil,
-            processCount: Int64? = nil,
-            process: Int64? = nil
+            buildAggregation: Int64,
+            buildAggregationCount: Int64,
+            buildLeafCollector: Int64,
+            buildLeafCollectorCount: Int64,
+            collect: Int64,
+            collectCount: Int64,
+            initialize: Int64,
+            initializeCount: Int64,
+            reduce: Int64,
+            reduceCount: Int64,
+            postCollection: Int64? = nil,
+            postCollectionCount: Int64? = nil
         ) {
-            self.loadSource = loadSource
-            self.loadSourceCount = loadSourceCount
-            self.loadStoredFields = loadStoredFields
-            self.loadStoredFieldsCount = loadStoredFieldsCount
-            self.nextReader = nextReader
-            self.nextReaderCount = nextReaderCount
-            self.processCount = processCount
-            self.process = process
+            self.buildAggregation = buildAggregation
+            self.buildAggregationCount = buildAggregationCount
+            self.buildLeafCollector = buildLeafCollector
+            self.buildLeafCollectorCount = buildLeafCollectorCount
+            self.collect = collect
+            self.collectCount = collectCount
+            self.initialize = initialize
+            self.initializeCount = initializeCount
+            self.reduce = reduce
+            self.reduceCount = reduceCount
+            self.postCollection = postCollection
+            self.postCollectionCount = postCollectionCount
         }
     }
 }

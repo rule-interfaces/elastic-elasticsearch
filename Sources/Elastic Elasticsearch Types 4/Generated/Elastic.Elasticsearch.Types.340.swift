@@ -1,23 +1,32 @@
 public import Elastic_Elasticsearch_Types_1
-public import Elastic_Elasticsearch_Types_2
+public import Elastic_Elasticsearch_Types_3
 public import JSON
 public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WatcherEmailAttachmentContainer: Hashable, Sendable, JSON.Coded {
-        public var http: Elastic.Elasticsearch.WatcherHttpEmailAttachment?
-        public var reporting: Elastic.Elasticsearch.WatcherReportingEmailAttachment?
-        public var data: Elastic.Elasticsearch.WatcherDataEmailAttachment?
+    public struct WatcherSlackMessage: Hashable, Sendable, JSON.Coded {
+        public var attachments: [Elastic.Elasticsearch.WatcherSlackAttachment]
+        public var from: String
+        public var text: String
+        public var to: [String]
+        public var dynamicAttachments: Elastic.Elasticsearch.WatcherSlackDynamicAttachment?
+        public var icon: String?
 
         public init(
-            http: Elastic.Elasticsearch.WatcherHttpEmailAttachment? = nil,
-            reporting: Elastic.Elasticsearch.WatcherReportingEmailAttachment? = nil,
-            data: Elastic.Elasticsearch.WatcherDataEmailAttachment? = nil
+            attachments: [Elastic.Elasticsearch.WatcherSlackAttachment],
+            from: String,
+            text: String,
+            to: [String],
+            dynamicAttachments: Elastic.Elasticsearch.WatcherSlackDynamicAttachment? = nil,
+            icon: String? = nil
         ) {
-            self.http = http
-            self.reporting = reporting
-            self.data = data
+            self.attachments = attachments
+            self.from = from
+            self.text = text
+            self.to = to
+            self.dynamicAttachments = dynamicAttachments
+            self.icon = icon
         }
     }
 }

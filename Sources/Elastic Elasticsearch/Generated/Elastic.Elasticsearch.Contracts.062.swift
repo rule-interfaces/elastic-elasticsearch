@@ -1,29 +1,36 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_2
+public import Elastic_Elasticsearch_Types_3
 
-extension Elastic.Elasticsearch.Path.Security.Profile {
-    public struct Suggest: Sendable {
+extension Elastic.Elasticsearch.Path.Security.User {
+    public struct HasPrivileges: Sendable {
         package let contract: ElasticElasticsearchContracts.API
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security.Profile {
-    public var suggest: Elastic.Elasticsearch.Path.Security.Profile.Suggest { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Security.User {
+    public var hasPrivileges: Elastic.Elasticsearch.Path.Security.User.HasPrivileges { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.Profile.Suggest {
+extension Elastic.Elasticsearch.Path.Security.User.HasPrivileges {
     public func get(
-        _ query: ElasticElasticsearchContracts7.Security.Profile.Suggest.RequestValues.GetQuery,
-        _ request: ElasticElasticsearchContracts7.Security.Profile.Suggest.RequestValues.Get
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Profile.Suggest.Reply.Get {
-        try await self.contract.security.profile.suggest.get(query, request)
+        application: [Elastic.Elasticsearch.SecurityHasPrivilegesApplicationPrivilegesCheck]? = nil,
+        cluster: [Elastic.Elasticsearch.SecurityClusterPrivilege]? = nil,
+        index: [Elastic.Elasticsearch.SecurityHasPrivilegesIndexPrivilegesCheck]? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.User.HasPrivileges.Reply.GetRequest {
+        try await self.contract.security.user.hasPrivileges.get(
+            ElasticElasticsearchContracts7.Security.User.HasPrivileges.RequestValues.GetRequest(application: application, cluster: cluster, index: index)
+        )
     }
 
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts7.Security.Profile.Suggest.RequestValues.CallAsFunctionQuery,
-        _ request: ElasticElasticsearchContracts7.Security.Profile.Suggest.RequestValues.CallAsFunction
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Profile.Suggest.Reply.CallAsFunction {
-        try await self.contract.security.profile.suggest(query, request)
+        application: [Elastic.Elasticsearch.SecurityHasPrivilegesApplicationPrivilegesCheck]? = nil,
+        cluster: [Elastic.Elasticsearch.SecurityClusterPrivilege]? = nil,
+        index: [Elastic.Elasticsearch.SecurityHasPrivilegesIndexPrivilegesCheck]? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.User.HasPrivileges.Reply.CallAsFunctionRequest {
+        try await self.contract.security.user.hasPrivileges(
+            ElasticElasticsearchContracts7.Security.User.HasPrivileges.RequestValues.CallAsFunctionRequest(application: application, cluster: cluster, index: index)
+        )
     }
 }

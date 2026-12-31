@@ -1,5 +1,4 @@
 public import Elastic_Elasticsearch_Contracts_4
-public import Elastic_Elasticsearch_Types
 
 extension Elastic.Elasticsearch.Path.Ingest.Geoip {
     public struct Stats: Sendable {

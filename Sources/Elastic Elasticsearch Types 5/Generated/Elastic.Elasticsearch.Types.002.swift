@@ -93,6 +93,7 @@ extension Elastic.Elasticsearch {
         public var weightedAvg: Elastic.Elasticsearch.AggregationsWeightedAverageAggregation?
         public var variableWidthHistogram: Elastic.Elasticsearch.AggregationsVariableWidthHistogramAggregation?
 
+        @inline(never)
         public init(
             aggregations: [String: Elastic.Elasticsearch.AggregationsAggregationContainer]? = nil,
             meta: [String: JSON]? = nil,

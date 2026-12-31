@@ -1,15 +1,28 @@
 public import JSON
-public import JSON_Macros
 
 extension Elastic.Elasticsearch {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AggregationsPValueHeuristic: Hashable, Sendable, JSON.Coded {
-        public var backgroundIsSuperset: Bool?
-        public var normalizeAbove: Int64?
+    public enum Fuzziness: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case integer(Int64)
+        case other(JSON)
+    }
+}
 
-        public init(backgroundIsSuperset: Bool? = nil, normalizeAbove: Int64? = nil) {
-            self.backgroundIsSuperset = backgroundIsSuperset
-            self.normalizeAbove = normalizeAbove
-        }
+extension Elastic.Elasticsearch.Fuzziness {
+    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .integer(let value): try Int64.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

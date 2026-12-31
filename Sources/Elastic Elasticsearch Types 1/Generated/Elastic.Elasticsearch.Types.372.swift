@@ -3,13 +3,13 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ClusterStatsClusterOperatingSystemArchitecture: Hashable, Sendable, JSON.Coded {
-        public var arch: String
+    public struct ClusterStatsClusterOperatingSystemName: Hashable, Sendable, JSON.Coded {
         public var count: Int64
+        public var name: String
 
-        public init(arch: String, count: Int64) {
-            self.arch = arch
+        public init(count: Int64, name: String) {
             self.count = count
+            self.name = name
         }
     }
 }

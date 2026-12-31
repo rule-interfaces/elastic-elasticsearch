@@ -1,30 +1,63 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_5
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_8
+public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_5
 
 extension Elastic.Elasticsearch.Path.Item {
-    public struct Msearch: Sendable {
+    public struct TermsEnum: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let index: String
     }
 }
 
 extension Elastic.Elasticsearch.Path.Item {
-    public var msearch: Elastic.Elasticsearch.Path.Item.Msearch { .init(contract: contract, index: index) }
+    public var termsEnum: Elastic.Elasticsearch.Path.Item.TermsEnum { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.Item.Msearch {
+extension Elastic.Elasticsearch.Path.Item.TermsEnum {
     public func get(
-        _ query: ElasticElasticsearchContracts5.Msearch.RequestValues.GetIndexQuery,
-        _ request: [Elastic.Elasticsearch.MsearchRequestItem]
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.MsearchMultiSearchResult {
-        try await self.contract.msearch.get(index: self.index, query, request)
+        field: String,
+        size: Int64? = nil,
+        timeout: Elastic.Elasticsearch.Duration? = nil,
+        caseInsensitive: Bool? = nil,
+        indexFilter: Elastic.Elasticsearch.Indirect<Elastic.Elasticsearch.QueryDslQueryContainer>? = nil,
+        string: String? = nil,
+        searchAfter: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.TermsEnum.Reply.Get {
+        try await self.contract.termsEnum.get(
+            index: self.index,
+            ElasticElasticsearchContracts8.TermsEnum.RequestValues.Get(
+                field: field,
+                size: size,
+                timeout: timeout,
+                caseInsensitive: caseInsensitive,
+                indexFilter: indexFilter,
+                string: string,
+                searchAfter: searchAfter
+            )
+        )
     }
 
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts5.Msearch.RequestValues.CallAsFunctionIndexQuery,
-        _ request: [Elastic.Elasticsearch.MsearchRequestItem]
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.MsearchMultiSearchResult {
-        try await self.contract.msearch(index: self.index, query, request)
+        field: String,
+        size: Int64? = nil,
+        timeout: Elastic.Elasticsearch.Duration? = nil,
+        caseInsensitive: Bool? = nil,
+        indexFilter: Elastic.Elasticsearch.Indirect<Elastic.Elasticsearch.QueryDslQueryContainer>? = nil,
+        string: String? = nil,
+        searchAfter: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.TermsEnum.Reply.CallAsFunction {
+        try await self.contract.termsEnum(
+            index: self.index,
+            ElasticElasticsearchContracts8.TermsEnum.RequestValues.CallAsFunction(
+                field: field,
+                size: size,
+                timeout: timeout,
+                caseInsensitive: caseInsensitive,
+                indexFilter: indexFilter,
+                string: string,
+                searchAfter: searchAfter
+            )
+        )
     }
 }

@@ -2,6 +2,7 @@ import Coder_Macros
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_2
 public import Elastic_Elasticsearch_Types_3
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -111,6 +112,7 @@ extension ElasticElasticsearchContracts8.Watcher.Watch.Execute.RequestValues {
         public var triggerData: Elastic.Elasticsearch.WatcherScheduleTriggerEvent?
         public var watch: Elastic.Elasticsearch.WatcherWatch?
 
+        @inline(never)
         public init(
             actionModes: [String: ElasticElasticsearchContracts8.Watcher.Watch.Execute.RequestValues.CallAsFunctionId.ActionModes]? = nil,
             alternativeInput: [String: JSON]? = nil,
@@ -153,6 +155,7 @@ extension ElasticElasticsearchContracts8.Watcher.Watch.Execute.RequestValues {
         public var triggerData: Elastic.Elasticsearch.WatcherScheduleTriggerEvent?
         public var watch: Elastic.Elasticsearch.WatcherWatch?
 
+        @inline(never)
         public init(
             actionModes: [String: ElasticElasticsearchContracts8.Watcher.Watch.Execute.RequestValues.PutId.ActionModes]? = nil,
             alternativeInput: [String: JSON]? = nil,
@@ -195,6 +198,7 @@ extension ElasticElasticsearchContracts8.Watcher.Watch.Execute.RequestValues {
         public var triggerData: Elastic.Elasticsearch.WatcherScheduleTriggerEvent?
         public var watch: Elastic.Elasticsearch.WatcherWatch?
 
+        @inline(never)
         public init(
             actionModes: [String: ElasticElasticsearchContracts8.Watcher.Watch.Execute.RequestValues.CallAsFunctionQuery.ActionModes]? = nil,
             alternativeInput: [String: JSON]? = nil,
@@ -237,6 +241,7 @@ extension ElasticElasticsearchContracts8.Watcher.Watch.Execute.RequestValues {
         public var triggerData: Elastic.Elasticsearch.WatcherScheduleTriggerEvent?
         public var watch: Elastic.Elasticsearch.WatcherWatch?
 
+        @inline(never)
         public init(
             actionModes: [String: ElasticElasticsearchContracts8.Watcher.Watch.Execute.RequestValues.PutQuery.ActionModes]? = nil,
             alternativeInput: [String: JSON]? = nil,
@@ -268,6 +273,7 @@ extension ElasticElasticsearchContracts8.Watcher.Watch.Execute.Reply {
         public var id: String
         public var watchRecord: Elastic.Elasticsearch.WatcherExecuteWatchWatchRecord
 
+        @inline(never)
         public init(id: String, watchRecord: Elastic.Elasticsearch.WatcherExecuteWatchWatchRecord) {
             self.id = id
             self.watchRecord = watchRecord
@@ -282,6 +288,7 @@ extension ElasticElasticsearchContracts8.Watcher.Watch.Execute.Reply {
         public var id: String
         public var watchRecord: Elastic.Elasticsearch.WatcherExecuteWatchWatchRecord
 
+        @inline(never)
         public init(id: String, watchRecord: Elastic.Elasticsearch.WatcherExecuteWatchWatchRecord) {
             self.id = id
             self.watchRecord = watchRecord
@@ -296,6 +303,7 @@ extension ElasticElasticsearchContracts8.Watcher.Watch.Execute.Reply {
         public var id: String
         public var watchRecord: Elastic.Elasticsearch.WatcherExecuteWatchWatchRecord
 
+        @inline(never)
         public init(id: String, watchRecord: Elastic.Elasticsearch.WatcherExecuteWatchWatchRecord) {
             self.id = id
             self.watchRecord = watchRecord
@@ -310,6 +318,7 @@ extension ElasticElasticsearchContracts8.Watcher.Watch.Execute.Reply {
         public var id: String
         public var watchRecord: Elastic.Elasticsearch.WatcherExecuteWatchWatchRecord
 
+        @inline(never)
         public init(id: String, watchRecord: Elastic.Elasticsearch.WatcherExecuteWatchWatchRecord) {
             self.id = id
             self.watchRecord = watchRecord

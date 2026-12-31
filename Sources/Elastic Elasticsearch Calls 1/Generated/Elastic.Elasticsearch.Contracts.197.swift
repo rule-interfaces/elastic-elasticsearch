@@ -1,8 +1,7 @@
 public import Elastic_Elasticsearch_Contracts_4
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_3
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 public import JSON
 
 extension Elastic.Elasticsearch.Path.Inference.Completion {
@@ -18,16 +17,26 @@ extension Elastic.Elasticsearch.Path.Inference.Completion {
 
 extension Elastic.Elasticsearch.Path.Inference.Completion.Item {
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts4.Inference.Completion.RequestValues.CallAsFunctionQuery,
-        _ request: ElasticElasticsearchContracts4.Inference.Completion.RequestValues.CallAsFunction
+        input: ElasticElasticsearchContracts4.Inference.Completion.RequestValues.CallAsFunction.Input,
+        timeout: String? = nil,
+        taskSettings: JSON? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceCompletionInferenceResult {
-        try await self.contract.inference.completion(inferenceId: self.inferenceId, query, request)
+        try await self.contract.inference.completion(
+            inferenceId: self.inferenceId,
+            ElasticElasticsearchContracts4.Inference.Completion.RequestValues.CallAsFunctionQuery(timeout: timeout),
+            ElasticElasticsearchContracts4.Inference.Completion.RequestValues.CallAsFunction(input: input, taskSettings: taskSettings)
+        )
     }
 
     public func stream(
-        _ query: ElasticElasticsearchContracts4.Inference.Completion.RequestValues.StreamQuery,
-        _ request: ElasticElasticsearchContracts4.Inference.Completion.RequestValues.Stream
+        input: ElasticElasticsearchContracts4.Inference.Completion.RequestValues.Stream.Input,
+        timeout: String? = nil,
+        taskSettings: JSON? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> HTTP.Stream<JSON, Elastic.Elasticsearch.Failure> {
-        try await self.contract.inference.completion.stream(inferenceId: self.inferenceId, query, request)
+        try await self.contract.inference.completion.stream(
+            inferenceId: self.inferenceId,
+            ElasticElasticsearchContracts4.Inference.Completion.RequestValues.StreamQuery(timeout: timeout),
+            ElasticElasticsearchContracts4.Inference.Completion.RequestValues.Stream(input: input, taskSettings: taskSettings)
+        )
     }
 }

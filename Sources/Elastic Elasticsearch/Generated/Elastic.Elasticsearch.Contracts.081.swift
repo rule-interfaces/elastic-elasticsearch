@@ -1,28 +1,32 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_2
+public import Elastic_Elasticsearch_Types_6
 
-extension Elastic.Elasticsearch.Path.Security.Privilege {
-    public struct Item: Sendable {
+extension Elastic.Elasticsearch.Path.Security {
+    public struct Settings: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let application: String
-        package let name: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security.Privilege {
-    public func callAsFunction(_ application: String, _ name: String) -> Elastic.Elasticsearch.Path.Security.Privilege.Item { .init(contract: contract, application: application, name: name) }
+extension Elastic.Elasticsearch.Path.Security {
+    public var settings: Elastic.Elasticsearch.Path.Security.Settings { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.Privilege.Item {
-    public func get() async throws(Elastic.Elasticsearch.Failure) -> [String: [String: Elastic.Elasticsearch.SecurityPutPrivilegesActions]] {
-        try await self.contract.security.privilege.get(application: self.application, name: self.name)
+extension Elastic.Elasticsearch.Path.Security.Settings {
+    public func get(masterTimeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Settings.Reply.Get {
+        try await self.contract.security.settings.get(ElasticElasticsearchContracts7.Security.Settings.Request.GetQuery(masterTimeout: masterTimeout))
     }
 
-    public func delete(
-        refresh: ElasticElasticsearchContracts7.Security.Privilege.Request.DeleteQuery.Refresh? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> [String: [String: Elastic.Elasticsearch.SecurityDeletePrivilegesFoundStatus]] {
-        try await self.contract.security.privilege.delete(application: self.application, name: self.name, ElasticElasticsearchContracts7.Security.Privilege.Request.DeleteQuery(refresh: refresh))
+    public func replace(
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        security: Elastic.Elasticsearch.SecuritySecuritySettings? = nil,
+        securityProfile: Elastic.Elasticsearch.SecuritySecuritySettings? = nil,
+        securityTokens: Elastic.Elasticsearch.SecuritySecuritySettings? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Settings.Reply.Replace {
+        try await self.contract.security.settings.replace(
+            ElasticElasticsearchContracts7.Security.Settings.Request.ReplaceQuery(masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts7.Security.Settings.Request.Replace(security: security, securityProfile: securityProfile, securityTokens: securityTokens)
+        )
     }
 }

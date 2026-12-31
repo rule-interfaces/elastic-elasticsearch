@@ -1,6 +1,7 @@
 import Coder_Macros
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -160,6 +161,7 @@ extension ElasticElasticsearchContracts3.IndexTemplate.Request {
         public var ignoreMissingComponentTemplates: [String]?
         public var deprecated: Bool?
 
+        @inline(never)
         public init(
             indexPatterns: Elastic.Elasticsearch.Indices? = nil,
             composedOf: [String]? = nil,
@@ -216,6 +218,7 @@ extension ElasticElasticsearchContracts3.IndexTemplate.Request {
         public var ignoreMissingComponentTemplates: [String]?
         public var deprecated: Bool?
 
+        @inline(never)
         public init(
             indexPatterns: Elastic.Elasticsearch.Indices? = nil,
             composedOf: [String]? = nil,

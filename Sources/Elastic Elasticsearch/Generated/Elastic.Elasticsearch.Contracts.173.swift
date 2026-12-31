@@ -1,39 +1,46 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_2
 public import Elastic_Elasticsearch_Types_1
-public import Elastic_Elasticsearch_Types_5
+public import Elastic_Elasticsearch_Types_4
 
-extension Elastic.Elasticsearch.Path.Watcher.Query {
-    public struct Watches: Sendable {
+extension Elastic.Elasticsearch.Path {
+    public struct ConnectorStep: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let connectorId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.Query {
-    public var watches: Elastic.Elasticsearch.Path.Watcher.Query.Watches { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path {
+    public func connector(_ connectorId: String) -> Elastic.Elasticsearch.Path.ConnectorStep { .init(contract: contract, connectorId: connectorId) }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.Query.Watches {
-    public func get(
-        from: Int64? = nil,
-        size: Int64? = nil,
-        query: Elastic.Elasticsearch.Indirect<Elastic.Elasticsearch.QueryDslQueryContainer>? = nil,
-        sort: Elastic.Elasticsearch.Sort? = nil,
-        searchAfter: [Elastic.Elasticsearch.FieldValue]? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Query.Watches.Reply.Get {
-        try await self.contract.watcher.query.watches.get(ElasticElasticsearchContracts8.Watcher.Query.Watches.Request.Get(from: from, size: size, query: query, sort: sort, searchAfter: searchAfter))
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public func get(includeDeleted: Bool? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.ConnectorConnector {
+        try await self.contract.connector.get(connectorId: self.connectorId, ElasticElasticsearchContracts2.Connector.Request.GetQuery(includeDeleted: includeDeleted))
     }
 
-    public func create(
-        from: Int64? = nil,
-        size: Int64? = nil,
-        query: Elastic.Elasticsearch.Indirect<Elastic.Elasticsearch.QueryDslQueryContainer>? = nil,
-        sort: Elastic.Elasticsearch.Sort? = nil,
-        searchAfter: [Elastic.Elasticsearch.FieldValue]? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Query.Watches.Reply.Create {
-        try await self.contract.watcher.query.watches.create(
-            ElasticElasticsearchContracts8.Watcher.Query.Watches.Request.Create(from: from, size: size, query: query, sort: sort, searchAfter: searchAfter)
+    public func replace(
+        description: String? = nil,
+        indexName: String? = nil,
+        isNative: Bool? = nil,
+        language: String? = nil,
+        name: String? = nil,
+        serviceType: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Reply.ReplaceConnectorId {
+        try await self.contract.connector.replace(
+            connectorId: self.connectorId,
+            ElasticElasticsearchContracts2.Connector.Request.ReplaceConnectorId(
+                description: description,
+                indexName: indexName,
+                isNative: isNative,
+                language: language,
+                name: name,
+                serviceType: serviceType
+            )
         )
+    }
+
+    public func delete(deleteSyncJobs: Bool? = nil, hard: Bool? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.connector.delete(connectorId: self.connectorId, ElasticElasticsearchContracts2.Connector.Request.DeleteQuery(deleteSyncJobs: deleteSyncJobs, hard: hard))
     }
 }

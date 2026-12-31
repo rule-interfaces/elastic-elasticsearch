@@ -1,5 +1,5 @@
 public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_6
 
 extension Elastic.Elasticsearch.Path.Fleet {
     public struct FleetMsearch: Sendable {

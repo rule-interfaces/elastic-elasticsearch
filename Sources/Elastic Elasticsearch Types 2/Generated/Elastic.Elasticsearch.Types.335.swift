@@ -4,13 +4,11 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LatLonGeoLocation: Hashable, Sendable, JSON.Coded {
-        public var lat: Double
-        public var lon: Double
+    public struct AggregationsBucketCorrelationFunctionCountCorrelation: Hashable, Sendable, JSON.Coded {
+        public var indicator: Elastic.Elasticsearch.AggregationsBucketCorrelationFunctionCountCorrelationIndicator
 
-        public init(lat: Double, lon: Double) {
-            self.lat = lat
-            self.lon = lon
+        public init(indicator: Elastic.Elasticsearch.AggregationsBucketCorrelationFunctionCountCorrelationIndicator) {
+            self.indicator = indicator
         }
     }
 }

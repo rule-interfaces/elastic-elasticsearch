@@ -92,6 +92,7 @@ extension ElasticElasticsearchContracts8.Xpack.Usage.Reply {
         public var vectordbDocument: Elastic.Elasticsearch.XpackUsageVectorDbDocument?
         public var vectordbColumnar: Elastic.Elasticsearch.XpackUsageVectorDbColumnar?
 
+        @inline(never)
         public init(
             aggregateMetric: Elastic.Elasticsearch.XpackUsageBase,
             analytics: Elastic.Elasticsearch.XpackUsageAnalytics,

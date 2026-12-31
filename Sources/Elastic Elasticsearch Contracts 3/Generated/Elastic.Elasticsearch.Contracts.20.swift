@@ -1,4 +1,5 @@
 public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_6
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -60,6 +61,7 @@ extension ElasticElasticsearchContracts3.CreateFrom.RequestValues {
         public var settingsOverride: Elastic.Elasticsearch.IndicesIndexSettings?
         public var removeIndexBlocks: Bool?
 
+        @inline(never)
         public init(mappingsOverride: Elastic.Elasticsearch.MappingTypeMapping? = nil, settingsOverride: Elastic.Elasticsearch.IndicesIndexSettings? = nil, removeIndexBlocks: Bool? = nil) {
             self.mappingsOverride = mappingsOverride
             self.settingsOverride = settingsOverride
@@ -75,6 +77,7 @@ extension ElasticElasticsearchContracts3.CreateFrom.RequestValues {
         public var settingsOverride: Elastic.Elasticsearch.IndicesIndexSettings?
         public var removeIndexBlocks: Bool?
 
+        @inline(never)
         public init(mappingsOverride: Elastic.Elasticsearch.MappingTypeMapping? = nil, settingsOverride: Elastic.Elasticsearch.IndicesIndexSettings? = nil, removeIndexBlocks: Bool? = nil) {
             self.mappingsOverride = mappingsOverride
             self.settingsOverride = settingsOverride

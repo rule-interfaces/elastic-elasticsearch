@@ -1,20 +1,38 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_2
+public import Elastic_Elasticsearch_Types_1
 
-extension Elastic.Elasticsearch.Path.ConnectorStep.Filtering {
-    public struct Activate: Sendable {
+extension Elastic.Elasticsearch.Path {
+    public struct IndexUuid: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let connectorId: String
+        package let indexUuid: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep.Filtering {
-    public var activate: Elastic.Elasticsearch.Path.ConnectorStep.Filtering.Activate { .init(contract: contract, connectorId: connectorId) }
+extension Elastic.Elasticsearch.Path {
+    public func indexUuid(_ indexUuid: String) -> Elastic.Elasticsearch.Path.IndexUuid { .init(contract: contract, indexUuid: indexUuid) }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep.Filtering.Activate {
-    public func callAsFunction() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Filtering.Activate.Reply.CallAsFunction {
-        try await self.contract.connector.filtering.activate(connectorId: self.connectorId)
+extension Elastic.Elasticsearch.Path.IndexUuid {
+    public func update(
+        acceptDataLoss: Bool? = nil,
+        masterTimeout: String? = nil,
+        timeout: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.dangling.update(
+            indexUuid: self.indexUuid,
+            ElasticElasticsearchContracts2.Dangling.Request.UpdateQuery(acceptDataLoss: acceptDataLoss, masterTimeout: masterTimeout, timeout: timeout)
+        )
+    }
+
+    public func delete(
+        acceptDataLoss: Bool? = nil,
+        masterTimeout: String? = nil,
+        timeout: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.dangling.delete(
+            indexUuid: self.indexUuid,
+            ElasticElasticsearchContracts2.Dangling.Request.DeleteQuery(acceptDataLoss: acceptDataLoss, masterTimeout: masterTimeout, timeout: timeout)
+        )
     }
 }

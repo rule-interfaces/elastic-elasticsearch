@@ -1,23 +1,19 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
 
-extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public struct ApiKeyId: Sendable {
+extension Elastic.Elasticsearch.Path {
+    public struct Feature: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let connectorId: String
+        package let feature: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep {
-    public var apiKeyId: Elastic.Elasticsearch.Path.ConnectorStep.ApiKeyId { .init(contract: contract, connectorId: connectorId) }
+extension Elastic.Elasticsearch.Path {
+    public func feature(_ feature: String) -> Elastic.Elasticsearch.Path.Feature { .init(contract: contract, feature: feature) }
 }
 
-extension Elastic.Elasticsearch.Path.ConnectorStep.ApiKeyId {
-    public func replace(apiKeyId: String? = nil, apiKeySecretId: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.ApiKeyId.Reply.Replace {
-        try await self.contract.connector.apiKeyId.replace(
-            connectorId: self.connectorId,
-            ElasticElasticsearchContracts2.Connector.ApiKeyId.Request.Replace(apiKeyId: apiKeyId, apiKeySecretId: apiKeySecretId)
-        )
+extension Elastic.Elasticsearch.Path.Feature {
+    public func get(timeout: String? = nil, verbose: Bool? = nil, size: Int64? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.HealthReport.Reply.GetFeature {
+        try await self.contract.healthReport.get(feature: self.feature, ElasticElasticsearchContracts2.HealthReport.Request.GetFeatureQuery(timeout: timeout, verbose: verbose, size: size))
     }
 }

@@ -3,30 +3,29 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InferenceDocumentExtractionDocumentExtractionContentObjectItem: Hashable, Sendable, JSON.Coded {
-        public var type: Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem.TypeValue
-        public var value: String
-        public var format: Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem.Format?
+    public struct InferenceEndpointMetadataHeuristics: Hashable, Sendable, JSON.Coded {
+        public var properties: [String]
+        public var status: Elastic.Elasticsearch.InferenceEndpointMetadataHeuristics.Status?
+        public var releaseDate: String?
+        public var endOfLifeDate: String?
 
-        public init(
-            type: Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem.TypeValue,
-            value: String,
-            format: Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem.Format? = nil
-        ) {
-            self.type = type
-            self.value = value
-            self.format = format
+        public init(properties: [String], status: Elastic.Elasticsearch.InferenceEndpointMetadataHeuristics.Status? = nil, releaseDate: String? = nil, endOfLifeDate: String? = nil) {
+            self.properties = properties
+            self.status = status
+            self.releaseDate = releaseDate
+            self.endOfLifeDate = endOfLifeDate
         }
     }
 }
 
-extension Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem.TypeValue {
+extension Elastic.Elasticsearch.InferenceEndpointMetadataHeuristics.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "image": .image
-            case "pdf": .pdf
-            case "html": .html
+            case "beta": .beta
+            case "preview": .preview
+            case "ga": .ga
+            case "deprecated": .deprecated
             default: .other(rawValue)
             }
     }
@@ -35,48 +34,21 @@ extension Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionCon
 
     public var description: String {
         switch self {
-        case .image: "image"
-        case .pdf: "pdf"
-        case .html: "html"
+        case .beta: "beta"
+        case .preview: "preview"
+        case .ga: "ga"
+        case .deprecated: "deprecated"
         case .other(let value): value
         }
     }
 }
 
-extension Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem.Format {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "base64": .base64
-            case "url": .url
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .base64: "base64"
-        case .url: "url"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case image
-        case pdf
-        case html
-        case other(String)
-    }
-}
-
-extension Elastic.Elasticsearch.InferenceDocumentExtractionDocumentExtractionContentObjectItem {
-    public enum Format: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case base64
-        case url
+extension Elastic.Elasticsearch.InferenceEndpointMetadataHeuristics {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case beta
+        case preview
+        case ga
+        case deprecated
         case other(String)
     }
 }

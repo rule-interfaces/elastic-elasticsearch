@@ -1,21 +1,30 @@
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_3
 public import JSON
-public import JSON_Macros
 
 extension Elastic.Elasticsearch {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SearchDfsKnnProfile: Hashable, Sendable, JSON.Coded {
-        public var query: [Elastic.Elasticsearch.SearchKnnQueryProfileResult]
-        public var rewriteTime: Int64
-        public var collector: [Elastic.Elasticsearch.SearchKnnCollectorResult]
-        public var vectorOperationsCount: Int64?
+    public enum SearchContext: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case any(Elastic.Elasticsearch.GeoLocation)
+        case other(JSON)
+    }
+}
 
-        public init(query: [Elastic.Elasticsearch.SearchKnnQueryProfileResult], rewriteTime: Int64, collector: [Elastic.Elasticsearch.SearchKnnCollectorResult], vectorOperationsCount: Int64? = nil) {
-            self.query = query
-            self.rewriteTime = rewriteTime
-            self.collector = collector
-            self.vectorOperationsCount = vectorOperationsCount
-        }
+extension Elastic.Elasticsearch.SearchContext {
+    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isObject || json.isArray || json.isString { return .any(try Elastic.Elasticsearch.GeoLocation.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .any(let value): try Elastic.Elasticsearch.GeoLocation.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

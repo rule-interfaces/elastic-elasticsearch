@@ -1,23 +1,30 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_6
+public import Elastic_Elasticsearch_Types_1
+public import JSON
 
-extension Elastic.Elasticsearch.Path.Application {
-    public struct SearchApplication: Sendable {
+extension Elastic.Elasticsearch.Path.SearchableSnapshots.Cache {
+    public struct Clear: Sendable {
         package let contract: ElasticElasticsearchContracts.API
     }
 }
 
-extension Elastic.Elasticsearch.Path.Application {
-    public var searchApplication: Elastic.Elasticsearch.Path.Application.SearchApplication { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.SearchableSnapshots.Cache {
+    public var clear: Elastic.Elasticsearch.Path.SearchableSnapshots.Cache.Clear { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Application.SearchApplication {
-    public func get(
-        q: String? = nil,
-        from: Int64? = nil,
-        size: Int64? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Application.SearchApplication.Reply.GetQuery {
-        try await self.contract.application.searchApplication.get(ElasticElasticsearchContracts6.Application.SearchApplication.Request.GetQuery(q: q, from: from, size: size))
+extension Elastic.Elasticsearch.Path.SearchableSnapshots.Cache.Clear {
+    public func callAsFunction(
+        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
+        allowNoIndices: Bool? = nil,
+        ignoreUnavailable: Bool? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> JSON {
+        try await self.contract.searchableSnapshots.cache.clear(
+            ElasticElasticsearchContracts6.SearchableSnapshots.Cache.Clear.RequestValues.CallAsFunctionQuery(
+                expandWildcards: expandWildcards,
+                allowNoIndices: allowNoIndices,
+                ignoreUnavailable: ignoreUnavailable
+            )
+        )
     }
 }

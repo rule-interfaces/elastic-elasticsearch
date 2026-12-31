@@ -3,28 +3,28 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisScandinavianNormalizationTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisScandinavianNormalizationTokenFilter.TypeValue
+    public struct AnalysisSerbianNormalizationTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisSerbianNormalizationTokenFilter.TypeValue
         public var version: String?
 
         public init(version: String? = nil) {
             self.version = version
-            self.type = .scandinavianNormalization
+            self.type = .serbianNormalization
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisScandinavianNormalizationTokenFilter.TypeValue, version: String?) {
+        private init(type: Elastic.Elasticsearch.AnalysisSerbianNormalizationTokenFilter.TypeValue, version: String?) {
             self.type = type
             self.version = version
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisScandinavianNormalizationTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisSerbianNormalizationTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisScandinavianNormalizationTokenFilter {
+extension Elastic.Elasticsearch.AnalysisSerbianNormalizationTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case scandinavianNormalization = "scandinavian_normalization"
+        case serbianNormalization = "serbian_normalization"
     }
 }

@@ -1,17 +1,30 @@
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_3
 public import JSON
-public import JSON_Macros
 
 extension Elastic.Elasticsearch {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct TopRightBottomLeftGeoBounds: Hashable, Sendable, JSON.Coded {
-        public var topRight: Elastic.Elasticsearch.GeoLocation
-        public var bottomLeft: Elastic.Elasticsearch.GeoLocation
+    public enum KnnEmbeddingInput: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case any(Elastic.Elasticsearch.InferenceStringGroup)
+        case other(JSON)
+    }
+}
 
-        public init(topRight: Elastic.Elasticsearch.GeoLocation, bottomLeft: Elastic.Elasticsearch.GeoLocation) {
-            self.topRight = topRight
-            self.bottomLeft = bottomLeft
-        }
+extension Elastic.Elasticsearch.KnnEmbeddingInput {
+    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isObject || json.isArray { return .any(try Elastic.Elasticsearch.InferenceStringGroup.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .any(let value): try Elastic.Elasticsearch.InferenceStringGroup.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

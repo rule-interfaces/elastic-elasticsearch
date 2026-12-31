@@ -1,27 +1,37 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_3
+public import JSON
 
-extension Elastic.Elasticsearch.Path.Security.Profile {
-    public struct Activate: Sendable {
+extension Elastic.Elasticsearch.Path.Security.User {
+    public struct Password: Sendable {
         package let contract: ElasticElasticsearchContracts.API
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security.Profile {
-    public var activate: Elastic.Elasticsearch.Path.Security.Profile.Activate { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Security.User {
+    public var password: Elastic.Elasticsearch.Path.Security.User.Password { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.Profile.Activate {
+extension Elastic.Elasticsearch.Path.Security.User.Password {
     public func callAsFunction(
-        grantType: ElasticElasticsearchContracts7.Security.Profile.Activate.RequestValues.CallAsFunction.GrantType,
-        accessToken: String? = nil,
+        refresh: ElasticElasticsearchContracts7.Security.User.Password.RequestValues.CallAsFunctionQuery2.Refresh? = nil,
         password: String? = nil,
-        username: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.SecurityUserProfileWithMetadata {
-        try await self.contract.security.profile.activate(
-            ElasticElasticsearchContracts7.Security.Profile.Activate.RequestValues.CallAsFunction(grantType: grantType, accessToken: accessToken, password: password, username: username)
+        passwordHash: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> JSON {
+        try await self.contract.security.user.password(
+            ElasticElasticsearchContracts7.Security.User.Password.RequestValues.CallAsFunctionQuery2(refresh: refresh),
+            ElasticElasticsearchContracts7.Security.User.Password.RequestValues.CallAsFunctionQuery(password: password, passwordHash: passwordHash)
+        )
+    }
+
+    public func put(
+        refresh: ElasticElasticsearchContracts7.Security.User.Password.RequestValues.PutQuery2.Refresh? = nil,
+        password: String? = nil,
+        passwordHash: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> JSON {
+        try await self.contract.security.user.password.put(
+            ElasticElasticsearchContracts7.Security.User.Password.RequestValues.PutQuery2(refresh: refresh),
+            ElasticElasticsearchContracts7.Security.User.Password.RequestValues.PutQuery(password: password, passwordHash: passwordHash)
         )
     }
 }

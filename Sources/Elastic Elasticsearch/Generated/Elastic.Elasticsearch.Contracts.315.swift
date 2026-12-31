@@ -1,30 +1,32 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_4
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_6
+public import Elastic_Elasticsearch_Types_1
+public import JSON
 
-extension Elastic.Elasticsearch.Path.Item {
-    public struct KnnEval: Sendable {
+extension Elastic.Elasticsearch.Path.Item.SearchableSnapshots.Cache {
+    public struct Clear: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let index: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Item {
-    public var knnEval: Elastic.Elasticsearch.Path.Item.KnnEval { .init(contract: contract, index: index) }
+extension Elastic.Elasticsearch.Path.Item.SearchableSnapshots.Cache {
+    public var clear: Elastic.Elasticsearch.Path.Item.SearchableSnapshots.Cache.Clear { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.Item.KnnEval {
-    public func get(
-        _ query: ElasticElasticsearchContracts4.KnnEval.RequestValues.GetQuery,
-        _ request: ElasticElasticsearchContracts4.KnnEval.RequestValues.Get
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts4.KnnEval.Reply.Get {
-        try await self.contract.knnEval.get(index: self.index, query, request)
-    }
-
+extension Elastic.Elasticsearch.Path.Item.SearchableSnapshots.Cache.Clear {
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts4.KnnEval.RequestValues.CallAsFunctionQuery,
-        _ request: ElasticElasticsearchContracts4.KnnEval.RequestValues.CallAsFunction
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts4.KnnEval.Reply.CallAsFunction {
-        try await self.contract.knnEval(index: self.index, query, request)
+        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
+        allowNoIndices: Bool? = nil,
+        ignoreUnavailable: Bool? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> JSON {
+        try await self.contract.searchableSnapshots.cache.clear(
+            index: self.index,
+            ElasticElasticsearchContracts6.SearchableSnapshots.Cache.Clear.RequestValues.CallAsFunctionIndexQuery(
+                expandWildcards: expandWildcards,
+                allowNoIndices: allowNoIndices,
+                ignoreUnavailable: ignoreUnavailable
+            )
+        )
     }
 }

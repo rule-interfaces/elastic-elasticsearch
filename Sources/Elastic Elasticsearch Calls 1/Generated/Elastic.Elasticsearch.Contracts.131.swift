@@ -1,5 +1,4 @@
 public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
 
 extension Elastic.Elasticsearch.Path.Ilm {
     public struct MigrateToDataTiers: Sendable {
@@ -13,9 +12,14 @@ extension Elastic.Elasticsearch.Path.Ilm {
 
 extension Elastic.Elasticsearch.Path.Ilm.MigrateToDataTiers {
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts2.Ilm.MigrateToDataTiers.RequestValues.CallAsFunctionQuery,
-        _ request: ElasticElasticsearchContracts2.Ilm.MigrateToDataTiers.RequestValues.CallAsFunction
+        dryRun: Bool? = nil,
+        masterTimeout: String? = nil,
+        legacyTemplateToDelete: String? = nil,
+        nodeAttribute: String? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Ilm.MigrateToDataTiers.Reply.CallAsFunction {
-        try await self.contract.ilm.migrateToDataTiers(query, request)
+        try await self.contract.ilm.migrateToDataTiers(
+            ElasticElasticsearchContracts2.Ilm.MigrateToDataTiers.RequestValues.CallAsFunctionQuery(dryRun: dryRun, masterTimeout: masterTimeout),
+            ElasticElasticsearchContracts2.Ilm.MigrateToDataTiers.RequestValues.CallAsFunction(legacyTemplateToDelete: legacyTemplateToDelete, nodeAttribute: nodeAttribute)
+        )
     }
 }

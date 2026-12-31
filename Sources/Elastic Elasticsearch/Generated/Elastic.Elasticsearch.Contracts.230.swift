@@ -1,27 +1,33 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_4
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_3
+import Elastic_Elasticsearch_Contracts_7
+public import Elastic_Elasticsearch_Types_2
+public import Elastic_Elasticsearch_Types_4
 
 extension Elastic.Elasticsearch.Path {
-    public struct OpenaiInference: Sendable {
+    public struct Rule: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let taskType: String
-        package let openaiInferenceId: String
+        package let setId: String
+        package let ruleId: String
     }
 }
 
 extension Elastic.Elasticsearch.Path {
-    public func openaiInference(_ taskType: String, _ openaiInferenceId: String) -> Elastic.Elasticsearch.Path.OpenaiInference {
-        .init(contract: contract, taskType: taskType, openaiInferenceId: openaiInferenceId)
-    }
+    public func rule(_ setId: String, _ ruleId: String) -> Elastic.Elasticsearch.Path.Rule { .init(contract: contract, setId: setId, ruleId: ruleId) }
 }
 
-extension Elastic.Elasticsearch.Path.OpenaiInference {
-    public func replace(
-        _ query: ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeOpenaiInferenceIdQuery,
-        _ request: ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeOpenaiInferenceId
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceInferenceEndpointInfoOpenAI {
-        try await self.contract.inference.replace(taskType: self.taskType, openaiInferenceId: self.openaiInferenceId, query, request)
+extension Elastic.Elasticsearch.Path.Rule {
+    public func get() async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.SynonymsSynonymRuleRead { try await self.contract.synonyms.get(setId: self.setId, ruleId: self.ruleId) }
+
+    public func replace(synonyms: String, refresh: Bool? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.SynonymsSynonymsUpdateResult {
+        try await self.contract.synonyms.replace(
+            setId: self.setId,
+            ruleId: self.ruleId,
+            ElasticElasticsearchContracts7.Synonyms.Request.ReplaceSetIdQuery(refresh: refresh),
+            ElasticElasticsearchContracts7.Synonyms.Request.ReplaceSetId(synonyms: synonyms)
+        )
+    }
+
+    public func delete(refresh: Bool? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.SynonymsSynonymsUpdateResult {
+        try await self.contract.synonyms.delete(setId: self.setId, ruleId: self.ruleId, ElasticElasticsearchContracts7.Synonyms.Request.DeleteSetIdQuery(refresh: refresh))
     }
 }

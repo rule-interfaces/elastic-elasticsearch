@@ -1,28 +1,34 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Contracts_1
 
-extension Elastic.Elasticsearch.Path.SnapshotStep {
-    public struct TargetSnapshot: Sendable {
+extension Elastic.Elasticsearch.Path.Item.Ccr {
+    public struct ForgetFollower: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let repository: String
-        package let snapshot: String
-        package let targetSnapshot: String
+        package let index: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.SnapshotStep {
-    public func targetSnapshot(_ targetSnapshot: String) -> Elastic.Elasticsearch.Path.SnapshotStep.TargetSnapshot {
-        .init(contract: contract, repository: repository, snapshot: snapshot, targetSnapshot: targetSnapshot)
-    }
+extension Elastic.Elasticsearch.Path.Item.Ccr {
+    public var forgetFollower: Elastic.Elasticsearch.Path.Item.Ccr.ForgetFollower { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.SnapshotStep.TargetSnapshot {
+extension Elastic.Elasticsearch.Path.Item.Ccr.ForgetFollower {
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts6.Snapshot.Clone.RequestValues.CallAsFunctionQuery,
-        _ request: ElasticElasticsearchContracts6.Snapshot.Clone.RequestValues.CallAsFunction
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.snapshot.clone(repository: self.repository, snapshot: self.snapshot, targetSnapshot: self.targetSnapshot, query, request)
+        timeout: String? = nil,
+        followerCluster: String? = nil,
+        followerIndex: String? = nil,
+        followerIndexUuid: String? = nil,
+        leaderRemoteCluster: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts1.Ccr.ForgetFollower.Reply.CallAsFunction {
+        try await self.contract.ccr.forgetFollower(
+            index: self.index,
+            ElasticElasticsearchContracts1.Ccr.ForgetFollower.RequestValues.CallAsFunctionQuery(timeout: timeout),
+            ElasticElasticsearchContracts1.Ccr.ForgetFollower.RequestValues.CallAsFunction(
+                followerCluster: followerCluster,
+                followerIndex: followerIndex,
+                followerIndexUuid: followerIndexUuid,
+                leaderRemoteCluster: leaderRemoteCluster
+            )
+        )
     }
 }

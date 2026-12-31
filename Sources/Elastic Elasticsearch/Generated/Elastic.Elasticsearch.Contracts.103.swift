@@ -1,39 +1,28 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
-public import Elastic_Elasticsearch_Types_5
 
-extension Elastic.Elasticsearch.Path.Security.Query {
-    public struct Role: Sendable {
+extension Elastic.Elasticsearch.Path.Security.Uid {
+    public struct Enable: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let uid: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security.Query {
-    public var role: Elastic.Elasticsearch.Path.Security.Query.Role { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Security.Uid {
+    public var enable: Elastic.Elasticsearch.Path.Security.Uid.Enable { .init(contract: contract, uid: uid) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.Query.Role {
-    public func get(
-        query: Elastic.Elasticsearch.SecurityQueryRoleRoleQueryContainer? = nil,
-        from: Int64? = nil,
-        sort: Elastic.Elasticsearch.Sort? = nil,
-        size: Int64? = nil,
-        searchAfter: [Elastic.Elasticsearch.FieldValue]? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Query.Role.Reply.Get {
-        try await self.contract.security.query.role.get(ElasticElasticsearchContracts7.Security.Query.Role.Request.Get(query: query, from: from, sort: sort, size: size, searchAfter: searchAfter))
+extension Elastic.Elasticsearch.Path.Security.Uid.Enable {
+    public func callAsFunction(
+        refresh: ElasticElasticsearchContracts7.Security.Profile.Enable.RequestValues.CallAsFunctionQuery.Refresh? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.security.profile.enable(uid: self.uid, ElasticElasticsearchContracts7.Security.Profile.Enable.RequestValues.CallAsFunctionQuery(refresh: refresh))
     }
 
-    public func create(
-        query: Elastic.Elasticsearch.SecurityQueryRoleRoleQueryContainer? = nil,
-        from: Int64? = nil,
-        sort: Elastic.Elasticsearch.Sort? = nil,
-        size: Int64? = nil,
-        searchAfter: [Elastic.Elasticsearch.FieldValue]? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Query.Role.Reply.Create {
-        try await self.contract.security.query.role.create(
-            ElasticElasticsearchContracts7.Security.Query.Role.Request.Create(query: query, from: from, sort: sort, size: size, searchAfter: searchAfter)
-        )
+    public func put(
+        refresh: ElasticElasticsearchContracts7.Security.Profile.Enable.RequestValues.PutQuery.Refresh? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.security.profile.enable.put(uid: self.uid, ElasticElasticsearchContracts7.Security.Profile.Enable.RequestValues.PutQuery(refresh: refresh))
     }
 }

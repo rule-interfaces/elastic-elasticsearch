@@ -1,5 +1,5 @@
 public import Elastic_Elasticsearch_Contracts_5
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_2
 
 extension Elastic.Elasticsearch.Path.Ml.AnomalyDetectors.Item.Results {
     public struct Categories: Sendable {
@@ -14,16 +14,28 @@ extension Elastic.Elasticsearch.Path.Ml.AnomalyDetectors.Item.Results {
 
 extension Elastic.Elasticsearch.Path.Ml.AnomalyDetectors.Item.Results.Categories {
     public func get(
-        _ query: ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.GetJobIdQuery2,
-        _ request: ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.GetJobIdQuery
+        from: Int64? = nil,
+        partitionFieldValue: String? = nil,
+        size: Int64? = nil,
+        page: Elastic.Elasticsearch.MlPage? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Reply.GetJobIdQuery {
-        try await self.contract.ml.anomalyDetectors.results.categories.get(jobId: self.jobId, query, request)
+        try await self.contract.ml.anomalyDetectors.results.categories.get(
+            jobId: self.jobId,
+            ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.GetJobIdQuery2(from: from, partitionFieldValue: partitionFieldValue, size: size),
+            ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.GetJobIdQuery(page: page)
+        )
     }
 
     public func create(
-        _ query: ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.CreateQuery,
-        _ request: ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.Create
+        from: Int64? = nil,
+        partitionFieldValue: String? = nil,
+        size: Int64? = nil,
+        page: Elastic.Elasticsearch.MlPage? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Reply.Create {
-        try await self.contract.ml.anomalyDetectors.results.categories.create(jobId: self.jobId, query, request)
+        try await self.contract.ml.anomalyDetectors.results.categories.create(
+            jobId: self.jobId,
+            ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.CreateQuery(from: from, partitionFieldValue: partitionFieldValue, size: size),
+            ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.Create(page: page)
+        )
     }
 }

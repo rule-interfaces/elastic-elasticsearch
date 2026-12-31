@@ -4,17 +4,21 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NodesScriptCache: Hashable, Sendable, JSON.Coded {
-        public var cacheEvictions: Int64?
-        public var compilationLimitTriggered: Int64?
-        public var compilations: Int64?
-        public var context: String?
+    public struct NodesBreaker: Hashable, Sendable, JSON.Coded {
+        public var estimatedSize: String?
+        public var estimatedSizeInBytes: Int64?
+        public var limitSize: String?
+        public var limitSizeInBytes: Int64?
+        public var overhead: Double?
+        public var tripped: Double?
 
-        public init(cacheEvictions: Int64? = nil, compilationLimitTriggered: Int64? = nil, compilations: Int64? = nil, context: String? = nil) {
-            self.cacheEvictions = cacheEvictions
-            self.compilationLimitTriggered = compilationLimitTriggered
-            self.compilations = compilations
-            self.context = context
+        public init(estimatedSize: String? = nil, estimatedSizeInBytes: Int64? = nil, limitSize: String? = nil, limitSizeInBytes: Int64? = nil, overhead: Double? = nil, tripped: Double? = nil) {
+            self.estimatedSize = estimatedSize
+            self.estimatedSizeInBytes = estimatedSizeInBytes
+            self.limitSize = limitSize
+            self.limitSizeInBytes = limitSizeInBytes
+            self.overhead = overhead
+            self.tripped = tripped
         }
     }
 }

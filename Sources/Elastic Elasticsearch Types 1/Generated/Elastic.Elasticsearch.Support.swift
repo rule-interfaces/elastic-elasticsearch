@@ -61,12 +61,11 @@ extension Elastic.Elasticsearch {
 
 extension Elastic.Elasticsearch.Alternatives: JSON.Coding {
     public typealias Input = JSON.Span.Stream
-    public typealias Buffer = [UInt8]
     public typealias Failure = JSON.Error
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Output { try read(try JSON.coder.parse(&input)) }
 
-    public func serialize(_ output: borrowing Output, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing Output, into buffer: inout Buffer) throws(JSON.Error) {
         JSON.Encode.encode(try write(copy output).value, into: &buffer)
     }
 }
@@ -98,12 +97,11 @@ extension Elastic.Elasticsearch.Indirect {
 extension Elastic.Elasticsearch.Indirect.Codec {
     public typealias Input = JSON.Span.Stream
     public typealias Output = Elastic.Elasticsearch.Indirect<Value>
-    public typealias Buffer = [UInt8]
     public typealias Failure = JSON.Error
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Elastic.Elasticsearch.Indirect<Value> { .init(try Value.coder.parse(&input)) }
 
-    public func serialize(_ output: borrowing Elastic.Elasticsearch.Indirect<Value>, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing Elastic.Elasticsearch.Indirect<Value>, into buffer: inout Buffer) throws(JSON.Error) {
         try Value.coder.serialize(output.value, into: &buffer)
     }
 }

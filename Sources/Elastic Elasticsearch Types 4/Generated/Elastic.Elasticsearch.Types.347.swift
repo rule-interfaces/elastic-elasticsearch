@@ -1,49 +1,55 @@
 public import Elastic_Elasticsearch_Types_1
-public import Elastic_Elasticsearch_Types_2
-public import Elastic_Elasticsearch_Types_3
 public import JSON
+public import JSON_Macros
 
 extension Elastic.Elasticsearch {
-    public enum QueryDslDecayFunction: Hashable, Sendable, JSON.Coded {
-        indirect case queryDslUntypedDecayFunction(Elastic.Elasticsearch.QueryDslUntypedDecayFunction)
-        indirect case queryDslDateDecayFunction(Elastic.Elasticsearch.QueryDslDateDecayFunction)
-        indirect case queryDslNumericDecayFunction(Elastic.Elasticsearch.QueryDslNumericDecayFunction)
-        indirect case queryDslGeoDecayFunction(Elastic.Elasticsearch.QueryDslGeoDecayFunction)
+    public enum SearchCompletionContext: Hashable, Sendable, JSON.Coded {
+        indirect case full(Elastic.Elasticsearch.SearchCompletionContext.Full)
+        indirect case any(Elastic.Elasticsearch.SearchContext)
         case other(JSON)
     }
 }
 
-extension Elastic.Elasticsearch.QueryDslDecayFunction {
+extension Elastic.Elasticsearch.SearchCompletionContext {
     public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject {
-                    do throws(JSON.Error) {
-                        return .queryDslUntypedDecayFunction(try Elastic.Elasticsearch.QueryDslUntypedDecayFunction.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isObject {
-                    do throws(JSON.Error) {
-                        return .queryDslDateDecayFunction(try Elastic.Elasticsearch.QueryDslDateDecayFunction.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isObject {
-                    do throws(JSON.Error) {
-                        return .queryDslNumericDecayFunction(try Elastic.Elasticsearch.QueryDslNumericDecayFunction.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isObject { return .queryDslGeoDecayFunction(try Elastic.Elasticsearch.QueryDslGeoDecayFunction.coder.parse(json: json)) }
+                if json.isObject && Elastic.Elasticsearch.has(json, ["context"]) { return .full(try Elastic.Elasticsearch.SearchCompletionContext.Full.coder.parse(json: json)) }
+                if json.isString || json.isObject || json.isArray { return .any(try Elastic.Elasticsearch.SearchContext.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .queryDslUntypedDecayFunction(let value): try Elastic.Elasticsearch.QueryDslUntypedDecayFunction.coder.json(value)
-                case .queryDslDateDecayFunction(let value): try Elastic.Elasticsearch.QueryDslDateDecayFunction.coder.json(value)
-                case .queryDslNumericDecayFunction(let value): try Elastic.Elasticsearch.QueryDslNumericDecayFunction.coder.json(value)
-                case .queryDslGeoDecayFunction(let value): try Elastic.Elasticsearch.QueryDslGeoDecayFunction.coder.json(value)
+                case .full(let value): try Elastic.Elasticsearch.SearchCompletionContext.Full.coder.json(value)
+                case .any(let value): try Elastic.Elasticsearch.SearchContext.coder.json(value)
                 case .other(let value): value
                 }
             }
         )
+    }
+}
+
+extension Elastic.Elasticsearch.SearchCompletionContext {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Full: Hashable, Sendable, JSON.Coded {
+        public var context: Elastic.Elasticsearch.SearchContext
+        public var boost: Double?
+        public var neighbours: [Elastic.Elasticsearch.GeoHashPrecision]?
+        public var precision: Elastic.Elasticsearch.GeoHashPrecision?
+        public var prefix: Bool?
+
+        public init(
+            context: Elastic.Elasticsearch.SearchContext,
+            boost: Double? = nil,
+            neighbours: [Elastic.Elasticsearch.GeoHashPrecision]? = nil,
+            precision: Elastic.Elasticsearch.GeoHashPrecision? = nil,
+            prefix: Bool? = nil
+        ) {
+            self.context = context
+            self.boost = boost
+            self.neighbours = neighbours
+            self.precision = precision
+            self.prefix = prefix
+        }
     }
 }

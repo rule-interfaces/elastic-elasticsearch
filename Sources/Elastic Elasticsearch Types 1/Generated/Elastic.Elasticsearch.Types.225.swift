@@ -3,31 +3,34 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisHtmlStripCharFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisHtmlStripCharFilter.TypeValue
+    public struct AnalysisMappingCharFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisMappingCharFilter.TypeValue
         public var version: String?
-        public var escapedTags: [String]?
+        public var mappings: [String]?
+        public var mappingsPath: String?
 
-        public init(version: String? = nil, escapedTags: [String]? = nil) {
+        public init(version: String? = nil, mappings: [String]? = nil, mappingsPath: String? = nil) {
             self.version = version
-            self.escapedTags = escapedTags
-            self.type = .htmlStrip
+            self.mappings = mappings
+            self.mappingsPath = mappingsPath
+            self.type = .mapping
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisHtmlStripCharFilter.TypeValue, version: String?, escapedTags: [String]?) {
+        private init(type: Elastic.Elasticsearch.AnalysisMappingCharFilter.TypeValue, version: String?, mappings: [String]?, mappingsPath: String?) {
             self.type = type
             self.version = version
-            self.escapedTags = escapedTags
+            self.mappings = mappings
+            self.mappingsPath = mappingsPath
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisHtmlStripCharFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisMappingCharFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisHtmlStripCharFilter {
+extension Elastic.Elasticsearch.AnalysisMappingCharFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case htmlStrip = "html_strip"
+        case mapping
     }
 }

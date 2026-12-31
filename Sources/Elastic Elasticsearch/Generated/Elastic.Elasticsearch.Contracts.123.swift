@@ -1,21 +1,25 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
 
-extension Elastic.Elasticsearch.Path.Security.ServiceStep {
-    public struct Credential: Sendable {
+extension Elastic.Elasticsearch.Path.Slm.PolicyStep {
+    public struct Execute: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let namespace: String
-        package let service: String
+        package let policyId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security.ServiceStep {
-    public var credential: Elastic.Elasticsearch.Path.Security.ServiceStep.Credential { .init(contract: contract, namespace: namespace, service: service) }
+extension Elastic.Elasticsearch.Path.Slm.PolicyStep {
+    public var execute: Elastic.Elasticsearch.Path.Slm.PolicyStep.Execute { .init(contract: contract, policyId: policyId) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.ServiceStep.Credential {
-    public func get() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Service.Credential.Reply.Get {
-        try await self.contract.security.service.credential.get(namespace: self.namespace, service: self.service)
+extension Elastic.Elasticsearch.Path.Slm.PolicyStep.Execute {
+    public func callAsFunction(
+        masterTimeout: String? = nil,
+        timeout: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Slm.Policy.Execute.Reply.CallAsFunction {
+        try await self.contract.slm.policy.execute(
+            policyId: self.policyId,
+            ElasticElasticsearchContracts7.Slm.Policy.Execute.RequestValues.CallAsFunctionQuery(masterTimeout: masterTimeout, timeout: timeout)
+        )
     }
 }

@@ -1,30 +1,28 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_3
+public import JSON
 
 extension Elastic.Elasticsearch.Path.Item {
-    public struct RollupSearch: Sendable {
+    public struct TargetIndex: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let index: String
+        package let targetIndex: String
     }
 }
 
 extension Elastic.Elasticsearch.Path.Item {
-    public var rollupSearch: Elastic.Elasticsearch.Path.Item.RollupSearch { .init(contract: contract, index: index) }
+    public func targetIndex(_ targetIndex: String) -> Elastic.Elasticsearch.Path.Item.TargetIndex { .init(contract: contract, index: index, targetIndex: targetIndex) }
 }
 
-extension Elastic.Elasticsearch.Path.Item.RollupSearch {
-    public func get(
-        _ query: ElasticElasticsearchContracts6.RollupSearch.RequestValues.GetQuery,
-        _ request: ElasticElasticsearchContracts6.RollupSearch.RequestValues.Get
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.RollupSearch.Reply.Get {
-        try await self.contract.rollupSearch.get(index: self.index, query, request)
-    }
-
+extension Elastic.Elasticsearch.Path.Item.TargetIndex {
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts6.RollupSearch.RequestValues.CallAsFunctionQuery,
-        _ request: ElasticElasticsearchContracts6.RollupSearch.RequestValues.CallAsFunction
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.RollupSearch.Reply.CallAsFunction {
-        try await self.contract.rollupSearch(index: self.index, query, request)
+        fixedInterval: String,
+        samplingMethod: ElasticElasticsearchContracts3.Downsample.RequestValues.CallAsFunction.SamplingMethod? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> JSON {
+        try await self.contract.downsample(
+            index: self.index,
+            targetIndex: self.targetIndex,
+            ElasticElasticsearchContracts3.Downsample.RequestValues.CallAsFunction(fixedInterval: fixedInterval, samplingMethod: samplingMethod)
+        )
     }
 }

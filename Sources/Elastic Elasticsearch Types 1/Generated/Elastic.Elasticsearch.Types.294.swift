@@ -3,94 +3,31 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisEdgeNGramTokenizer: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisEdgeNGramTokenizer.TypeValue
+    public struct AnalysisKeywordTokenizer: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisKeywordTokenizer.TypeValue
         public var version: String?
-        public var customTokenChars: String?
-        public var maxGram: Int64?
-        public var minGram: Int64?
-        public var tokenChars: [Elastic.Elasticsearch.AnalysisEdgeNGramTokenizer.TokenChars]?
+        public var bufferSize: Int64?
 
-        public init(
-            version: String? = nil,
-            customTokenChars: String? = nil,
-            maxGram: Int64? = nil,
-            minGram: Int64? = nil,
-            tokenChars: [Elastic.Elasticsearch.AnalysisEdgeNGramTokenizer.TokenChars]? = nil
-        ) {
+        public init(version: String? = nil, bufferSize: Int64? = nil) {
             self.version = version
-            self.customTokenChars = customTokenChars
-            self.maxGram = maxGram
-            self.minGram = minGram
-            self.tokenChars = tokenChars
-            self.type = .edgeNgram
+            self.bufferSize = bufferSize
+            self.type = .keyword
         }
 
-        private init(
-            type: Elastic.Elasticsearch.AnalysisEdgeNGramTokenizer.TypeValue,
-            version: String?,
-            customTokenChars: String?,
-            maxGram: Int64?,
-            minGram: Int64?,
-            tokenChars: [Elastic.Elasticsearch.AnalysisEdgeNGramTokenizer.TokenChars]?
-        ) {
+        private init(type: Elastic.Elasticsearch.AnalysisKeywordTokenizer.TypeValue, version: String?, bufferSize: Int64?) {
             self.type = type
             self.version = version
-            self.customTokenChars = customTokenChars
-            self.maxGram = maxGram
-            self.minGram = minGram
-            self.tokenChars = tokenChars
+            self.bufferSize = bufferSize
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisEdgeNGramTokenizer.TypeValue {
+extension Elastic.Elasticsearch.AnalysisKeywordTokenizer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisEdgeNGramTokenizer.TokenChars {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "letter": .letter
-            case "digit": .digit
-            case "whitespace": .whitespace
-            case "punctuation": .punctuation
-            case "symbol": .symbol
-            case "custom": .custom
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .letter: "letter"
-        case .digit: "digit"
-        case .whitespace: "whitespace"
-        case .punctuation: "punctuation"
-        case .symbol: "symbol"
-        case .custom: "custom"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Elastic.Elasticsearch.AnalysisEdgeNGramTokenizer {
+extension Elastic.Elasticsearch.AnalysisKeywordTokenizer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case edgeNgram = "edge_ngram"
-    }
-}
-
-extension Elastic.Elasticsearch.AnalysisEdgeNGramTokenizer {
-    public enum TokenChars: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case letter
-        case digit
-        case whitespace
-        case punctuation
-        case symbol
-        case custom
-        case other(String)
+        case keyword
     }
 }

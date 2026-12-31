@@ -1,24 +1,21 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_2
 
-extension Elastic.Elasticsearch.Path.Watcher.WatchStep {
-    public struct Deactivate: Sendable {
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public struct Error: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let watchId: String
+        package let connectorId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.WatchStep {
-    public var deactivate: Elastic.Elasticsearch.Path.Watcher.WatchStep.Deactivate { .init(contract: contract, watchId: watchId) }
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public var error: Elastic.Elasticsearch.Path.ConnectorStep.Error { .init(contract: contract, connectorId: connectorId) }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.WatchStep.Deactivate {
-    public func callAsFunction() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Deactivate.Reply.CallAsFunction {
-        try await self.contract.watcher.watch.deactivate(watchId: self.watchId)
-    }
-
-    public func put() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Watch.Deactivate.Reply.Put {
-        try await self.contract.watcher.watch.deactivate.put(watchId: self.watchId)
+extension Elastic.Elasticsearch.Path.ConnectorStep.Error {
+    public func replace(
+        error: ElasticElasticsearchContracts2.Connector.Error.Request.Replace.Error
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Error.Reply.Replace {
+        try await self.contract.connector.error.replace(connectorId: self.connectorId, ElasticElasticsearchContracts2.Connector.Error.Request.Replace(error: error))
     }
 }

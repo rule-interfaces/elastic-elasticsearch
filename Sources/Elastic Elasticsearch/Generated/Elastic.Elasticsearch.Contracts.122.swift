@@ -1,46 +1,42 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_7
+public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_3
+public import Elastic_Elasticsearch_Types_4
 
-extension Elastic.Elasticsearch.Path.Security {
-    public struct ServiceStep: Sendable {
+extension Elastic.Elasticsearch.Path.Slm {
+    public struct PolicyStep: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let namespace: String
-        package let service: String
+        package let policyId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security {
-    public func service(_ namespace: String, _ service: String) -> Elastic.Elasticsearch.Path.Security.ServiceStep { .init(contract: contract, namespace: namespace, service: service) }
+extension Elastic.Elasticsearch.Path.Slm {
+    public func policy(_ policyId: String) -> Elastic.Elasticsearch.Path.Slm.PolicyStep { .init(contract: contract, policyId: policyId) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.ServiceStep {
-    public func get(
-        type: ElasticElasticsearchContracts7.Security.Service.Request.GetNamespaceServiceQuery.TypeValue? = nil,
-        withProfileUid: Bool? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> [String: Elastic.Elasticsearch.SecurityGetServiceAccountsServiceAccountInfo] {
-        try await self.contract.security.service.get(
-            namespace: self.namespace,
-            service: self.service,
-            ElasticElasticsearchContracts7.Security.Service.Request.GetNamespaceServiceQuery(type: type, withProfileUid: withProfileUid)
-        )
+extension Elastic.Elasticsearch.Path.Slm.PolicyStep {
+    public func get(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> [String: Elastic.Elasticsearch.SlmSnapshotLifecycle] {
+        try await self.contract.slm.policy.get(policyId: self.policyId, ElasticElasticsearchContracts7.Slm.Policy.Request.GetPolicyIdQuery(masterTimeout: masterTimeout, timeout: timeout))
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts7.Security.Service.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts7.Security.Service.Request.Replace
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Service.Reply.Replace {
-        try await self.contract.security.service.replace(namespace: self.namespace, service: self.service, query, request)
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        config: Elastic.Elasticsearch.SlmConfiguration? = nil,
+        name: String? = nil,
+        repository: String? = nil,
+        retention: Elastic.Elasticsearch.SlmRetention? = nil,
+        schedule: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.slm.policy.replace(
+            policyId: self.policyId,
+            ElasticElasticsearchContracts7.Slm.Policy.Request.ReplaceQuery(masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts7.Slm.Policy.Request.Replace(config: config, name: name, repository: repository, retention: retention, schedule: schedule)
+        )
     }
 
-    public func delete(
-        refresh: ElasticElasticsearchContracts7.Security.Service.Request.DeleteQuery.Refresh? = nil,
-        force: Bool? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Service.Reply.Delete {
-        try await self.contract.security.service.delete(
-            namespace: self.namespace,
-            service: self.service,
-            ElasticElasticsearchContracts7.Security.Service.Request.DeleteQuery(refresh: refresh, force: force)
-        )
+    public func delete(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.slm.policy.delete(policyId: self.policyId, ElasticElasticsearchContracts7.Slm.Policy.Request.DeleteQuery(masterTimeout: masterTimeout, timeout: timeout))
     }
 }

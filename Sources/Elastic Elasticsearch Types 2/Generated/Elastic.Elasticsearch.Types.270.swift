@@ -4,108 +4,63 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisWordDelimiterGraphTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisWordDelimiterGraphTokenFilter.TypeValue
+    public struct AnalysisShingleTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisShingleTokenFilter.TypeValue
         public var version: String?
-        public var catenateAll: Bool?
-        public var catenateNumbers: Bool?
-        public var catenateWords: Bool?
-        public var generateNumberParts: Bool?
-        public var generateWordParts: Bool?
-        public var preserveOriginal: Elastic.Elasticsearch.Stringifiedboolean?
-        public var protectedWords: [String]?
-        public var protectedWordsPath: String?
-        public var splitOnCaseChange: Bool?
-        public var splitOnNumerics: Bool?
-        public var stemEnglishPossessive: Bool?
-        public var typeTable: [String]?
-        public var typeTablePath: String?
-        public var adjustOffsets: Bool?
-        public var ignoreKeywords: Bool?
+        public var fillerToken: String?
+        public var maxShingleSize: Elastic.Elasticsearch.Stringifiedinteger?
+        public var minShingleSize: Elastic.Elasticsearch.Stringifiedinteger?
+        public var outputUnigrams: Bool?
+        public var outputUnigramsIfNoShingles: Bool?
+        public var tokenSeparator: String?
 
         public init(
             version: String? = nil,
-            catenateAll: Bool? = nil,
-            catenateNumbers: Bool? = nil,
-            catenateWords: Bool? = nil,
-            generateNumberParts: Bool? = nil,
-            generateWordParts: Bool? = nil,
-            preserveOriginal: Elastic.Elasticsearch.Stringifiedboolean? = nil,
-            protectedWords: [String]? = nil,
-            protectedWordsPath: String? = nil,
-            splitOnCaseChange: Bool? = nil,
-            splitOnNumerics: Bool? = nil,
-            stemEnglishPossessive: Bool? = nil,
-            typeTable: [String]? = nil,
-            typeTablePath: String? = nil,
-            adjustOffsets: Bool? = nil,
-            ignoreKeywords: Bool? = nil
+            fillerToken: String? = nil,
+            maxShingleSize: Elastic.Elasticsearch.Stringifiedinteger? = nil,
+            minShingleSize: Elastic.Elasticsearch.Stringifiedinteger? = nil,
+            outputUnigrams: Bool? = nil,
+            outputUnigramsIfNoShingles: Bool? = nil,
+            tokenSeparator: String? = nil
         ) {
             self.version = version
-            self.catenateAll = catenateAll
-            self.catenateNumbers = catenateNumbers
-            self.catenateWords = catenateWords
-            self.generateNumberParts = generateNumberParts
-            self.generateWordParts = generateWordParts
-            self.preserveOriginal = preserveOriginal
-            self.protectedWords = protectedWords
-            self.protectedWordsPath = protectedWordsPath
-            self.splitOnCaseChange = splitOnCaseChange
-            self.splitOnNumerics = splitOnNumerics
-            self.stemEnglishPossessive = stemEnglishPossessive
-            self.typeTable = typeTable
-            self.typeTablePath = typeTablePath
-            self.adjustOffsets = adjustOffsets
-            self.ignoreKeywords = ignoreKeywords
-            self.type = .wordDelimiterGraph
+            self.fillerToken = fillerToken
+            self.maxShingleSize = maxShingleSize
+            self.minShingleSize = minShingleSize
+            self.outputUnigrams = outputUnigrams
+            self.outputUnigramsIfNoShingles = outputUnigramsIfNoShingles
+            self.tokenSeparator = tokenSeparator
+            self.type = .shingle
         }
 
         private init(
-            type: Elastic.Elasticsearch.AnalysisWordDelimiterGraphTokenFilter.TypeValue,
+            type: Elastic.Elasticsearch.AnalysisShingleTokenFilter.TypeValue,
             version: String?,
-            catenateAll: Bool?,
-            catenateNumbers: Bool?,
-            catenateWords: Bool?,
-            generateNumberParts: Bool?,
-            generateWordParts: Bool?,
-            preserveOriginal: Elastic.Elasticsearch.Stringifiedboolean?,
-            protectedWords: [String]?,
-            protectedWordsPath: String?,
-            splitOnCaseChange: Bool?,
-            splitOnNumerics: Bool?,
-            stemEnglishPossessive: Bool?,
-            typeTable: [String]?,
-            typeTablePath: String?,
-            adjustOffsets: Bool?,
-            ignoreKeywords: Bool?
+            fillerToken: String?,
+            maxShingleSize: Elastic.Elasticsearch.Stringifiedinteger?,
+            minShingleSize: Elastic.Elasticsearch.Stringifiedinteger?,
+            outputUnigrams: Bool?,
+            outputUnigramsIfNoShingles: Bool?,
+            tokenSeparator: String?
         ) {
             self.type = type
             self.version = version
-            self.catenateAll = catenateAll
-            self.catenateNumbers = catenateNumbers
-            self.catenateWords = catenateWords
-            self.generateNumberParts = generateNumberParts
-            self.generateWordParts = generateWordParts
-            self.preserveOriginal = preserveOriginal
-            self.protectedWords = protectedWords
-            self.protectedWordsPath = protectedWordsPath
-            self.splitOnCaseChange = splitOnCaseChange
-            self.splitOnNumerics = splitOnNumerics
-            self.stemEnglishPossessive = stemEnglishPossessive
-            self.typeTable = typeTable
-            self.typeTablePath = typeTablePath
-            self.adjustOffsets = adjustOffsets
-            self.ignoreKeywords = ignoreKeywords
+            self.fillerToken = fillerToken
+            self.maxShingleSize = maxShingleSize
+            self.minShingleSize = minShingleSize
+            self.outputUnigrams = outputUnigrams
+            self.outputUnigramsIfNoShingles = outputUnigramsIfNoShingles
+            self.tokenSeparator = tokenSeparator
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisWordDelimiterGraphTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisShingleTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisWordDelimiterGraphTokenFilter {
+extension Elastic.Elasticsearch.AnalysisShingleTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case wordDelimiterGraph = "word_delimiter_graph"
+        case shingle
     }
 }

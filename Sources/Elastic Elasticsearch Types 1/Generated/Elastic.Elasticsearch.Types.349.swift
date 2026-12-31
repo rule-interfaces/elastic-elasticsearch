@@ -1,19 +1,28 @@
 public import JSON
-public import JSON_Macros
 
 extension Elastic.Elasticsearch {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct InferenceEndpointMetadataRegion: Hashable, Sendable, JSON.Coded {
-        public var csp: String?
-        public var region: String?
-        public var geo: String?
-        public var regionDisplayName: String?
+    public enum AggregationsFieldDateMath: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case integer(Int64)
+        case other(JSON)
+    }
+}
 
-        public init(csp: String? = nil, region: String? = nil, geo: String? = nil, regionDisplayName: String? = nil) {
-            self.csp = csp
-            self.region = region
-            self.geo = geo
-            self.regionDisplayName = regionDisplayName
-        }
+extension Elastic.Elasticsearch.AggregationsFieldDateMath {
+    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .integer(let value): try Int64.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

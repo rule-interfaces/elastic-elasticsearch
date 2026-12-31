@@ -4,6 +4,7 @@ public import Elastic_Elasticsearch_Types_2
 public import Elastic_Elasticsearch_Types_3
 public import Elastic_Elasticsearch_Types_4
 public import Elastic_Elasticsearch_Types_5
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP

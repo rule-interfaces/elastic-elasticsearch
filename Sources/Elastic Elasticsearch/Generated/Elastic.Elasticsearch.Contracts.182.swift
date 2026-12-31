@@ -1,23 +1,21 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_2
 
-extension Elastic.Elasticsearch.Path.Watcher {
-    public struct Metric: Sendable {
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public struct IndexName: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let metric: String
+        package let connectorId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher {
-    public func metric(_ metric: String) -> Elastic.Elasticsearch.Path.Watcher.Metric { .init(contract: contract, metric: metric) }
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public var indexName: Elastic.Elasticsearch.Path.ConnectorStep.IndexName { .init(contract: contract, connectorId: connectorId) }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.Metric {
-    public func get(
-        emitStacktraces: Bool? = nil,
-        metric: ElasticElasticsearchContracts8.Watcher.Stats.Request.GetMetricQuery.Metric? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Stats.Reply.GetMetric {
-        try await self.contract.watcher.stats.get(metric: self.metric, ElasticElasticsearchContracts8.Watcher.Stats.Request.GetMetricQuery(emitStacktraces: emitStacktraces, metric: metric))
+extension Elastic.Elasticsearch.Path.ConnectorStep.IndexName {
+    public func replace(
+        indexName: ElasticElasticsearchContracts2.Connector.IndexName.Request.Replace.IndexName
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.IndexName.Reply.Replace {
+        try await self.contract.connector.indexName.replace(connectorId: self.connectorId, ElasticElasticsearchContracts2.Connector.IndexName.Request.Replace(indexName: indexName))
     }
 }

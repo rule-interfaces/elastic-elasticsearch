@@ -6,22 +6,34 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NodesFileSystem: Hashable, Sendable, JSON.Coded {
-        public var data: [Elastic.Elasticsearch.NodesDataPathStats]?
+    public struct NodesJvm: Hashable, Sendable, JSON.Coded {
+        public var bufferPools: [String: Elastic.Elasticsearch.NodesNodeBufferPool]?
+        public var classes: Elastic.Elasticsearch.NodesJvmClasses?
+        public var gc: Elastic.Elasticsearch.NodesGarbageCollector?
+        public var mem: Elastic.Elasticsearch.NodesJvmMemoryStats?
+        public var threads: Elastic.Elasticsearch.NodesJvmThreads?
         public var timestamp: Int64?
-        public var total: Elastic.Elasticsearch.NodesFileSystemTotal?
-        public var ioStats: Elastic.Elasticsearch.NodesIoStats?
+        public var uptime: String?
+        public var uptimeInMillis: Int64?
 
         public init(
-            data: [Elastic.Elasticsearch.NodesDataPathStats]? = nil,
+            bufferPools: [String: Elastic.Elasticsearch.NodesNodeBufferPool]? = nil,
+            classes: Elastic.Elasticsearch.NodesJvmClasses? = nil,
+            gc: Elastic.Elasticsearch.NodesGarbageCollector? = nil,
+            mem: Elastic.Elasticsearch.NodesJvmMemoryStats? = nil,
+            threads: Elastic.Elasticsearch.NodesJvmThreads? = nil,
             timestamp: Int64? = nil,
-            total: Elastic.Elasticsearch.NodesFileSystemTotal? = nil,
-            ioStats: Elastic.Elasticsearch.NodesIoStats? = nil
+            uptime: String? = nil,
+            uptimeInMillis: Int64? = nil
         ) {
-            self.data = data
+            self.bufferPools = bufferPools
+            self.classes = classes
+            self.gc = gc
+            self.mem = mem
+            self.threads = threads
             self.timestamp = timestamp
-            self.total = total
-            self.ioStats = ioStats
+            self.uptime = uptime
+            self.uptimeInMillis = uptimeInMillis
         }
     }
 }

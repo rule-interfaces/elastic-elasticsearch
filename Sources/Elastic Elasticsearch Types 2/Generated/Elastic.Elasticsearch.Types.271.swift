@@ -4,8 +4,8 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisWordDelimiterTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisWordDelimiterTokenFilter.TypeValue
+    public struct AnalysisWordDelimiterGraphTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisWordDelimiterGraphTokenFilter.TypeValue
         public var version: String?
         public var catenateAll: Bool?
         public var catenateNumbers: Bool?
@@ -20,6 +20,8 @@ extension Elastic.Elasticsearch {
         public var stemEnglishPossessive: Bool?
         public var typeTable: [String]?
         public var typeTablePath: String?
+        public var adjustOffsets: Bool?
+        public var ignoreKeywords: Bool?
 
         public init(
             version: String? = nil,
@@ -35,7 +37,9 @@ extension Elastic.Elasticsearch {
             splitOnNumerics: Bool? = nil,
             stemEnglishPossessive: Bool? = nil,
             typeTable: [String]? = nil,
-            typeTablePath: String? = nil
+            typeTablePath: String? = nil,
+            adjustOffsets: Bool? = nil,
+            ignoreKeywords: Bool? = nil
         ) {
             self.version = version
             self.catenateAll = catenateAll
@@ -51,11 +55,13 @@ extension Elastic.Elasticsearch {
             self.stemEnglishPossessive = stemEnglishPossessive
             self.typeTable = typeTable
             self.typeTablePath = typeTablePath
-            self.type = .wordDelimiter
+            self.adjustOffsets = adjustOffsets
+            self.ignoreKeywords = ignoreKeywords
+            self.type = .wordDelimiterGraph
         }
 
         private init(
-            type: Elastic.Elasticsearch.AnalysisWordDelimiterTokenFilter.TypeValue,
+            type: Elastic.Elasticsearch.AnalysisWordDelimiterGraphTokenFilter.TypeValue,
             version: String?,
             catenateAll: Bool?,
             catenateNumbers: Bool?,
@@ -69,7 +75,9 @@ extension Elastic.Elasticsearch {
             splitOnNumerics: Bool?,
             stemEnglishPossessive: Bool?,
             typeTable: [String]?,
-            typeTablePath: String?
+            typeTablePath: String?,
+            adjustOffsets: Bool?,
+            ignoreKeywords: Bool?
         ) {
             self.type = type
             self.version = version
@@ -86,16 +94,18 @@ extension Elastic.Elasticsearch {
             self.stemEnglishPossessive = stemEnglishPossessive
             self.typeTable = typeTable
             self.typeTablePath = typeTablePath
+            self.adjustOffsets = adjustOffsets
+            self.ignoreKeywords = ignoreKeywords
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisWordDelimiterTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisWordDelimiterGraphTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisWordDelimiterTokenFilter {
+extension Elastic.Elasticsearch.AnalysisWordDelimiterGraphTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case wordDelimiter = "word_delimiter"
+        case wordDelimiterGraph = "word_delimiter_graph"
     }
 }

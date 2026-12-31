@@ -1,66 +1,24 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
+public import JSON
 
-extension Elastic.Elasticsearch.Path.Security {
-    public struct ApiKey: Sendable {
+extension Elastic.Elasticsearch.Path.Security.User.Item {
+    public struct Enable: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let username: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security {
-    public var apiKey: Elastic.Elasticsearch.Path.Security.ApiKey { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Security.User.Item {
+    public var enable: Elastic.Elasticsearch.Path.Security.User.Item.Enable { .init(contract: contract, username: username) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.ApiKey {
-    public func get(
-        id: String? = nil,
-        name: String? = nil,
-        owner: Bool? = nil,
-        realmName: String? = nil,
-        username: String? = nil,
-        withLimitedBy: Bool? = nil,
-        activeOnly: Bool? = nil,
-        withProfileUid: Bool? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.ApiKey.Reply.Get {
-        try await self.contract.security.apiKey.get(
-            ElasticElasticsearchContracts7.Security.ApiKey.Request.GetQuery(
-                id: id,
-                name: name,
-                owner: owner,
-                realmName: realmName,
-                username: username,
-                withLimitedBy: withLimitedBy,
-                activeOnly: activeOnly,
-                withProfileUid: withProfileUid
-            )
-        )
+extension Elastic.Elasticsearch.Path.Security.User.Item.Enable {
+    public func callAsFunction(refresh: ElasticElasticsearchContracts7.Security.User.Enable.RequestValues.CallAsFunctionQuery.Refresh? = nil) async throws(Elastic.Elasticsearch.Failure) -> JSON {
+        try await self.contract.security.user.enable(username: self.username, ElasticElasticsearchContracts7.Security.User.Enable.RequestValues.CallAsFunctionQuery(refresh: refresh))
     }
 
-    public func create(
-        _ query: ElasticElasticsearchContracts7.Security.ApiKey.Request.CreateQuery,
-        _ request: ElasticElasticsearchContracts7.Security.ApiKey.Request.Create
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.ApiKey.Reply.Create {
-        try await self.contract.security.apiKey.create(query, request)
-    }
-
-    public func replace(
-        _ query: ElasticElasticsearchContracts7.Security.ApiKey.Request.ReplaceQuery2,
-        _ request: ElasticElasticsearchContracts7.Security.ApiKey.Request.ReplaceQuery
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.ApiKey.Reply.ReplaceQuery {
-        try await self.contract.security.apiKey.replace(query, request)
-    }
-
-    public func delete(
-        id: String? = nil,
-        ids: [String]? = nil,
-        name: String? = nil,
-        owner: Bool? = nil,
-        realmName: String? = nil,
-        username: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.ApiKey.Reply.Delete {
-        try await self.contract.security.apiKey.delete(
-            ElasticElasticsearchContracts7.Security.ApiKey.Request.Delete(id: id, ids: ids, name: name, owner: owner, realmName: realmName, username: username)
-        )
+    public func put(refresh: ElasticElasticsearchContracts7.Security.User.Enable.RequestValues.PutQuery.Refresh? = nil) async throws(Elastic.Elasticsearch.Failure) -> JSON {
+        try await self.contract.security.user.enable.put(username: self.username, ElasticElasticsearchContracts7.Security.User.Enable.RequestValues.PutQuery(refresh: refresh))
     }
 }

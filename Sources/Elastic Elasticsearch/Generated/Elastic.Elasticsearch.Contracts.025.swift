@@ -1,40 +1,27 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
 
-extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1 {
-    public struct QueryExemplars: Sendable {
+extension Elastic.Elasticsearch.Path {
+    public struct Rollup: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let index: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1 {
-    public var queryExemplars: Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.QueryExemplars { .init(contract: contract, index: index) }
+extension Elastic.Elasticsearch.Path {
+    public var rollup: Elastic.Elasticsearch.Path.Rollup { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.QueryExemplars {
-    public func get(
-        query: String,
-        start: String,
-        end: String,
-        timeout: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Prometheus.Api.V1.QueryExemplars.Reply.GetIndex {
-        try await self.contract.prometheus.api.v1.queryExemplars.get(
-            index: self.index,
-            ElasticElasticsearchContracts6.Prometheus.Api.V1.QueryExemplars.RequestValues.GetIndexQuery(query: query, start: start, end: end, timeout: timeout)
-        )
+extension Elastic.Elasticsearch.Path.Rollup {
+    public struct Job: Sendable {
+        package let contract: ElasticElasticsearchContracts.API
     }
+}
 
-    public func callAsFunction(
-        query: String,
-        start: String,
-        end: String,
-        timeout: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Prometheus.Api.V1.QueryExemplars.Reply.CallAsFunctionIndex {
-        try await self.contract.prometheus.api.v1.queryExemplars(
-            index: self.index,
-            ElasticElasticsearchContracts6.Prometheus.Api.V1.QueryExemplars.RequestValues.CallAsFunctionIndexQuery(query: query, start: start, end: end, timeout: timeout)
-        )
-    }
+extension Elastic.Elasticsearch.Path.Rollup {
+    public var job: Elastic.Elasticsearch.Path.Rollup.Job { .init(contract: contract) }
+}
+
+extension Elastic.Elasticsearch.Path.Rollup.Job {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func get() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Rollup.Job.Reply.Get { try await self.contract.rollup.job.get() }
 }

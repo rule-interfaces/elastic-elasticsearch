@@ -4,13 +4,15 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct XpackInfoNativeCodeInformation: Hashable, Sendable, JSON.Coded {
-        public var buildHash: String
-        public var version: String
+    public struct XpackUsageSecurityRolesFile: Hashable, Sendable, JSON.Coded {
+        public var dls: Bool
+        public var fls: Bool
+        public var size: Int64
 
-        public init(buildHash: String, version: String) {
-            self.buildHash = buildHash
-            self.version = version
+        public init(dls: Bool, fls: Bool, size: Int64) {
+            self.dls = dls
+            self.fls = fls
+            self.size = size
         }
     }
 }

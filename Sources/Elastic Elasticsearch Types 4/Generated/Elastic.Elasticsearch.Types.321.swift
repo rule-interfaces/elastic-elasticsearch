@@ -1,33 +1,32 @@
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_3
 public import JSON
+public import JSON_Macros
 
 extension Elastic.Elasticsearch {
-    public enum InferenceContentObject: Hashable, Sendable, JSON.Coded {
-        indirect case inferenceTextContent(Elastic.Elasticsearch.InferenceTextContent)
-        indirect case inferenceImageUrlContent(Elastic.Elasticsearch.InferenceImageUrlContent)
-        indirect case inferenceFileContentPart(Elastic.Elasticsearch.InferenceFileContentPart)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct InferenceChatCompletionMessage: Hashable, Sendable, JSON.Coded {
+        public var content: String?
+        public var refusal: String?
+        public var role: String?
+        public var reasoning: String?
+        public var toolCalls: [Elastic.Elasticsearch.InferenceChatCompletionToolCall]?
+        public var reasoningDetails: [Elastic.Elasticsearch.InferenceReasoningDetail]?
 
-extension Elastic.Elasticsearch.InferenceContentObject {
-    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("text") { return .inferenceTextContent(try Elastic.Elasticsearch.InferenceTextContent.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("image_url") { return .inferenceImageUrlContent(try Elastic.Elasticsearch.InferenceImageUrlContent.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("file") { return .inferenceFileContentPart(try Elastic.Elasticsearch.InferenceFileContentPart.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .inferenceTextContent(let value): try Elastic.Elasticsearch.InferenceTextContent.coder.json(value)
-                case .inferenceImageUrlContent(let value): try Elastic.Elasticsearch.InferenceImageUrlContent.coder.json(value)
-                case .inferenceFileContentPart(let value): try Elastic.Elasticsearch.InferenceFileContentPart.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(
+            content: String? = nil,
+            refusal: String? = nil,
+            role: String? = nil,
+            reasoning: String? = nil,
+            toolCalls: [Elastic.Elasticsearch.InferenceChatCompletionToolCall]? = nil,
+            reasoningDetails: [Elastic.Elasticsearch.InferenceReasoningDetail]? = nil
+        ) {
+            self.content = content
+            self.refusal = refusal
+            self.role = role
+            self.reasoning = reasoning
+            self.toolCalls = toolCalls
+            self.reasoningDetails = reasoningDetails
+        }
     }
 }

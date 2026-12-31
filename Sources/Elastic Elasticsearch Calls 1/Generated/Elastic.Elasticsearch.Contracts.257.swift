@@ -1,5 +1,5 @@
 public import Elastic_Elasticsearch_Contracts_5
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_2
 
 extension Elastic.Elasticsearch.Path.Ml.AnomalyDetectors.Item.Results {
     public struct Category: Sendable {
@@ -15,16 +15,30 @@ extension Elastic.Elasticsearch.Path.Ml.AnomalyDetectors.Item.Results {
 
 extension Elastic.Elasticsearch.Path.Ml.AnomalyDetectors.Item.Results.Category {
     public func get(
-        _ query: ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.GetJobIdCategoryIdQuery,
-        _ request: ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.GetJobIdCategoryId
+        from: Int64? = nil,
+        partitionFieldValue: String? = nil,
+        size: Int64? = nil,
+        page: Elastic.Elasticsearch.MlPage? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Reply.GetJobIdCategoryId {
-        try await self.contract.ml.anomalyDetectors.results.categories.get(jobId: self.jobId, categoryId: self.categoryId, query, request)
+        try await self.contract.ml.anomalyDetectors.results.categories.get(
+            jobId: self.jobId,
+            categoryId: self.categoryId,
+            ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.GetJobIdCategoryIdQuery(from: from, partitionFieldValue: partitionFieldValue, size: size),
+            ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.GetJobIdCategoryId(page: page)
+        )
     }
 
     public func update(
-        _ query: ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.UpdateQuery,
-        _ request: ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.Update
+        from: Int64? = nil,
+        partitionFieldValue: String? = nil,
+        size: Int64? = nil,
+        page: Elastic.Elasticsearch.MlPage? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Reply.Update {
-        try await self.contract.ml.anomalyDetectors.results.categories.update(jobId: self.jobId, categoryId: self.categoryId, query, request)
+        try await self.contract.ml.anomalyDetectors.results.categories.update(
+            jobId: self.jobId,
+            categoryId: self.categoryId,
+            ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.UpdateQuery(from: from, partitionFieldValue: partitionFieldValue, size: size),
+            ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Results.Categories.Request.Update(page: page)
+        )
     }
 }

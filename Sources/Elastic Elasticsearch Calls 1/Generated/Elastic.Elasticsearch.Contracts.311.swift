@@ -1,5 +1,6 @@
 import Elastic_Elasticsearch_Contracts_6
 public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_6
 
 extension Elastic.Elasticsearch.Path {
     public struct Nodes: Sendable {

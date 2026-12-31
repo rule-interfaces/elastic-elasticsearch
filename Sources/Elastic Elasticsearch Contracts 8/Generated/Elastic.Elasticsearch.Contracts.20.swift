@@ -2,6 +2,7 @@ import Coder_Macros
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_4
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -115,6 +116,7 @@ extension ElasticElasticsearchContracts8.Watcher.Watch.Request {
         public var transform: Elastic.Elasticsearch.TransformContainer?
         public var trigger: Elastic.Elasticsearch.WatcherTriggerContainer?
 
+        @inline(never)
         public init(
             actions: [String: Elastic.Elasticsearch.WatcherAction]? = nil,
             condition: Elastic.Elasticsearch.WatcherConditionContainer? = nil,
@@ -166,6 +168,7 @@ extension ElasticElasticsearchContracts8.Watcher.Watch.Request {
         public var transform: Elastic.Elasticsearch.TransformContainer?
         public var trigger: Elastic.Elasticsearch.WatcherTriggerContainer?
 
+        @inline(never)
         public init(
             actions: [String: Elastic.Elasticsearch.WatcherAction]? = nil,
             condition: Elastic.Elasticsearch.WatcherConditionContainer? = nil,
@@ -207,6 +210,7 @@ extension ElasticElasticsearchContracts8.Watcher.Watch.Reply {
         @Named("_version")
         public var version: Int64?
 
+        @inline(never)
         public init(
             found: Bool,
             id: String,

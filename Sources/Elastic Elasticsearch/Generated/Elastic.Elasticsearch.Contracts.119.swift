@@ -1,40 +1,18 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_2
-public import Elastic_Elasticsearch_Types_3
 
-extension Elastic.Elasticsearch.Path.Security.UserStep {
-    public struct HasPrivileges: Sendable {
+extension Elastic.Elasticsearch.Path.Slm {
+    public struct Status: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let user: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security.UserStep {
-    public var hasPrivileges: Elastic.Elasticsearch.Path.Security.UserStep.HasPrivileges { .init(contract: contract, user: user) }
+extension Elastic.Elasticsearch.Path.Slm {
+    public var status: Elastic.Elasticsearch.Path.Slm.Status { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.UserStep.HasPrivileges {
-    public func get(
-        application: [Elastic.Elasticsearch.SecurityHasPrivilegesApplicationPrivilegesCheck]? = nil,
-        cluster: [Elastic.Elasticsearch.SecurityClusterPrivilege]? = nil,
-        index: [Elastic.Elasticsearch.SecurityHasPrivilegesIndexPrivilegesCheck]? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.User.HasPrivileges.Reply.GetUser {
-        try await self.contract.security.user.hasPrivileges.get(
-            user: self.user,
-            ElasticElasticsearchContracts7.Security.User.HasPrivileges.RequestValues.GetUser(application: application, cluster: cluster, index: index)
-        )
-    }
-
-    public func callAsFunction(
-        application: [Elastic.Elasticsearch.SecurityHasPrivilegesApplicationPrivilegesCheck]? = nil,
-        cluster: [Elastic.Elasticsearch.SecurityClusterPrivilege]? = nil,
-        index: [Elastic.Elasticsearch.SecurityHasPrivilegesIndexPrivilegesCheck]? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.User.HasPrivileges.Reply.CallAsFunctionUser {
-        try await self.contract.security.user.hasPrivileges(
-            user: self.user,
-            ElasticElasticsearchContracts7.Security.User.HasPrivileges.RequestValues.CallAsFunctionUser(application: application, cluster: cluster, index: index)
-        )
+extension Elastic.Elasticsearch.Path.Slm.Status {
+    public func get(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Slm.Status.Reply.Get {
+        try await self.contract.slm.status.get(ElasticElasticsearchContracts7.Slm.Status.Request.GetQuery(masterTimeout: masterTimeout, timeout: timeout))
     }
 }

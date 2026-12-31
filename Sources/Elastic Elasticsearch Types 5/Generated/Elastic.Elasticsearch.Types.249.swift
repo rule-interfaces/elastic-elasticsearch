@@ -24,6 +24,7 @@ extension Elastic.Elasticsearch {
         public var search: Elastic.Elasticsearch.NodesInfoNodeInfoSearch?
         public var ingest: Elastic.Elasticsearch.NodesInfoNodeInfoSettingsIngest?
 
+        @inline(never)
         public init(
             cluster: Elastic.Elasticsearch.NodesInfoNodeInfoSettingsCluster,
             node: Elastic.Elasticsearch.NodesInfoNodeInfoSettingsNode,

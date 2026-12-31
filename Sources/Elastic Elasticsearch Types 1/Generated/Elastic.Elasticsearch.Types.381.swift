@@ -3,13 +3,15 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HealthReportMasterIsStableIndicatorExceptionFetchingHistory: Hashable, Sendable, JSON.Coded {
-        public var message: String
-        public var stackTrace: String
+    public struct HealthReportMasterIsStableIndicatorClusterFormationNode: Hashable, Sendable, JSON.Coded {
+        public var nodeId: String
+        public var clusterFormationMessage: String
+        public var name: String?
 
-        public init(message: String, stackTrace: String) {
-            self.message = message
-            self.stackTrace = stackTrace
+        public init(nodeId: String, clusterFormationMessage: String, name: String? = nil) {
+            self.nodeId = nodeId
+            self.clusterFormationMessage = clusterFormationMessage
+            self.name = name
         }
     }
 }

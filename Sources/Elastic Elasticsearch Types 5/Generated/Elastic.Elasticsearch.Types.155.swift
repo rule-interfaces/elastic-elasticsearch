@@ -37,6 +37,7 @@ extension Elastic.Elasticsearch {
         public var shardStats: Elastic.Elasticsearch.IndicesStatsShardsTotalStats?
         public var indices: [String: Elastic.Elasticsearch.IndicesStatsShardStats]?
 
+        @inline(never)
         public init(
             commit: Elastic.Elasticsearch.IndicesStatsShardCommit? = nil,
             completion: Elastic.Elasticsearch.CompletionStats? = nil,

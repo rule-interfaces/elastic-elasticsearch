@@ -4,17 +4,13 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SearchCollector: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var reason: String
-        public var timeInNanos: Int64
-        public var children: [Elastic.Elasticsearch.SearchCollector]?
+    public struct SearchFetchProfileDebug: Hashable, Sendable, JSON.Coded {
+        public var storedFields: [String]?
+        public var fastPath: Int64?
 
-        public init(name: String, reason: String, timeInNanos: Int64, children: [Elastic.Elasticsearch.SearchCollector]? = nil) {
-            self.name = name
-            self.reason = reason
-            self.timeInNanos = timeInNanos
-            self.children = children
+        public init(storedFields: [String]? = nil, fastPath: Int64? = nil) {
+            self.storedFields = storedFields
+            self.fastPath = fastPath
         }
     }
 }

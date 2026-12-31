@@ -1,5 +1,5 @@
 public import Elastic_Elasticsearch_Contracts_5
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_2
 
 extension Elastic.Elasticsearch.Path.Ml {
     public struct Calendars: Sendable {
@@ -13,16 +13,24 @@ extension Elastic.Elasticsearch.Path.Ml {
 
 extension Elastic.Elasticsearch.Path.Ml.Calendars {
     public func get(
-        _ query: ElasticElasticsearchContracts5.Ml.Calendars.Request.GetQuery2,
-        _ request: ElasticElasticsearchContracts5.Ml.Calendars.Request.GetQuery
+        from: Int64? = nil,
+        size: Int64? = nil,
+        page: Elastic.Elasticsearch.MlPage? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts5.Ml.Calendars.Reply.GetQuery {
-        try await self.contract.ml.calendars.get(query, request)
+        try await self.contract.ml.calendars.get(
+            ElasticElasticsearchContracts5.Ml.Calendars.Request.GetQuery2(from: from, size: size),
+            ElasticElasticsearchContracts5.Ml.Calendars.Request.GetQuery(page: page)
+        )
     }
 
     public func create(
-        _ query: ElasticElasticsearchContracts5.Ml.Calendars.Request.CreateQuery,
-        _ request: ElasticElasticsearchContracts5.Ml.Calendars.Request.Create
+        from: Int64? = nil,
+        size: Int64? = nil,
+        page: Elastic.Elasticsearch.MlPage? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts5.Ml.Calendars.Reply.Create {
-        try await self.contract.ml.calendars.create(query, request)
+        try await self.contract.ml.calendars.create(
+            ElasticElasticsearchContracts5.Ml.Calendars.Request.CreateQuery(from: from, size: size),
+            ElasticElasticsearchContracts5.Ml.Calendars.Request.Create(page: page)
+        )
     }
 }

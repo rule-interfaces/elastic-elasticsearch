@@ -1,11 +1,19 @@
 public import Elastic_Elasticsearch_Calls_1
+public import Elastic_Elasticsearch_Contracts_7
 
 extension Elastic.Elasticsearch.Path.Security {
-    public struct Saml: Sendable {
+    public struct Ids: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let ids: String
     }
 }
 
 extension Elastic.Elasticsearch.Path.Security {
-    public var saml: Elastic.Elasticsearch.Path.Security.Saml { .init(contract: contract) }
+    public func ids(_ ids: String) -> Elastic.Elasticsearch.Path.Security.Ids { .init(contract: contract, ids: ids) }
+}
+
+extension Elastic.Elasticsearch.Path.Security.Ids {
+    public func clearCache() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.ApiKey.Reply.ClearCache {
+        try await self.contract.security.apiKey.clearCache(ids: self.ids)
+    }
 }

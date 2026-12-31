@@ -1,6 +1,7 @@
 import Coder_Macros
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -158,6 +159,7 @@ extension ElasticElasticsearchContracts1.ComponentTemplate.Request {
         public var meta: [String: JSON]?
         public var deprecated: Bool?
 
+        @inline(never)
         public init(template: Elastic.Elasticsearch.IndicesPutIndexTemplateIndexTemplateMapping, version: Int64? = nil, meta: [String: JSON]? = nil, deprecated: Bool? = nil) {
             self.template = template
             self.version = version
@@ -191,6 +193,7 @@ extension ElasticElasticsearchContracts1.ComponentTemplate.Request {
         public var meta: [String: JSON]?
         public var deprecated: Bool?
 
+        @inline(never)
         public init(template: Elastic.Elasticsearch.IndicesPutIndexTemplateIndexTemplateMapping, version: Int64? = nil, meta: [String: JSON]? = nil, deprecated: Bool? = nil) {
             self.template = template
             self.version = version

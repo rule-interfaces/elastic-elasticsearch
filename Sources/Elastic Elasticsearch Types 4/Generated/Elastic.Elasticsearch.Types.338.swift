@@ -5,11 +5,11 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct XpackUsageSecurityRolesDls: Hashable, Sendable, JSON.Coded {
-        public var bitSetCache: Elastic.Elasticsearch.XpackUsageSecurityRolesDlsBitSetCache
+    public struct WatcherTriggerEventContainer: Hashable, Sendable, JSON.Coded {
+        public var schedule: Elastic.Elasticsearch.WatcherScheduleTriggerEvent?
 
-        public init(bitSetCache: Elastic.Elasticsearch.XpackUsageSecurityRolesDlsBitSetCache) {
-            self.bitSetCache = bitSetCache
+        public init(schedule: Elastic.Elasticsearch.WatcherScheduleTriggerEvent? = nil) {
+            self.schedule = schedule
         }
     }
 }

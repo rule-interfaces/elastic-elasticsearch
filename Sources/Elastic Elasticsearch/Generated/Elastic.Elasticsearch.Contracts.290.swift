@@ -1,71 +1,35 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_3
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_3
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_4
 
-extension Elastic.Elasticsearch.Path.Item.Alias {
-    public struct Item: Sendable {
+extension Elastic.Elasticsearch.Path.Item {
+    public struct Recovery: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let index: String
-        package let name: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Item.Alias {
-    public func callAsFunction(_ name: String) -> Elastic.Elasticsearch.Path.Item.Alias.Item { .init(contract: contract, index: index, name: name) }
+extension Elastic.Elasticsearch.Path.Item {
+    public var recovery: Elastic.Elasticsearch.Path.Item.Recovery { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.Item.Alias.Item {
+extension Elastic.Elasticsearch.Path.Item.Recovery {
     public func get(
+        activeOnly: Bool? = nil,
+        detailed: Bool? = nil,
         allowNoIndices: Bool? = nil,
         expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
-        ignoreUnavailable: Bool? = nil,
-        masterTimeout: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> [String: Elastic.Elasticsearch.IndicesGetAliasIndexAliases] {
-        try await self.contract.alias.get(
+        ignoreUnavailable: Bool? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> [String: Elastic.Elasticsearch.IndicesRecoveryRecoveryStatus] {
+        try await self.contract.recovery.get(
             index: self.index,
-            name: self.name,
-            ElasticElasticsearchContracts3.Alias.Request.GetIndexNameQuery(
+            ElasticElasticsearchContracts3.Recovery.Request.GetIndexQuery(
+                activeOnly: activeOnly,
+                detailed: detailed,
                 allowNoIndices: allowNoIndices,
                 expandWildcards: expandWildcards,
-                ignoreUnavailable: ignoreUnavailable,
-                masterTimeout: masterTimeout
-            )
-        )
-    }
-
-    public func post(
-        _ query: ElasticElasticsearchContracts3.Alias.Request.PostQuery,
-        _ request: ElasticElasticsearchContracts3.Alias.Request.Post
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.IndicesAliasesResponseBody {
-        try await self.contract.alias.post(index: self.index, name: self.name, query, request)
-    }
-
-    public func replace(
-        _ query: ElasticElasticsearchContracts3.Alias.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts3.Alias.Request.Replace
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.IndicesAliasesResponseBody {
-        try await self.contract.alias.replace(index: self.index, name: self.name, query, request)
-    }
-
-    public func delete(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.IndicesAliasesResponseBody {
-        try await self.contract.alias.delete(index: self.index, name: self.name, ElasticElasticsearchContracts3.Alias.Request.DeleteQuery(masterTimeout: masterTimeout, timeout: timeout))
-    }
-
-    public func head(
-        allowNoIndices: Bool? = nil,
-        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
-        ignoreUnavailable: Bool? = nil,
-        masterTimeout: String? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) {
-        try await self.contract.alias.head(
-            index: self.index,
-            name: self.name,
-            ElasticElasticsearchContracts3.Alias.Request.HeadIndexQuery(
-                allowNoIndices: allowNoIndices,
-                expandWildcards: expandWildcards,
-                ignoreUnavailable: ignoreUnavailable,
-                masterTimeout: masterTimeout
+                ignoreUnavailable: ignoreUnavailable
             )
         )
     }

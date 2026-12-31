@@ -1,4 +1,5 @@
 public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP

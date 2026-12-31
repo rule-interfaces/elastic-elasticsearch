@@ -1,35 +1,18 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_5
-public import JSON
+import Elastic_Elasticsearch_Contracts_6
+public import Elastic_Elasticsearch_Types_3
 
-extension Elastic.Elasticsearch.Path.Render {
-    public struct Template: Sendable {
+extension Elastic.Elasticsearch.Path.Application {
+    public struct Analytics: Sendable {
         package let contract: ElasticElasticsearchContracts.API
     }
 }
 
-extension Elastic.Elasticsearch.Path.Render {
-    public var template: Elastic.Elasticsearch.Path.Render.Template { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Application {
+    public var analytics: Elastic.Elasticsearch.Path.Application.Analytics { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Render.Template {
-    public func get(
-        id: String? = nil,
-        file: String? = nil,
-        params: [String: JSON]? = nil,
-        source: Elastic.Elasticsearch.ScriptSource? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Render.Template.Reply.GetRequest {
-        try await self.contract.render.template.get(ElasticElasticsearchContracts6.Render.Template.RequestValues.GetRequest(id: id, file: file, params: params, source: source))
-    }
-
-    public func callAsFunction(
-        id: String? = nil,
-        file: String? = nil,
-        params: [String: JSON]? = nil,
-        source: Elastic.Elasticsearch.ScriptSource? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Render.Template.Reply.CallAsFunctionRequest {
-        try await self.contract.render.template(ElasticElasticsearchContracts6.Render.Template.RequestValues.CallAsFunctionRequest(id: id, file: file, params: params, source: source))
-    }
+extension Elastic.Elasticsearch.Path.Application.Analytics {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func get() async throws(Elastic.Elasticsearch.Failure) -> [String: Elastic.Elasticsearch.SearchApplicationAnalyticsCollection] { try await self.contract.application.analytics.get() }
 }

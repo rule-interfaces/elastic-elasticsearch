@@ -1,12 +1,18 @@
 public import Elastic_Elasticsearch_Calls_1
+public import Elastic_Elasticsearch_Contracts_6
 
-extension Elastic.Elasticsearch.Path.Application {
-    public struct Collection: Sendable {
+extension Elastic.Elasticsearch.Path.Snapshot {
+    public struct Status: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let collectionName: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Application {
-    public func collection(_ collectionName: String) -> Elastic.Elasticsearch.Path.Application.Collection { .init(contract: contract, collectionName: collectionName) }
+extension Elastic.Elasticsearch.Path.Snapshot {
+    public var status: Elastic.Elasticsearch.Path.Snapshot.Status { .init(contract: contract) }
+}
+
+extension Elastic.Elasticsearch.Path.Snapshot.Status {
+    public func get(ignoreUnavailable: Bool? = nil, masterTimeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Snapshot.Status.Reply.GetQuery {
+        try await self.contract.snapshot.status.get(ElasticElasticsearchContracts6.Snapshot.Status.Request.GetQuery(ignoreUnavailable: ignoreUnavailable, masterTimeout: masterTimeout))
+    }
 }

@@ -3,52 +3,40 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HealthReportImpact: Hashable, Sendable, JSON.Coded {
-        public var description: String
-        public var id: String
-        public var impactAreas: [Elastic.Elasticsearch.HealthReportImpact.ImpactAreas]
-        public var severity: Int64
+    public struct HealthReportShardsAvailabilityIndicatorDetails: Hashable, Sendable, JSON.Coded {
+        public var creatingPrimaries: Int64
+        public var creatingReplicas: Int64
+        public var initializingPrimaries: Int64
+        public var initializingReplicas: Int64
+        public var restartingPrimaries: Int64
+        public var restartingReplicas: Int64
+        public var startedPrimaries: Int64
+        public var startedReplicas: Int64
+        public var unassignedPrimaries: Int64
+        public var unassignedReplicas: Int64
 
-        public init(description: String, id: String, impactAreas: [Elastic.Elasticsearch.HealthReportImpact.ImpactAreas], severity: Int64) {
-            self.description = description
-            self.id = id
-            self.impactAreas = impactAreas
-            self.severity = severity
+        public init(
+            creatingPrimaries: Int64,
+            creatingReplicas: Int64,
+            initializingPrimaries: Int64,
+            initializingReplicas: Int64,
+            restartingPrimaries: Int64,
+            restartingReplicas: Int64,
+            startedPrimaries: Int64,
+            startedReplicas: Int64,
+            unassignedPrimaries: Int64,
+            unassignedReplicas: Int64
+        ) {
+            self.creatingPrimaries = creatingPrimaries
+            self.creatingReplicas = creatingReplicas
+            self.initializingPrimaries = initializingPrimaries
+            self.initializingReplicas = initializingReplicas
+            self.restartingPrimaries = restartingPrimaries
+            self.restartingReplicas = restartingReplicas
+            self.startedPrimaries = startedPrimaries
+            self.startedReplicas = startedReplicas
+            self.unassignedPrimaries = unassignedPrimaries
+            self.unassignedReplicas = unassignedReplicas
         }
-    }
-}
-
-extension Elastic.Elasticsearch.HealthReportImpact.ImpactAreas {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "search": .search
-            case "ingest": .ingest
-            case "backup": .backup
-            case "deployment_management": .deploymentManagement
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .search: "search"
-        case .ingest: "ingest"
-        case .backup: "backup"
-        case .deploymentManagement: "deployment_management"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Elastic.Elasticsearch.HealthReportImpact {
-    public enum ImpactAreas: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case search
-        case ingest
-        case backup
-        case deploymentManagement
-        case other(String)
     }
 }

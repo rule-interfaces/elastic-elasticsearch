@@ -12,6 +12,7 @@ extension Elastic.Elasticsearch {
         public var health: Elastic.Elasticsearch.IndicesStatsIndicesStats.Health?
         public var status: Elastic.Elasticsearch.IndicesStatsIndicesStats.Status?
 
+        @inline(never)
         public init(
             primaries: Elastic.Elasticsearch.IndicesStatsIndexStats? = nil,
             shards: [String: [Elastic.Elasticsearch.IndicesStatsShardStats]]? = nil,

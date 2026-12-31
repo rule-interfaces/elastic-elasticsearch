@@ -1,35 +1,28 @@
 public import JSON
 
 extension Elastic.Elasticsearch {
-    public enum AggregationsMissing: Hashable, Sendable, JSON.Coded {
+    public enum AggregationsBucketsPath: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
-        indirect case integer(Int64)
-        indirect case number(Double)
-        indirect case flag(Bool)
+        indirect case list([String])
+        indirect case object([String: String])
         case other(JSON)
     }
 }
 
-extension Elastic.Elasticsearch.AggregationsMissing {
+extension Elastic.Elasticsearch.AggregationsBucketsPath {
     public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isNumber {
-                    do throws(JSON.Error) {
-                        return .integer(try Int64.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(String.coder).parse(json: json)) }
+                if json.isObject { return .object(try JSON.Dictionary(String.coder).parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
                 case .text(let value): try String.coder.json(value)
-                case .integer(let value): try Int64.coder.json(value)
-                case .number(let value): try Double.coder.json(value)
-                case .flag(let value): try Bool.coder.json(value)
+                case .list(let value): try JSON.Array(String.coder).json(value)
+                case .object(let value): try JSON.Dictionary(String.coder).json(value)
                 case .other(let value): value
                 }
             }

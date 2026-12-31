@@ -15,6 +15,7 @@ extension Elastic.Elasticsearch {
         public var assignmentExplanation: String?
         public var node: Elastic.Elasticsearch.NodeAttributes?
 
+        @inline(never)
         public init(
             dataCounts: Elastic.Elasticsearch.MlDataframeAnalyticsStatsDataCounts,
             id: String,

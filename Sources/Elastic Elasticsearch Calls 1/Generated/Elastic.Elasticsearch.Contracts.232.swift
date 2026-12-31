@@ -1,6 +1,6 @@
 public import Elastic_Elasticsearch_Contracts_4
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_2
 
 extension Elastic.Elasticsearch.Path {
     public struct License: Sendable {
@@ -18,17 +18,29 @@ extension Elastic.Elasticsearch.Path.License {
     }
 
     public func create(
-        _ query: ElasticElasticsearchContracts4.License.Request.CreateQuery,
-        _ request: ElasticElasticsearchContracts4.License.Request.Create
+        acknowledge: Bool? = nil,
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        license: Elastic.Elasticsearch.LicenseLicense? = nil,
+        licenses: [Elastic.Elasticsearch.LicenseLicense]? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts4.License.Reply.Create {
-        try await self.contract.license.create(query, request)
+        try await self.contract.license.create(
+            ElasticElasticsearchContracts4.License.Request.CreateQuery(acknowledge: acknowledge, masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts4.License.Request.Create(license: license, licenses: licenses)
+        )
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts4.License.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts4.License.Request.Replace
+        acknowledge: Bool? = nil,
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        license: Elastic.Elasticsearch.LicenseLicense? = nil,
+        licenses: [Elastic.Elasticsearch.LicenseLicense]? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts4.License.Reply.Replace {
-        try await self.contract.license.replace(query, request)
+        try await self.contract.license.replace(
+            ElasticElasticsearchContracts4.License.Request.ReplaceQuery(acknowledge: acknowledge, masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts4.License.Request.Replace(license: license, licenses: licenses)
+        )
     }
 
     public func delete(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {

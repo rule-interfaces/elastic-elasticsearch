@@ -1,7 +1,8 @@
 public import Elastic_Elasticsearch_Contracts_5
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_2
+public import Elastic_Elasticsearch_Types_3
+public import Elastic_Elasticsearch_Types_6
 public import JSON
 
 extension Elastic.Elasticsearch.Path.Ml.AnomalyDetectors {
@@ -31,10 +32,54 @@ extension Elastic.Elasticsearch.Path.Ml.AnomalyDetectors.Item {
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Request.Replace
+        analysisConfig: Elastic.Elasticsearch.MlAnalysisConfig,
+        dataDescription: Elastic.Elasticsearch.MlDataDescription,
+        allowNoIndices: Bool? = nil,
+        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
+        ignoreThrottled: Bool? = nil,
+        ignoreUnavailable: Bool? = nil,
+        allowLazyOpen: Bool? = nil,
+        analysisLimits: Elastic.Elasticsearch.MlAnalysisLimits? = nil,
+        backgroundPersistInterval: Elastic.Elasticsearch.Duration? = nil,
+        customSettings: JSON? = nil,
+        dailyModelSnapshotRetentionAfterDays: Int64? = nil,
+        datafeedConfig: Elastic.Elasticsearch.MlDatafeedConfig? = nil,
+        description: String? = nil,
+        jobId: String? = nil,
+        groups: [String]? = nil,
+        modelPlotConfig: Elastic.Elasticsearch.MlModelPlotConfig? = nil,
+        modelSnapshotRetentionDays: Int64? = nil,
+        renormalizationWindowDays: Int64? = nil,
+        resultsIndexName: String? = nil,
+        resultsRetentionDays: Int64? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Reply.Replace {
-        try await self.contract.ml.anomalyDetectors.replace(jobId: self.jobId, query, request)
+        try await self.contract.ml.anomalyDetectors.replace(
+            jobId: self.jobId,
+            ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Request.ReplaceQuery(
+                allowNoIndices: allowNoIndices,
+                expandWildcards: expandWildcards,
+                ignoreThrottled: ignoreThrottled,
+                ignoreUnavailable: ignoreUnavailable
+            ),
+            ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Request.Replace(
+                analysisConfig: analysisConfig,
+                dataDescription: dataDescription,
+                allowLazyOpen: allowLazyOpen,
+                analysisLimits: analysisLimits,
+                backgroundPersistInterval: backgroundPersistInterval,
+                customSettings: customSettings,
+                dailyModelSnapshotRetentionAfterDays: dailyModelSnapshotRetentionAfterDays,
+                datafeedConfig: datafeedConfig,
+                description: description,
+                jobId: jobId,
+                groups: groups,
+                modelPlotConfig: modelPlotConfig,
+                modelSnapshotRetentionDays: modelSnapshotRetentionDays,
+                renormalizationWindowDays: renormalizationWindowDays,
+                resultsIndexName: resultsIndexName,
+                resultsRetentionDays: resultsRetentionDays
+            )
+        )
     }
 
     public func delete(
@@ -48,6 +93,7 @@ extension Elastic.Elasticsearch.Path.Ml.AnomalyDetectors.Item {
         )
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func flush(
         _ query: ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Request.FlushQuery,
         _ request: ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Request.Flush
@@ -62,6 +108,7 @@ extension Elastic.Elasticsearch.Path.Ml.AnomalyDetectors.Item {
         try await self.contract.ml.anomalyDetectors.open(jobId: self.jobId, query, request)
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func data(
         _ query: ElasticElasticsearchContracts5.Ml.AnomalyDetectors.Request.DataQuery,
         _ request: [JSON]

@@ -2,6 +2,7 @@ import Coder_Macros
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_2
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -79,6 +80,7 @@ extension ElasticElasticsearchContracts3.IndexTemplate.SimulateIndex.RequestValu
         public var modifiedDate: Elastic.Elasticsearch.DateTime?
         public var modifiedDateMillis: Int64?
 
+        @inline(never)
         public init(
             indexPatterns: Elastic.Elasticsearch.Names,
             composedOf: [String],
@@ -123,6 +125,7 @@ extension ElasticElasticsearchContracts3.IndexTemplate.SimulateIndex.Reply {
         public var template: Elastic.Elasticsearch.IndicesSimulateTemplateTemplate
         public var overlapping: [Elastic.Elasticsearch.IndicesSimulateTemplateOverlapping]?
 
+        @inline(never)
         public init(template: Elastic.Elasticsearch.IndicesSimulateTemplateTemplate, overlapping: [Elastic.Elasticsearch.IndicesSimulateTemplateOverlapping]? = nil) {
             self.template = template
             self.overlapping = overlapping

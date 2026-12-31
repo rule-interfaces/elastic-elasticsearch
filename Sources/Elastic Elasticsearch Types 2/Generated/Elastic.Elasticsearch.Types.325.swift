@@ -4,13 +4,19 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct XpackUsageEqlFeaturesPipes: Hashable, Sendable, JSON.Coded {
-        public var pipeTail: Int64
-        public var pipeHead: Int64
+    public struct XpackUsageEqlFeaturesKeys: Hashable, Sendable, JSON.Coded {
+        public var joinKeysTwo: Int64
+        public var joinKeysOne: Int64
+        public var joinKeysThree: Int64
+        public var joinKeysFiveOrMore: Int64
+        public var joinKeysFour: Int64
 
-        public init(pipeTail: Int64, pipeHead: Int64) {
-            self.pipeTail = pipeTail
-            self.pipeHead = pipeHead
+        public init(joinKeysTwo: Int64, joinKeysOne: Int64, joinKeysThree: Int64, joinKeysFiveOrMore: Int64, joinKeysFour: Int64) {
+            self.joinKeysTwo = joinKeysTwo
+            self.joinKeysOne = joinKeysOne
+            self.joinKeysThree = joinKeysThree
+            self.joinKeysFiveOrMore = joinKeysFiveOrMore
+            self.joinKeysFour = joinKeysFour
         }
     }
 }

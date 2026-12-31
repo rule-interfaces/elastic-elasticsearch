@@ -1,5 +1,6 @@
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -106,6 +107,7 @@ extension ElasticElasticsearchContracts5.Ml.Datafeeds.Preview.RequestValues {
         public var datafeedConfig: Elastic.Elasticsearch.MlDatafeedConfig?
         public var jobConfig: Elastic.Elasticsearch.MlJobConfig?
 
+        @inline(never)
         public init(datafeedConfig: Elastic.Elasticsearch.MlDatafeedConfig? = nil, jobConfig: Elastic.Elasticsearch.MlJobConfig? = nil) {
             self.datafeedConfig = datafeedConfig
             self.jobConfig = jobConfig
@@ -132,6 +134,7 @@ extension ElasticElasticsearchContracts5.Ml.Datafeeds.Preview.RequestValues {
         public var datafeedConfig: Elastic.Elasticsearch.MlDatafeedConfig?
         public var jobConfig: Elastic.Elasticsearch.MlJobConfig?
 
+        @inline(never)
         public init(datafeedConfig: Elastic.Elasticsearch.MlDatafeedConfig? = nil, jobConfig: Elastic.Elasticsearch.MlJobConfig? = nil) {
             self.datafeedConfig = datafeedConfig
             self.jobConfig = jobConfig
@@ -158,6 +161,7 @@ extension ElasticElasticsearchContracts5.Ml.Datafeeds.Preview.RequestValues {
         public var datafeedConfig: Elastic.Elasticsearch.MlDatafeedConfig?
         public var jobConfig: Elastic.Elasticsearch.MlJobConfig?
 
+        @inline(never)
         public init(datafeedConfig: Elastic.Elasticsearch.MlDatafeedConfig? = nil, jobConfig: Elastic.Elasticsearch.MlJobConfig? = nil) {
             self.datafeedConfig = datafeedConfig
             self.jobConfig = jobConfig
@@ -184,6 +188,7 @@ extension ElasticElasticsearchContracts5.Ml.Datafeeds.Preview.RequestValues {
         public var datafeedConfig: Elastic.Elasticsearch.MlDatafeedConfig?
         public var jobConfig: Elastic.Elasticsearch.MlJobConfig?
 
+        @inline(never)
         public init(datafeedConfig: Elastic.Elasticsearch.MlDatafeedConfig? = nil, jobConfig: Elastic.Elasticsearch.MlJobConfig? = nil) {
             self.datafeedConfig = datafeedConfig
             self.jobConfig = jobConfig

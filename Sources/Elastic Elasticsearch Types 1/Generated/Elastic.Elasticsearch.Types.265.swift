@@ -3,28 +3,28 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisRemoveDuplicatesTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisRemoveDuplicatesTokenFilter.TypeValue
+    public struct AnalysisReverseTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisReverseTokenFilter.TypeValue
         public var version: String?
 
         public init(version: String? = nil) {
             self.version = version
-            self.type = .removeDuplicates
+            self.type = .reverse
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisRemoveDuplicatesTokenFilter.TypeValue, version: String?) {
+        private init(type: Elastic.Elasticsearch.AnalysisReverseTokenFilter.TypeValue, version: String?) {
             self.type = type
             self.version = version
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisRemoveDuplicatesTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisReverseTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisRemoveDuplicatesTokenFilter {
+extension Elastic.Elasticsearch.AnalysisReverseTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case removeDuplicates = "remove_duplicates"
+        case reverse
     }
 }

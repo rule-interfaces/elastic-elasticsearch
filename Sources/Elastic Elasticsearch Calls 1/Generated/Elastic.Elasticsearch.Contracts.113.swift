@@ -1,6 +1,6 @@
 public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import JSON
 
 extension Elastic.Elasticsearch.Path.Query.DataSource {
     public struct Item: Sendable {
@@ -19,10 +19,17 @@ extension Elastic.Elasticsearch.Path.Query.DataSource.Item {
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts2.Query.DataSource.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts2.Query.DataSource.Request.Replace
+        type: String,
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        description: String? = nil,
+        settings: [String: JSON]? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.query.dataSource.replace(name: self.name, query, request)
+        try await self.contract.query.dataSource.replace(
+            name: self.name,
+            ElasticElasticsearchContracts2.Query.DataSource.Request.ReplaceQuery(masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts2.Query.DataSource.Request.Replace(type: type, description: description, settings: settings)
+        )
     }
 
     public func delete(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {

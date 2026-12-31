@@ -1,5 +1,6 @@
-public import Elastic_Elasticsearch_Contracts_4
+import Elastic_Elasticsearch_Contracts_4
 public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_3
 public import Elastic_Elasticsearch_Types_4
 
 extension Elastic.Elasticsearch.Path.Inference.Decision {
@@ -15,9 +16,14 @@ extension Elastic.Elasticsearch.Path.Inference.Decision {
 
 extension Elastic.Elasticsearch.Path.Inference.Decision.Item {
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts4.Inference.Decision.RequestValues.CallAsFunctionQuery,
-        _ request: ElasticElasticsearchContracts4.Inference.Decision.RequestValues.CallAsFunction
+        input: Elastic.Elasticsearch.InferenceDecisionDecisionInput,
+        timeout: String? = nil,
+        taskSettings: Elastic.Elasticsearch.InferenceDecisionDecisionTaskSettings? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceDecisionInferenceResult {
-        try await self.contract.inference.decision(inferenceId: self.inferenceId, query, request)
+        try await self.contract.inference.decision(
+            inferenceId: self.inferenceId,
+            ElasticElasticsearchContracts4.Inference.Decision.RequestValues.CallAsFunctionQuery(timeout: timeout),
+            ElasticElasticsearchContracts4.Inference.Decision.RequestValues.CallAsFunction(input: input, taskSettings: taskSettings)
+        )
     }
 }

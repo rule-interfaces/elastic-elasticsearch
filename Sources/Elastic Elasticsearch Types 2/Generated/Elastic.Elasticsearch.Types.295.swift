@@ -4,15 +4,42 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MlEvaluateDataFrameDataframeEvaluationSummaryAucRocCurveItem: Hashable, Sendable, JSON.Coded {
-        public var tpr: Double
-        public var fpr: Double
-        public var threshold: Double
+    public struct MlFilterRef: Hashable, Sendable, JSON.Coded {
+        public var filterId: String
+        public var filterType: Elastic.Elasticsearch.MlFilterRef.FilterType?
 
-        public init(tpr: Double, fpr: Double, threshold: Double) {
-            self.tpr = tpr
-            self.fpr = fpr
-            self.threshold = threshold
+        public init(filterId: String, filterType: Elastic.Elasticsearch.MlFilterRef.FilterType? = nil) {
+            self.filterId = filterId
+            self.filterType = filterType
         }
+    }
+}
+
+extension Elastic.Elasticsearch.MlFilterRef.FilterType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "include": .include
+            case "exclude": .exclude
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .include: "include"
+        case .exclude: "exclude"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Elastic.Elasticsearch.MlFilterRef {
+    public enum FilterType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case include
+        case exclude
+        case other(String)
     }
 }

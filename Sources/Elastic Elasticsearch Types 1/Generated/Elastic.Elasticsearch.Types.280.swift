@@ -3,28 +3,31 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisUppercaseTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisUppercaseTokenFilter.TypeValue
+    public struct AnalysisKuromojiStemmerTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisKuromojiStemmerTokenFilter.TypeValue
+        public var minimumLength: Int64
         public var version: String?
 
-        public init(version: String? = nil) {
+        public init(minimumLength: Int64, version: String? = nil) {
+            self.minimumLength = minimumLength
             self.version = version
-            self.type = .uppercase
+            self.type = .kuromojiStemmer
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisUppercaseTokenFilter.TypeValue, version: String?) {
+        private init(type: Elastic.Elasticsearch.AnalysisKuromojiStemmerTokenFilter.TypeValue, minimumLength: Int64, version: String?) {
             self.type = type
+            self.minimumLength = minimumLength
             self.version = version
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisUppercaseTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisKuromojiStemmerTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisUppercaseTokenFilter {
+extension Elastic.Elasticsearch.AnalysisKuromojiStemmerTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case uppercase
+        case kuromojiStemmer = "kuromoji_stemmer"
     }
 }

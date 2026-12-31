@@ -1,5 +1,4 @@
 public import Elastic_Elasticsearch_Contracts_5
-public import Elastic_Elasticsearch_Types
 
 extension Elastic.Elasticsearch.Path.Ml.DeleteExpiredData {
     public struct Item: Sendable {

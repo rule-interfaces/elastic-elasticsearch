@@ -1,27 +1,38 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_4
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_4
+public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_3
 
 extension Elastic.Elasticsearch.Path {
-    public struct AmazonbedrockInference: Sendable {
+    public struct GooglevertexaiInference: Sendable {
         package let contract: ElasticElasticsearchContracts.API
         package let taskType: String
-        package let amazonbedrockInferenceId: String
+        package let googlevertexaiInferenceId: String
     }
 }
 
 extension Elastic.Elasticsearch.Path {
-    public func amazonbedrockInference(_ taskType: String, _ amazonbedrockInferenceId: String) -> Elastic.Elasticsearch.Path.AmazonbedrockInference {
-        .init(contract: contract, taskType: taskType, amazonbedrockInferenceId: amazonbedrockInferenceId)
+    public func googlevertexaiInference(_ taskType: String, _ googlevertexaiInferenceId: String) -> Elastic.Elasticsearch.Path.GooglevertexaiInference {
+        .init(contract: contract, taskType: taskType, googlevertexaiInferenceId: googlevertexaiInferenceId)
     }
 }
 
-extension Elastic.Elasticsearch.Path.AmazonbedrockInference {
+extension Elastic.Elasticsearch.Path.GooglevertexaiInference {
     public func replace(
-        _ query: ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeAmazonbedrockInferenceIdQuery,
-        _ request: ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeAmazonbedrockInferenceId
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceInferenceEndpointInfoAmazonBedrock {
-        try await self.contract.inference.replace(taskType: self.taskType, amazonbedrockInferenceId: self.amazonbedrockInferenceId, query, request)
+        serviceSettings: Elastic.Elasticsearch.InferenceGoogleVertexAIServiceSettings,
+        timeout: String? = nil,
+        chunkingSettings: Elastic.Elasticsearch.InferenceInferenceChunkingSettings? = nil,
+        taskSettings: Elastic.Elasticsearch.InferenceGoogleVertexAITaskSettings? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceInferenceEndpointInfoGoogleVertexAI {
+        try await self.contract.inference.replace(
+            taskType: self.taskType,
+            googlevertexaiInferenceId: self.googlevertexaiInferenceId,
+            ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeGooglevertexaiInferenceIdQuery(timeout: timeout),
+            ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeGooglevertexaiInferenceId(
+                serviceSettings: serviceSettings,
+                chunkingSettings: chunkingSettings,
+                taskSettings: taskSettings
+            )
+        )
     }
 }

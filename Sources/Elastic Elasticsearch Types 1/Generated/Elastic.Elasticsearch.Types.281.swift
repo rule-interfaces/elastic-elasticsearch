@@ -3,31 +3,31 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisKuromojiStemmerTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisKuromojiStemmerTokenFilter.TypeValue
-        public var minimumLength: Int64
+    public struct AnalysisKuromojiReadingFormTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisKuromojiReadingFormTokenFilter.TypeValue
+        public var useRomaji: Bool
         public var version: String?
 
-        public init(minimumLength: Int64, version: String? = nil) {
-            self.minimumLength = minimumLength
+        public init(useRomaji: Bool, version: String? = nil) {
+            self.useRomaji = useRomaji
             self.version = version
-            self.type = .kuromojiStemmer
+            self.type = .kuromojiReadingform
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisKuromojiStemmerTokenFilter.TypeValue, minimumLength: Int64, version: String?) {
+        private init(type: Elastic.Elasticsearch.AnalysisKuromojiReadingFormTokenFilter.TypeValue, useRomaji: Bool, version: String?) {
             self.type = type
-            self.minimumLength = minimumLength
+            self.useRomaji = useRomaji
             self.version = version
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisKuromojiStemmerTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisKuromojiReadingFormTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisKuromojiStemmerTokenFilter {
+extension Elastic.Elasticsearch.AnalysisKuromojiReadingFormTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case kuromojiStemmer = "kuromoji_stemmer"
+        case kuromojiReadingform = "kuromoji_readingform"
     }
 }

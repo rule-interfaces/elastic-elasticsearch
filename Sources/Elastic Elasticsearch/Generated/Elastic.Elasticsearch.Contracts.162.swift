@@ -1,20 +1,21 @@
 public import Elastic_Elasticsearch_Calls_1
-import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Contracts_8
 
-extension Elastic.Elasticsearch.Path.Transform {
-    public struct SetUpgradeMode: Sendable {
+extension Elastic.Elasticsearch.Path.Watcher {
+    public struct Stats: Sendable {
         package let contract: ElasticElasticsearchContracts.API
     }
 }
 
-extension Elastic.Elasticsearch.Path.Transform {
-    public var setUpgradeMode: Elastic.Elasticsearch.Path.Transform.SetUpgradeMode { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Watcher {
+    public var stats: Elastic.Elasticsearch.Path.Watcher.Stats { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Transform.SetUpgradeMode {
-    public func callAsFunction(enabled: Bool? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.transform.setUpgradeMode(ElasticElasticsearchContracts8.Transform.SetUpgradeMode.RequestValues.CallAsFunctionQuery(enabled: enabled, timeout: timeout))
+extension Elastic.Elasticsearch.Path.Watcher.Stats {
+    public func get(
+        emitStacktraces: Bool? = nil,
+        metric: ElasticElasticsearchContracts8.Watcher.Stats.Request.GetQuery.Metric? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Watcher.Stats.Reply.GetQuery {
+        try await self.contract.watcher.stats.get(ElasticElasticsearchContracts8.Watcher.Stats.Request.GetQuery(emitStacktraces: emitStacktraces, metric: metric))
     }
 }

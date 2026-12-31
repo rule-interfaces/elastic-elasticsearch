@@ -1,19 +1,18 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
 
-extension Elastic.Elasticsearch.Path.Security {
-    public struct DelegatePki: Sendable {
+extension Elastic.Elasticsearch.Path.Security.Oidc {
+    public struct Logout: Sendable {
         package let contract: ElasticElasticsearchContracts.API
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security {
-    public var delegatePki: Elastic.Elasticsearch.Path.Security.DelegatePki { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Security.Oidc {
+    public var logout: Elastic.Elasticsearch.Path.Security.Oidc.Logout { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.DelegatePki {
-    public func callAsFunction(x509CertificateChain: [String]) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.DelegatePki.Reply.CallAsFunction {
-        try await self.contract.security.delegatePki(ElasticElasticsearchContracts7.Security.DelegatePki.RequestValues.CallAsFunction(x509CertificateChain: x509CertificateChain))
+extension Elastic.Elasticsearch.Path.Security.Oidc.Logout {
+    public func callAsFunction(token: String, refreshToken: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Oidc.Logout.Reply.CallAsFunction {
+        try await self.contract.security.oidc.logout(ElasticElasticsearchContracts7.Security.Oidc.Logout.RequestValues.CallAsFunction(token: token, refreshToken: refreshToken))
     }
 }

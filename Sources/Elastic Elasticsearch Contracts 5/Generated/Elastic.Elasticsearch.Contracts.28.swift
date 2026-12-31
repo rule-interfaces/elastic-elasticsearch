@@ -1,6 +1,7 @@
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_2
 public import Elastic_Elasticsearch_Types_4
+public import Elastic_Elasticsearch_Types_6
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -89,6 +90,7 @@ extension ElasticElasticsearchContracts5.Ml.DataFrame.Analytics.Explain.RequestV
         public var analyzedFields: Elastic.Elasticsearch.MlDataframeAnalysisAnalyzedFields?
         public var allowLazyStart: Bool?
 
+        @inline(never)
         public init(
             source: Elastic.Elasticsearch.MlDataframeAnalyticsSource? = nil,
             dest: Elastic.Elasticsearch.MlDataframeAnalyticsDestination? = nil,
@@ -123,6 +125,7 @@ extension ElasticElasticsearchContracts5.Ml.DataFrame.Analytics.Explain.RequestV
         public var analyzedFields: Elastic.Elasticsearch.MlDataframeAnalysisAnalyzedFields?
         public var allowLazyStart: Bool?
 
+        @inline(never)
         public init(
             source: Elastic.Elasticsearch.MlDataframeAnalyticsSource? = nil,
             dest: Elastic.Elasticsearch.MlDataframeAnalyticsDestination? = nil,
@@ -157,6 +160,7 @@ extension ElasticElasticsearchContracts5.Ml.DataFrame.Analytics.Explain.RequestV
         public var analyzedFields: Elastic.Elasticsearch.MlDataframeAnalysisAnalyzedFields?
         public var allowLazyStart: Bool?
 
+        @inline(never)
         public init(
             source: Elastic.Elasticsearch.MlDataframeAnalyticsSource? = nil,
             dest: Elastic.Elasticsearch.MlDataframeAnalyticsDestination? = nil,
@@ -191,6 +195,7 @@ extension ElasticElasticsearchContracts5.Ml.DataFrame.Analytics.Explain.RequestV
         public var analyzedFields: Elastic.Elasticsearch.MlDataframeAnalysisAnalyzedFields?
         public var allowLazyStart: Bool?
 
+        @inline(never)
         public init(
             source: Elastic.Elasticsearch.MlDataframeAnalyticsSource? = nil,
             dest: Elastic.Elasticsearch.MlDataframeAnalyticsDestination? = nil,

@@ -3,13 +3,15 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ClusterStatsClusterNetworkTypes: Hashable, Sendable, JSON.Coded {
-        public var httpTypes: [String: Int64]
-        public var transportTypes: [String: Int64]
+    public struct ClusterStatsNodePackagingType: Hashable, Sendable, JSON.Coded {
+        public var count: Int64
+        public var flavor: String
+        public var type: String
 
-        public init(httpTypes: [String: Int64], transportTypes: [String: Int64]) {
-            self.httpTypes = httpTypes
-            self.transportTypes = transportTypes
+        public init(count: Int64, flavor: String, type: String) {
+            self.count = count
+            self.flavor = flavor
+            self.type = type
         }
     }
 }

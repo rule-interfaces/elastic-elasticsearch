@@ -1,6 +1,7 @@
-public import Elastic_Elasticsearch_Contracts_3
+import Elastic_Elasticsearch_Contracts_3
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_4
+public import Elastic_Elasticsearch_Types_6
 
 extension Elastic.Elasticsearch.Path {
     public struct Aliases: Sendable {
@@ -14,9 +15,13 @@ extension Elastic.Elasticsearch.Path {
 
 extension Elastic.Elasticsearch.Path.Aliases {
     public func create(
-        _ query: ElasticElasticsearchContracts3.Aliases.Request.CreateQuery,
-        _ request: ElasticElasticsearchContracts3.Aliases.Request.Create
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        actions: [Elastic.Elasticsearch.IndicesUpdateAliasesAction]? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.IndicesUpdateAliasesIndicesUpdateAliasesResponseBody {
-        try await self.contract.aliases.create(query, request)
+        try await self.contract.aliases.create(
+            ElasticElasticsearchContracts3.Aliases.Request.CreateQuery(masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts3.Aliases.Request.Create(actions: actions)
+        )
     }
 }

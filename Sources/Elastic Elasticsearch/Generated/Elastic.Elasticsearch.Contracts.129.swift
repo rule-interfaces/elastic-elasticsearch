@@ -1,20 +1,17 @@
 public import Elastic_Elasticsearch_Calls_1
-import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Contracts_7
 
-extension Elastic.Elasticsearch.Path.Slm {
-    public struct ExecuteRetention: Sendable {
+extension Elastic.Elasticsearch.Path.Sql.Async.Status {
+    public struct Item: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let id: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Slm {
-    public var executeRetention: Elastic.Elasticsearch.Path.Slm.ExecuteRetention { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.Sql.Async.Status {
+    public func callAsFunction(_ id: String) -> Elastic.Elasticsearch.Path.Sql.Async.Status.Item { .init(contract: contract, id: id) }
 }
 
-extension Elastic.Elasticsearch.Path.Slm.ExecuteRetention {
-    public func callAsFunction(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.slm.executeRetention(ElasticElasticsearchContracts7.Slm.ExecuteRetention.RequestValues.CallAsFunctionQuery(masterTimeout: masterTimeout, timeout: timeout))
-    }
+extension Elastic.Elasticsearch.Path.Sql.Async.Status.Item {
+    public func get() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Sql.Async.Status.Reply.Get { try await self.contract.sql.async.status.get(id: self.id) }
 }

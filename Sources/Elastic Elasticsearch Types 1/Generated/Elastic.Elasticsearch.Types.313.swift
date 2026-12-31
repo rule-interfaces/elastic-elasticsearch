@@ -1,17 +1,18 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IndicesFielddataFrequencyFilter: Hashable, Sendable, JSON.Coded {
-        public var max: Double
-        public var min: Double
-        public var minSegmentSize: Int64
+    public struct IndicesIndexRoutingAllocationInclude: Hashable, Sendable, JSON.Coded {
+        @Named("_tier_preference")
+        public var tierPreference: String?
+        @Named("_id")
+        public var id: String?
 
-        public init(max: Double, min: Double, minSegmentSize: Int64) {
-            self.max = max
-            self.min = min
-            self.minSegmentSize = minSegmentSize
+        public init(tierPreference: String? = nil, id: String? = nil) {
+            self.tierPreference = tierPreference
+            self.id = id
         }
     }
 }

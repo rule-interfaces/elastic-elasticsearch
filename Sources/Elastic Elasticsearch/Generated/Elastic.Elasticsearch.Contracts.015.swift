@@ -1,23 +1,39 @@
-public import Byte
 public import Elastic_Elasticsearch_Calls_1
-import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
-public import JSON
+public import Elastic_Elasticsearch_Contracts_6
 
-extension Elastic.Elasticsearch.Path.Prometheus.Namespace.Api.V1 {
-    public struct Write: Sendable {
+extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1 {
+    public struct QueryExemplars: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let dataset: String
-        package let namespace: String
+        package let index: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Namespace.Api.V1 {
-    public var write: Elastic.Elasticsearch.Path.Prometheus.Namespace.Api.V1.Write { .init(contract: contract, dataset: dataset, namespace: namespace) }
+extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1 {
+    public var queryExemplars: Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.QueryExemplars { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Namespace.Api.V1.Write {
-    public func callAsFunction(_ request: [Byte]) async throws(Elastic.Elasticsearch.Failure) -> JSON {
-        try await self.contract.prometheus.metrics.api.v1.write(dataset: self.dataset, namespace: self.namespace, request)
+extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.QueryExemplars {
+    public func get(
+        query: String,
+        start: String,
+        end: String,
+        timeout: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Prometheus.Api.V1.QueryExemplars.Reply.GetIndex {
+        try await self.contract.prometheus.api.v1.queryExemplars.get(
+            index: self.index,
+            ElasticElasticsearchContracts6.Prometheus.Api.V1.QueryExemplars.RequestValues.GetIndexQuery(query: query, start: start, end: end, timeout: timeout)
+        )
+    }
+
+    public func callAsFunction(
+        query: String,
+        start: String,
+        end: String,
+        timeout: String? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Prometheus.Api.V1.QueryExemplars.Reply.CallAsFunctionIndex {
+        try await self.contract.prometheus.api.v1.queryExemplars(
+            index: self.index,
+            ElasticElasticsearchContracts6.Prometheus.Api.V1.QueryExemplars.RequestValues.CallAsFunctionIndexQuery(query: query, start: start, end: end, timeout: timeout)
+        )
     }
 }

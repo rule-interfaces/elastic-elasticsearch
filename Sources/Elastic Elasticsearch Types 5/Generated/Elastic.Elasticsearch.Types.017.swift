@@ -15,6 +15,7 @@ extension Elastic.Elasticsearch {
         public var pinned: Elastic.Elasticsearch.PinnedRetriever?
         public var diversify: Elastic.Elasticsearch.DiversifyRetriever?
 
+        @inline(never)
         public init(
             standard: Elastic.Elasticsearch.StandardRetriever? = nil,
             knn: Elastic.Elasticsearch.KnnRetriever? = nil,

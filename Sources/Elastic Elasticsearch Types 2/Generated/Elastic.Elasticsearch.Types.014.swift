@@ -123,6 +123,7 @@ extension Elastic.Elasticsearch {
         @Named("buckets.time.exp_avg_hour")
         public var bucketsTimeExpAvgHour: String?
 
+        @inline(never)
         public init(
             id: String? = nil,
             state: Elastic.Elasticsearch.CatMlJobsJobsRecord.State? = nil,

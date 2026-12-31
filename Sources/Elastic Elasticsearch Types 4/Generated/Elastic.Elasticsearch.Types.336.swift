@@ -1,55 +1,50 @@
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_2
 public import Elastic_Elasticsearch_Types_3
 public import JSON
-public import JSON_Macros
 
 extension Elastic.Elasticsearch {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SnapshotSnapshotShardsStatus: Hashable, Sendable, JSON.Coded {
-        public var stage: Elastic.Elasticsearch.SnapshotSnapshotShardsStatus.Stage
-        public var stats: Elastic.Elasticsearch.SnapshotShardsStatsSummary
-
-        public init(stage: Elastic.Elasticsearch.SnapshotSnapshotShardsStatus.Stage, stats: Elastic.Elasticsearch.SnapshotShardsStatsSummary) {
-            self.stage = stage
-            self.stats = stats
-        }
+    public enum SnapshotSourceOnlyRepositorySettings: Hashable, Sendable, JSON.Coded {
+        indirect case snapshotSourceOnlyRepositorySettingsForSharedFileSystem(Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForSharedFileSystem)
+        indirect case snapshotSourceOnlyRepositorySettingsForReadOnlyUrl(Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForReadOnlyUrl)
+        indirect case snapshotSourceOnlyRepositorySettingsForAzure(Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForAzure)
+        indirect case snapshotSourceOnlyRepositorySettingsForGcs(Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForGcs)
+        indirect case snapshotSourceOnlyRepositorySettingsForS3(Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForS3)
+        case other(JSON)
     }
 }
 
-extension Elastic.Elasticsearch.SnapshotSnapshotShardsStatus.Stage {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "DONE": .done
-            case "FAILURE": .failure
-            case "FINALIZE": .finalize
-            case "INIT": .`init`
-            case "STARTED": .started
-            default: .other(rawValue)
+extension Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettings {
+    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["delegate_type"] == .string("fs") {
+                    return .snapshotSourceOnlyRepositorySettingsForSharedFileSystem(try Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForSharedFileSystem.coder.parse(json: json))
+                }
+                if json.isObject && json["delegate_type"] == .string("url") {
+                    return .snapshotSourceOnlyRepositorySettingsForReadOnlyUrl(try Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForReadOnlyUrl.coder.parse(json: json))
+                }
+                if json.isObject && json["delegate_type"] == .string("gcs") {
+                    return .snapshotSourceOnlyRepositorySettingsForGcs(try Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForGcs.coder.parse(json: json))
+                }
+                if json.isObject && json["delegate_type"] == .string("s3") {
+                    return .snapshotSourceOnlyRepositorySettingsForS3(try Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForS3.coder.parse(json: json))
+                }
+                if json.isObject && json["delegate_type"] == .string("azure") {
+                    return .snapshotSourceOnlyRepositorySettingsForAzure(try Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForAzure.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .snapshotSourceOnlyRepositorySettingsForSharedFileSystem(let value): try Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForSharedFileSystem.coder.json(value)
+                case .snapshotSourceOnlyRepositorySettingsForReadOnlyUrl(let value): try Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForReadOnlyUrl.coder.json(value)
+                case .snapshotSourceOnlyRepositorySettingsForAzure(let value): try Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForAzure.coder.json(value)
+                case .snapshotSourceOnlyRepositorySettingsForGcs(let value): try Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForGcs.coder.json(value)
+                case .snapshotSourceOnlyRepositorySettingsForS3(let value): try Elastic.Elasticsearch.SnapshotSourceOnlyRepositorySettingsForS3.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .done: "DONE"
-        case .failure: "FAILURE"
-        case .finalize: "FINALIZE"
-        case .`init`: "INIT"
-        case .started: "STARTED"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Elastic.Elasticsearch.SnapshotSnapshotShardsStatus {
-    public enum Stage: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case done
-        case failure
-        case finalize
-        case `init`
-        case started
-        case other(String)
+        )
     }
 }

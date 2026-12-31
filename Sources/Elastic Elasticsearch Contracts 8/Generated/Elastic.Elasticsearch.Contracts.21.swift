@@ -1,5 +1,6 @@
 import Coder_Macros
 public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -97,6 +98,7 @@ extension ElasticElasticsearchContracts8.Watcher.Settings.Reply {
     public struct Get: Hashable, Sendable, JSON.Coded {
         public var index: Elastic.Elasticsearch.IndicesIndexSettings
 
+        @inline(never)
         public init(index: Elastic.Elasticsearch.IndicesIndexSettings) {
             self.index = index
         }

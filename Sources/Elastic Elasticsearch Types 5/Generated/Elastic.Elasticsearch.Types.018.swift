@@ -20,6 +20,7 @@ extension Elastic.Elasticsearch {
         public var nodes2: Elastic.Elasticsearch.NodeStatistics?
         public var status: Elastic.Elasticsearch.ClusterStatsStatsResponseBase.Status?
 
+        @inline(never)
         public init(
             clusterName: String,
             clusterUuid: String,

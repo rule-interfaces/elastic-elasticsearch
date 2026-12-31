@@ -4,11 +4,13 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MappingDenseVectorIndexOptionsRescoreVector: Hashable, Sendable, JSON.Coded {
-        public var oversample: Double
+    public struct MappingDocValuesConfig: Hashable, Sendable, JSON.Coded {
+        public var multiValue: Bool?
+        public var nullability: Bool?
 
-        public init(oversample: Double) {
-            self.oversample = oversample
+        public init(multiValue: Bool? = nil, nullability: Bool? = nil) {
+            self.multiValue = multiValue
+            self.nullability = nullability
         }
     }
 }

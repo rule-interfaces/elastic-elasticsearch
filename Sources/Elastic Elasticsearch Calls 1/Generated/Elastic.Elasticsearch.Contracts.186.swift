@@ -1,5 +1,4 @@
 public import Elastic_Elasticsearch_Contracts_3
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
 public import JSON
 

@@ -3,37 +3,40 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InferenceSummaryReasoningDetail: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.InferenceSummaryReasoningDetail.TypeValue
-        public var summary: String
+    public struct InferenceTextReasoningDetail: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.InferenceTextReasoningDetail.TypeValue
         public var format: String?
         public var id: String?
         public var index: Int64?
+        public var signature: String?
+        public var text: String?
 
-        public init(summary: String, format: String? = nil, id: String? = nil, index: Int64? = nil) {
-            self.summary = summary
+        public init(format: String? = nil, id: String? = nil, index: Int64? = nil, signature: String? = nil, text: String? = nil) {
             self.format = format
             self.id = id
             self.index = index
-            self.type = .reasoningSummary
+            self.signature = signature
+            self.text = text
+            self.type = .reasoningText
         }
 
-        private init(type: Elastic.Elasticsearch.InferenceSummaryReasoningDetail.TypeValue, summary: String, format: String?, id: String?, index: Int64?) {
+        private init(type: Elastic.Elasticsearch.InferenceTextReasoningDetail.TypeValue, format: String?, id: String?, index: Int64?, signature: String?, text: String?) {
             self.type = type
-            self.summary = summary
             self.format = format
             self.id = id
             self.index = index
+            self.signature = signature
+            self.text = text
         }
     }
 }
 
-extension Elastic.Elasticsearch.InferenceSummaryReasoningDetail.TypeValue {
+extension Elastic.Elasticsearch.InferenceTextReasoningDetail.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.InferenceSummaryReasoningDetail {
+extension Elastic.Elasticsearch.InferenceTextReasoningDetail {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case reasoningSummary = "reasoning.summary"
+        case reasoningText = "reasoning.text"
     }
 }

@@ -170,6 +170,8 @@
             Self.record("ElasticElasticsearchContracts6.Application.Analytics.Get.route", expected: 2) { Benchmark.consume(ElasticElasticsearchContracts6.Application.Analytics.Get.route) }
             Self.record("ElasticElasticsearchContracts6.Mvt.Get.route", expected: 3) { Benchmark.consume(ElasticElasticsearchContracts6.Mvt.Get.route) }
             Self.record("ElasticElasticsearchContracts6.Mvt.Run.route", expected: 2) { Benchmark.consume(ElasticElasticsearchContracts6.Mvt.Run.route) }
+            Self.record("ElasticElasticsearchContracts6.Mvt.Get.reply", expected: 1) { Benchmark.consume(ElasticElasticsearchContracts6.Mvt.Get.reply) }
+            Self.record("ElasticElasticsearchContracts6.Mvt.Run.reply", expected: 1) { Benchmark.consume(ElasticElasticsearchContracts6.Mvt.Run.reply) }
             Self.record("ElasticElasticsearchContracts6.SearchShards.GetQuery.route", expected: 2) { Benchmark.consume(ElasticElasticsearchContracts6.SearchShards.GetQuery.route) }
             Self.record("ElasticElasticsearchContracts6.SearchShards.Query.route", expected: 2) { Benchmark.consume(ElasticElasticsearchContracts6.SearchShards.Query.route) }
             Self.record("ElasticElasticsearchContracts6.SearchShards.GetIndex.route", expected: 3) { Benchmark.consume(ElasticElasticsearchContracts6.SearchShards.GetIndex.route) }
@@ -186,16 +188,16 @@
             Self.record("ElasticElasticsearchContracts6.SearchableSnapshots.Cache.Clear.Index.route", expected: 3) {
                 Benchmark.consume(ElasticElasticsearchContracts6.SearchableSnapshots.Cache.Clear.Index.route)
             }
+        }
+
+        @Test
+        func `Routes 3`() {
             Self.record("ElasticElasticsearchContracts6.SearchableSnapshots.Stats.GetQuery.route", expected: 3) {
                 Benchmark.consume(ElasticElasticsearchContracts6.SearchableSnapshots.Stats.GetQuery.route)
             }
             Self.record("ElasticElasticsearchContracts6.SearchableSnapshots.Stats.GetIndex.route", expected: 4) {
                 Benchmark.consume(ElasticElasticsearchContracts6.SearchableSnapshots.Stats.GetIndex.route)
             }
-        }
-
-        @Test
-        func `Routes 3`() {
             Self.record("ElasticElasticsearchContracts6.Snapshot.Clone.Run.route", expected: 3) { Benchmark.consume(ElasticElasticsearchContracts6.Snapshot.Clone.Run.route) }
             Self.record("ElasticElasticsearchContracts6.Snapshot.Status.GetQuery.route", expected: 2) { Benchmark.consume(ElasticElasticsearchContracts6.Snapshot.Status.GetQuery.route) }
             Self.record("ElasticElasticsearchContracts6.Snapshot.Status.GetRepositoryQuery.route", expected: 3) {

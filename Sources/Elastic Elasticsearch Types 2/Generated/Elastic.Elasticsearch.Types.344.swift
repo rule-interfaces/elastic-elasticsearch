@@ -4,75 +4,40 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SearchDirectGenerator: Hashable, Sendable, JSON.Coded {
-        public var field: String
-        public var maxEdits: Int64?
-        public var maxInspections: Double?
-        public var maxTermFreq: Double?
-        public var minDocFreq: Double?
-        public var minWordLength: Int64?
-        public var postFilter: String?
-        public var preFilter: String?
-        public var prefixLength: Int64?
-        public var size: Int64?
-        public var suggestMode: Elastic.Elasticsearch.SearchDirectGenerator.SuggestMode?
+    public struct SearchRegexOptions: Hashable, Sendable, JSON.Coded {
+        public var flags: Elastic.Elasticsearch.SearchRegexOptions.Flags?
+        public var maxDeterminizedStates: Int64?
 
-        public init(
-            field: String,
-            maxEdits: Int64? = nil,
-            maxInspections: Double? = nil,
-            maxTermFreq: Double? = nil,
-            minDocFreq: Double? = nil,
-            minWordLength: Int64? = nil,
-            postFilter: String? = nil,
-            preFilter: String? = nil,
-            prefixLength: Int64? = nil,
-            size: Int64? = nil,
-            suggestMode: Elastic.Elasticsearch.SearchDirectGenerator.SuggestMode? = nil
-        ) {
-            self.field = field
-            self.maxEdits = maxEdits
-            self.maxInspections = maxInspections
-            self.maxTermFreq = maxTermFreq
-            self.minDocFreq = minDocFreq
-            self.minWordLength = minWordLength
-            self.postFilter = postFilter
-            self.preFilter = preFilter
-            self.prefixLength = prefixLength
-            self.size = size
-            self.suggestMode = suggestMode
+        public init(flags: Elastic.Elasticsearch.SearchRegexOptions.Flags? = nil, maxDeterminizedStates: Int64? = nil) {
+            self.flags = flags
+            self.maxDeterminizedStates = maxDeterminizedStates
         }
     }
 }
 
-extension Elastic.Elasticsearch.SearchDirectGenerator.SuggestMode {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "missing": .missing
-            case "popular": .popular
-            case "always": .always
-            default: .other(rawValue)
+extension Elastic.Elasticsearch.SearchRegexOptions.Flags {
+    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .integer(let value): try Int64.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .missing: "missing"
-        case .popular: "popular"
-        case .always: "always"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension Elastic.Elasticsearch.SearchDirectGenerator {
-    public enum SuggestMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case missing
-        case popular
-        case always
-        case other(String)
+extension Elastic.Elasticsearch.SearchRegexOptions {
+    public enum Flags: Hashable, Sendable, JSON.Coded {
+        indirect case integer(Int64)
+        indirect case text(String)
+        case other(JSON)
     }
 }

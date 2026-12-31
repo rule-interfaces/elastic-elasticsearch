@@ -1,6 +1,7 @@
 public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_3
+public import JSON
 
 extension Elastic.Elasticsearch.Path.Query.Dataset {
     public struct Item: Sendable {
@@ -19,10 +20,19 @@ extension Elastic.Elasticsearch.Path.Query.Dataset.Item {
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts2.Query.Dataset.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts2.Query.Dataset.Request.Replace
+        dataSource: String,
+        resource: String,
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        description: String? = nil,
+        mappings: Elastic.Elasticsearch.EsqlDatasetMapping? = nil,
+        settings: [String: JSON]? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.query.dataset.replace(name: self.name, query, request)
+        try await self.contract.query.dataset.replace(
+            name: self.name,
+            ElasticElasticsearchContracts2.Query.Dataset.Request.ReplaceQuery(masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts2.Query.Dataset.Request.Replace(dataSource: dataSource, resource: resource, description: description, mappings: mappings, settings: settings)
+        )
     }
 
     public func delete(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {

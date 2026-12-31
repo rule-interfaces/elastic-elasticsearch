@@ -4,21 +4,31 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NodesBreaker: Hashable, Sendable, JSON.Coded {
-        public var estimatedSize: String?
-        public var estimatedSizeInBytes: Int64?
-        public var limitSize: String?
-        public var limitSizeInBytes: Int64?
-        public var overhead: Double?
-        public var tripped: Double?
+    public struct NodesAllocations: Hashable, Sendable, JSON.Coded {
+        public var shards: Int64?
+        public var undesiredShards: Int64?
+        public var forecastedIngestLoad: Double?
+        public var forecastedDiskUsage: String?
+        public var forecastedDiskUsageInBytes: Int64?
+        public var currentDiskUsage: String?
+        public var currentDiskUsageInBytes: Int64?
 
-        public init(estimatedSize: String? = nil, estimatedSizeInBytes: Int64? = nil, limitSize: String? = nil, limitSizeInBytes: Int64? = nil, overhead: Double? = nil, tripped: Double? = nil) {
-            self.estimatedSize = estimatedSize
-            self.estimatedSizeInBytes = estimatedSizeInBytes
-            self.limitSize = limitSize
-            self.limitSizeInBytes = limitSizeInBytes
-            self.overhead = overhead
-            self.tripped = tripped
+        public init(
+            shards: Int64? = nil,
+            undesiredShards: Int64? = nil,
+            forecastedIngestLoad: Double? = nil,
+            forecastedDiskUsage: String? = nil,
+            forecastedDiskUsageInBytes: Int64? = nil,
+            currentDiskUsage: String? = nil,
+            currentDiskUsageInBytes: Int64? = nil
+        ) {
+            self.shards = shards
+            self.undesiredShards = undesiredShards
+            self.forecastedIngestLoad = forecastedIngestLoad
+            self.forecastedDiskUsage = forecastedDiskUsage
+            self.forecastedDiskUsageInBytes = forecastedDiskUsageInBytes
+            self.currentDiskUsage = currentDiskUsage
+            self.currentDiskUsageInBytes = currentDiskUsageInBytes
         }
     }
 }

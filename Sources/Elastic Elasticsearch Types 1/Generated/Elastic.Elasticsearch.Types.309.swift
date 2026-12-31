@@ -3,28 +3,28 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisSmartcnTokenizer: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisSmartcnTokenizer.TypeValue
+    public struct AnalysisSmartcnSentenceTokenizer: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisSmartcnSentenceTokenizer.TypeValue
         public var version: String?
 
         public init(version: String? = nil) {
             self.version = version
-            self.type = .smartcnTokenizer
+            self.type = .smartcnSentence
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisSmartcnTokenizer.TypeValue, version: String?) {
+        private init(type: Elastic.Elasticsearch.AnalysisSmartcnSentenceTokenizer.TypeValue, version: String?) {
             self.type = type
             self.version = version
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisSmartcnTokenizer.TypeValue {
+extension Elastic.Elasticsearch.AnalysisSmartcnSentenceTokenizer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisSmartcnTokenizer {
+extension Elastic.Elasticsearch.AnalysisSmartcnSentenceTokenizer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case smartcnTokenizer = "smartcn_tokenizer"
+        case smartcnSentence = "smartcn_sentence"
     }
 }

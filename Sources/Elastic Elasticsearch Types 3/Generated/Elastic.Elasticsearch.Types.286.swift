@@ -4,31 +4,40 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HealthReportDlmFrozenTransitionsIndicatorDetails: Hashable, Sendable, JSON.Coded {
-        public var transitionsEnabled: Bool?
-        public var serviceRunning: Bool?
-        public var defaultRepositoryConfigured: Bool?
-        public var overdueIndicesCount: Int64?
-        public var overdueIndicesCountByState: [String: Int64]?
-        public var overdueIndicesSample: [Elastic.Elasticsearch.HealthReportDlmFrozenTransitionOverdueIndex]?
-        public var generatedAtMillis: Int64?
+    public struct IndicesDataStreamLifecycleRolloverConditions: Hashable, Sendable, JSON.Coded {
+        public var minAge: Elastic.Elasticsearch.Duration?
+        public var maxAge: String?
+        public var minDocs: Int64?
+        public var maxDocs: Int64?
+        public var minSize: Elastic.Elasticsearch.ByteSize?
+        public var maxSize: Elastic.Elasticsearch.ByteSize?
+        public var minPrimaryShardSize: Elastic.Elasticsearch.ByteSize?
+        public var maxPrimaryShardSize: Elastic.Elasticsearch.ByteSize?
+        public var minPrimaryShardDocs: Int64?
+        public var maxPrimaryShardDocs: Int64?
 
         public init(
-            transitionsEnabled: Bool? = nil,
-            serviceRunning: Bool? = nil,
-            defaultRepositoryConfigured: Bool? = nil,
-            overdueIndicesCount: Int64? = nil,
-            overdueIndicesCountByState: [String: Int64]? = nil,
-            overdueIndicesSample: [Elastic.Elasticsearch.HealthReportDlmFrozenTransitionOverdueIndex]? = nil,
-            generatedAtMillis: Int64? = nil
+            minAge: Elastic.Elasticsearch.Duration? = nil,
+            maxAge: String? = nil,
+            minDocs: Int64? = nil,
+            maxDocs: Int64? = nil,
+            minSize: Elastic.Elasticsearch.ByteSize? = nil,
+            maxSize: Elastic.Elasticsearch.ByteSize? = nil,
+            minPrimaryShardSize: Elastic.Elasticsearch.ByteSize? = nil,
+            maxPrimaryShardSize: Elastic.Elasticsearch.ByteSize? = nil,
+            minPrimaryShardDocs: Int64? = nil,
+            maxPrimaryShardDocs: Int64? = nil
         ) {
-            self.transitionsEnabled = transitionsEnabled
-            self.serviceRunning = serviceRunning
-            self.defaultRepositoryConfigured = defaultRepositoryConfigured
-            self.overdueIndicesCount = overdueIndicesCount
-            self.overdueIndicesCountByState = overdueIndicesCountByState
-            self.overdueIndicesSample = overdueIndicesSample
-            self.generatedAtMillis = generatedAtMillis
+            self.minAge = minAge
+            self.maxAge = maxAge
+            self.minDocs = minDocs
+            self.maxDocs = maxDocs
+            self.minSize = minSize
+            self.maxSize = maxSize
+            self.minPrimaryShardSize = minPrimaryShardSize
+            self.maxPrimaryShardSize = maxPrimaryShardSize
+            self.minPrimaryShardDocs = minPrimaryShardDocs
+            self.maxPrimaryShardDocs = maxPrimaryShardDocs
         }
     }
 }

@@ -3,34 +3,63 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisLengthTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisLengthTokenFilter.TypeValue
+    public struct AnalysisLowercaseTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.TypeValue
         public var version: String?
-        public var max: Int64?
-        public var min: Int64?
+        public var language: Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.Language?
 
-        public init(version: String? = nil, max: Int64? = nil, min: Int64? = nil) {
+        public init(version: String? = nil, language: Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.Language? = nil) {
             self.version = version
-            self.max = max
-            self.min = min
-            self.type = .length
+            self.language = language
+            self.type = .lowercase
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisLengthTokenFilter.TypeValue, version: String?, max: Int64?, min: Int64?) {
+        private init(type: Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.TypeValue, version: String?, language: Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.Language?) {
             self.type = type
             self.version = version
-            self.max = max
-            self.min = min
+            self.language = language
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisLengthTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisLengthTokenFilter {
+extension Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.Language {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "greek": .greek
+            case "irish": .irish
+            case "turkish": .turkish
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .greek: "greek"
+        case .irish: "irish"
+        case .turkish: "turkish"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Elastic.Elasticsearch.AnalysisLowercaseTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case length
+        case lowercase
+    }
+}
+
+extension Elastic.Elasticsearch.AnalysisLowercaseTokenFilter {
+    public enum Language: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case greek
+        case irish
+        case turkish
+        case other(String)
     }
 }

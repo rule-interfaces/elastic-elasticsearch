@@ -1,38 +1,17 @@
 public import JSON
+public import JSON_Macros
 
 extension Elastic.Elasticsearch {
-    public enum InferenceCustomTaskParameter: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case integer(Int64)
-        indirect case number(Double)
-        indirect case flag(Bool)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct InferenceAdaptiveAllocations: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
+        public var maxNumberOfAllocations: Int64?
+        public var minNumberOfAllocations: Int64?
 
-extension Elastic.Elasticsearch.InferenceCustomTaskParameter {
-    public static var coder: Elastic.Elasticsearch.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isNumber {
-                    do throws(JSON.Error) {
-                        return .integer(try Int64.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .integer(let value): try Int64.coder.json(value)
-                case .number(let value): try Double.coder.json(value)
-                case .flag(let value): try Bool.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(enabled: Bool? = nil, maxNumberOfAllocations: Int64? = nil, minNumberOfAllocations: Int64? = nil) {
+            self.enabled = enabled
+            self.maxNumberOfAllocations = maxNumberOfAllocations
+            self.minNumberOfAllocations = minNumberOfAllocations
+        }
     }
 }

@@ -1,27 +1,34 @@
 public import Elastic_Elasticsearch_Calls_1
 public import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_5
+public import JSON
 
-extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1 {
-    public struct Metadata: Sendable {
+extension Elastic.Elasticsearch.Path.Render {
+    public struct Template: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let index: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1 {
-    public var metadata: Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Metadata { .init(contract: contract, index: index) }
+extension Elastic.Elasticsearch.Path.Render {
+    public var template: Elastic.Elasticsearch.Path.Render.Template { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Metadata {
+extension Elastic.Elasticsearch.Path.Render.Template {
     public func get(
-        metric: String? = nil,
-        limit: Int64? = nil,
-        limitPerMetric: Int64? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Prometheus.Api.V1.Metadata.Reply.GetIndex {
-        try await self.contract.prometheus.api.v1.metadata.get(
-            index: self.index,
-            ElasticElasticsearchContracts6.Prometheus.Api.V1.Metadata.Request.GetIndexQuery(metric: metric, limit: limit, limitPerMetric: limitPerMetric)
-        )
+        id: String? = nil,
+        file: String? = nil,
+        params: [String: JSON]? = nil,
+        source: Elastic.Elasticsearch.ScriptSource? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Render.Template.Reply.GetRequest {
+        try await self.contract.render.template.get(ElasticElasticsearchContracts6.Render.Template.RequestValues.GetRequest(id: id, file: file, params: params, source: source))
+    }
+
+    public func callAsFunction(
+        id: String? = nil,
+        file: String? = nil,
+        params: [String: JSON]? = nil,
+        source: Elastic.Elasticsearch.ScriptSource? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Render.Template.Reply.CallAsFunctionRequest {
+        try await self.contract.render.template(ElasticElasticsearchContracts6.Render.Template.RequestValues.CallAsFunctionRequest(id: id, file: file, params: params, source: source))
     }
 }

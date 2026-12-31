@@ -5,34 +5,43 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisEstonianAnalyzer: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisEstonianAnalyzer.TypeValue
+    public struct AnalysisFinnishAnalyzer: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisFinnishAnalyzer.TypeValue
         public var stopwords: Elastic.Elasticsearch.AnalysisStopWords?
         public var stopwordsPath: String?
         public var stopwordsCase: Bool?
+        public var stemExclusion: [String]?
 
-        public init(stopwords: Elastic.Elasticsearch.AnalysisStopWords? = nil, stopwordsPath: String? = nil, stopwordsCase: Bool? = nil) {
+        public init(stopwords: Elastic.Elasticsearch.AnalysisStopWords? = nil, stopwordsPath: String? = nil, stopwordsCase: Bool? = nil, stemExclusion: [String]? = nil) {
             self.stopwords = stopwords
             self.stopwordsPath = stopwordsPath
             self.stopwordsCase = stopwordsCase
-            self.type = .estonian
+            self.stemExclusion = stemExclusion
+            self.type = .finnish
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisEstonianAnalyzer.TypeValue, stopwords: Elastic.Elasticsearch.AnalysisStopWords?, stopwordsPath: String?, stopwordsCase: Bool?) {
+        private init(
+            type: Elastic.Elasticsearch.AnalysisFinnishAnalyzer.TypeValue,
+            stopwords: Elastic.Elasticsearch.AnalysisStopWords?,
+            stopwordsPath: String?,
+            stopwordsCase: Bool?,
+            stemExclusion: [String]?
+        ) {
             self.type = type
             self.stopwords = stopwords
             self.stopwordsPath = stopwordsPath
             self.stopwordsCase = stopwordsCase
+            self.stemExclusion = stemExclusion
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisEstonianAnalyzer.TypeValue {
+extension Elastic.Elasticsearch.AnalysisFinnishAnalyzer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisEstonianAnalyzer {
+extension Elastic.Elasticsearch.AnalysisFinnishAnalyzer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case estonian
+        case finnish
     }
 }

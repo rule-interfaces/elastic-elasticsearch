@@ -1,27 +1,30 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_4
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_3
+public import Elastic_Elasticsearch_Contracts_6
+public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_4
+public import JSON
 
 extension Elastic.Elasticsearch.Path {
-    public struct FireworksaiInference: Sendable {
+    public struct Ruleset: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let taskType: String
-        package let fireworksaiInferenceId: String
+        package let rulesetId: String
     }
 }
 
 extension Elastic.Elasticsearch.Path {
-    public func fireworksaiInference(_ taskType: String, _ fireworksaiInferenceId: String) -> Elastic.Elasticsearch.Path.FireworksaiInference {
-        .init(contract: contract, taskType: taskType, fireworksaiInferenceId: fireworksaiInferenceId)
-    }
+    public func ruleset(_ rulesetId: String) -> Elastic.Elasticsearch.Path.Ruleset { .init(contract: contract, rulesetId: rulesetId) }
 }
 
-extension Elastic.Elasticsearch.Path.FireworksaiInference {
-    public func replace(
-        _ query: ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeFireworksaiInferenceIdQuery,
-        _ request: ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeFireworksaiInferenceId
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceInferenceEndpointInfoFireworksAI {
-        try await self.contract.inference.replace(taskType: self.taskType, fireworksaiInferenceId: self.fireworksaiInferenceId, query, request)
+extension Elastic.Elasticsearch.Path.Ruleset {
+    public func get() async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.QueryRulesQueryRuleset { try await self.contract.queryRules.get(rulesetId: self.rulesetId) }
+
+    public func replace(rules: ElasticElasticsearchContracts6.QueryRules.Request.Replace.Rules) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.QueryRules.Reply.Replace {
+        try await self.contract.queryRules.replace(rulesetId: self.rulesetId, ElasticElasticsearchContracts6.QueryRules.Request.Replace(rules: rules))
+    }
+
+    public func delete() async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase { try await self.contract.queryRules.delete(rulesetId: self.rulesetId) }
+
+    public func test(matchCriteria: [String: JSON]) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.QueryRules.Reply.Test {
+        try await self.contract.queryRules.test(rulesetId: self.rulesetId, ElasticElasticsearchContracts6.QueryRules.Request.Test(matchCriteria: matchCriteria))
     }
 }

@@ -14,3 +14,16 @@ extension Elastic.Elasticsearch {
         }
     }
 }
+
+extension Elastic.Elasticsearch {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct RankEvalRankEvalMetricMeanReciprocalRank: Hashable, Sendable, JSON.Coded {
+        public var k: Int64?
+        public var relevantRatingThreshold: Int64?
+
+        public init(k: Int64? = nil, relevantRatingThreshold: Int64? = nil) {
+            self.k = k
+            self.relevantRatingThreshold = relevantRatingThreshold
+        }
+    }
+}

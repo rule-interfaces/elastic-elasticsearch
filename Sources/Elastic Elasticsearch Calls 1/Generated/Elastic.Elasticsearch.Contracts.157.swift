@@ -1,5 +1,8 @@
 public import Elastic_Elasticsearch_Contracts_3
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Types_2
+public import Elastic_Elasticsearch_Types_5
+public import Elastic_Elasticsearch_Types_6
+public import JSON
 
 extension Elastic.Elasticsearch.Path.DataStream.Item {
     public struct Mappings: Sendable {
@@ -18,9 +21,49 @@ extension Elastic.Elasticsearch.Path.DataStream.Item.Mappings {
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts3.DataStream.Mappings.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts3.DataStream.Mappings.Request.Replace
+        dryRun: Bool? = nil,
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        allField: Elastic.Elasticsearch.MappingAllField? = nil,
+        dateDetection: Bool? = nil,
+        dynamic: ElasticElasticsearchContracts3.DataStream.Mappings.Request.Replace.Dynamic? = nil,
+        dynamicDateFormats: [String]? = nil,
+        dynamicTemplates: [[String: Elastic.Elasticsearch.MappingDynamicTemplate]]? = nil,
+        fieldNames: Elastic.Elasticsearch.MappingFieldNamesField? = nil,
+        indexField: Elastic.Elasticsearch.MappingIndexField? = nil,
+        meta: [String: JSON]? = nil,
+        numericDetection: Bool? = nil,
+        properties: [String: Elastic.Elasticsearch.MappingProperty]? = nil,
+        routing: Elastic.Elasticsearch.MappingRoutingField? = nil,
+        size: Elastic.Elasticsearch.MappingSizeField? = nil,
+        source: Elastic.Elasticsearch.MappingSourceField? = nil,
+        runtime: [String: Elastic.Elasticsearch.MappingRuntimeField]? = nil,
+        enabled: Bool? = nil,
+        subobjects: ElasticElasticsearchContracts3.DataStream.Mappings.Request.Replace.Subobjects? = nil,
+        dataStreamTimestamp: Elastic.Elasticsearch.MappingDataStreamTimestamp? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts3.DataStream.Mappings.Reply.Replace {
-        try await self.contract.dataStream.mappings.replace(name: self.name, query, request)
+        try await self.contract.dataStream.mappings.replace(
+            name: self.name,
+            ElasticElasticsearchContracts3.DataStream.Mappings.Request.ReplaceQuery(dryRun: dryRun, masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts3.DataStream.Mappings.Request.Replace(
+                allField: allField,
+                dateDetection: dateDetection,
+                dynamic: dynamic,
+                dynamicDateFormats: dynamicDateFormats,
+                dynamicTemplates: dynamicTemplates,
+                fieldNames: fieldNames,
+                indexField: indexField,
+                meta: meta,
+                numericDetection: numericDetection,
+                properties: properties,
+                routing: routing,
+                size: size,
+                source: source,
+                runtime: runtime,
+                enabled: enabled,
+                subobjects: subobjects,
+                dataStreamTimestamp: dataStreamTimestamp
+            )
+        )
     }
 }

@@ -7,12 +7,12 @@ public import Elastic_Elasticsearch_Contracts_5
 public import Elastic_Elasticsearch_Contracts_6
 public import Elastic_Elasticsearch_Contracts_7
 public import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_2
 public import Elastic_Elasticsearch_Types_3
 public import Elastic_Elasticsearch_Types_4
 public import Elastic_Elasticsearch_Types_5
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -539,6 +539,7 @@ extension ElasticElasticsearchContracts.API.Request {
         public var runtimeMappings: [String: Elastic.Elasticsearch.MappingRuntimeField]?
         public var stats: [String]?
 
+        @inline(never)
         public init(
             aggregations: [String: Elastic.Elasticsearch.AggregationsAggregationContainer]? = nil,
             collapse: Elastic.Elasticsearch.SearchFieldCollapse? = nil,
@@ -815,6 +816,7 @@ extension ElasticElasticsearchContracts.API.Request {
         public var mappings: Elastic.Elasticsearch.MappingTypeMapping?
         public var settings: Elastic.Elasticsearch.IndicesIndexSettings?
 
+        @inline(never)
         public init(
             aliases: [String: Elastic.Elasticsearch.IndicesAlias]? = nil,
             mappings: Elastic.Elasticsearch.MappingTypeMapping? = nil,

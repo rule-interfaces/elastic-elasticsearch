@@ -1,6 +1,8 @@
-public import Elastic_Elasticsearch_Contracts_4
+import Elastic_Elasticsearch_Contracts_4
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_3
+public import Elastic_Elasticsearch_Types_4
+public import JSON
 
 extension Elastic.Elasticsearch.Path.Inference.Rerank {
     public struct Item: Sendable {
@@ -15,9 +17,17 @@ extension Elastic.Elasticsearch.Path.Inference.Rerank {
 
 extension Elastic.Elasticsearch.Path.Inference.Rerank.Item {
     public func callAsFunction(
-        _ query: ElasticElasticsearchContracts4.Inference.Rerank.RequestValues.CallAsFunctionQuery,
-        _ request: ElasticElasticsearchContracts4.Inference.Rerank.RequestValues.CallAsFunction
+        query: Elastic.Elasticsearch.InferenceRerankRerankQuery,
+        input: Elastic.Elasticsearch.InferenceRerankRerankInput,
+        timeout: String? = nil,
+        returnDocuments: Bool? = nil,
+        topN: Int64? = nil,
+        taskSettings: JSON? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceRerankedInferenceResult {
-        try await self.contract.inference.rerank(inferenceId: self.inferenceId, query, request)
+        try await self.contract.inference.rerank(
+            inferenceId: self.inferenceId,
+            ElasticElasticsearchContracts4.Inference.Rerank.RequestValues.CallAsFunctionQuery(timeout: timeout),
+            ElasticElasticsearchContracts4.Inference.Rerank.RequestValues.CallAsFunction(query: query, input: input, returnDocuments: returnDocuments, topN: topN, taskSettings: taskSettings)
+        )
     }
 }

@@ -4,34 +4,34 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisMultiplexerTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisMultiplexerTokenFilter.TypeValue
-        public var filters: [String]
+    public struct AnalysisLimitTokenCountTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisLimitTokenCountTokenFilter.TypeValue
         public var version: String?
-        public var preserveOriginal: Elastic.Elasticsearch.Stringifiedboolean?
+        public var consumeAllTokens: Bool?
+        public var maxTokenCount: Elastic.Elasticsearch.Stringifiedinteger?
 
-        public init(filters: [String], version: String? = nil, preserveOriginal: Elastic.Elasticsearch.Stringifiedboolean? = nil) {
-            self.filters = filters
+        public init(version: String? = nil, consumeAllTokens: Bool? = nil, maxTokenCount: Elastic.Elasticsearch.Stringifiedinteger? = nil) {
             self.version = version
-            self.preserveOriginal = preserveOriginal
-            self.type = .multiplexer
+            self.consumeAllTokens = consumeAllTokens
+            self.maxTokenCount = maxTokenCount
+            self.type = .limit
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisMultiplexerTokenFilter.TypeValue, filters: [String], version: String?, preserveOriginal: Elastic.Elasticsearch.Stringifiedboolean?) {
+        private init(type: Elastic.Elasticsearch.AnalysisLimitTokenCountTokenFilter.TypeValue, version: String?, consumeAllTokens: Bool?, maxTokenCount: Elastic.Elasticsearch.Stringifiedinteger?) {
             self.type = type
-            self.filters = filters
             self.version = version
-            self.preserveOriginal = preserveOriginal
+            self.consumeAllTokens = consumeAllTokens
+            self.maxTokenCount = maxTokenCount
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisMultiplexerTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisLimitTokenCountTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisMultiplexerTokenFilter {
+extension Elastic.Elasticsearch.AnalysisLimitTokenCountTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case multiplexer
+        case limit
     }
 }

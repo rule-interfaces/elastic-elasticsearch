@@ -4,15 +4,17 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ClusterStatsCCSUsageClusterStats: Hashable, Sendable, JSON.Coded {
-        public var total: Int64
-        public var skipped: Int64
-        public var took: Elastic.Elasticsearch.ClusterStatsCCSUsageTimeValue
+    public struct ClusterStatsClusterJvmMemory: Hashable, Sendable, JSON.Coded {
+        public var heapMaxInBytes: Int64
+        public var heapUsedInBytes: Int64
+        public var heapMax: Elastic.Elasticsearch.ByteSize?
+        public var heapUsed: Elastic.Elasticsearch.ByteSize?
 
-        public init(total: Int64, skipped: Int64, took: Elastic.Elasticsearch.ClusterStatsCCSUsageTimeValue) {
-            self.total = total
-            self.skipped = skipped
-            self.took = took
+        public init(heapMaxInBytes: Int64, heapUsedInBytes: Int64, heapMax: Elastic.Elasticsearch.ByteSize? = nil, heapUsed: Elastic.Elasticsearch.ByteSize? = nil) {
+            self.heapMaxInBytes = heapMaxInBytes
+            self.heapUsedInBytes = heapUsedInBytes
+            self.heapMax = heapMax
+            self.heapUsed = heapUsed
         }
     }
 }

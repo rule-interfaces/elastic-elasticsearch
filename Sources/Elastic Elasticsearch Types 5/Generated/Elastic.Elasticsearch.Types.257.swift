@@ -15,6 +15,7 @@ extension Elastic.Elasticsearch {
         public var overlapping: Elastic.Elasticsearch.QueryDslIntervalsContainer?
         public var script: Elastic.Elasticsearch.Script?
 
+        @inline(never)
         public init(
             after: Elastic.Elasticsearch.QueryDslIntervalsContainer? = nil,
             before: Elastic.Elasticsearch.QueryDslIntervalsContainer? = nil,

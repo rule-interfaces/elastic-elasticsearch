@@ -37,6 +37,7 @@ extension Elastic.Elasticsearch {
         public var archive: Elastic.Elasticsearch.XpackInfoFeature
         public var runtimeFields: Elastic.Elasticsearch.XpackInfoFeature?
 
+        @inline(never)
         public init(
             aggregateMetric: Elastic.Elasticsearch.XpackInfoFeature,
             analytics: Elastic.Elasticsearch.XpackInfoFeature,

@@ -111,6 +111,7 @@ extension ElasticElasticsearchContracts2.Ilm.Policy.Request {
     public struct Replace: Hashable, Sendable, JSON.Coded {
         public var policy: Elastic.Elasticsearch.IlmPolicy?
 
+        @inline(never)
         public init(policy: Elastic.Elasticsearch.IlmPolicy? = nil) {
             self.policy = policy
         }

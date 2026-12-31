@@ -4,13 +4,31 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HealthReportShardsCapacityIndicatorDetails: Hashable, Sendable, JSON.Coded {
-        public var data: Elastic.Elasticsearch.HealthReportShardsCapacityIndicatorTierDetail
-        public var frozen: Elastic.Elasticsearch.HealthReportShardsCapacityIndicatorTierDetail
+    public struct HealthReportDlmFrozenTransitionsIndicatorDetails: Hashable, Sendable, JSON.Coded {
+        public var transitionsEnabled: Bool?
+        public var serviceRunning: Bool?
+        public var defaultRepositoryConfigured: Bool?
+        public var overdueIndicesCount: Int64?
+        public var overdueIndicesCountByState: [String: Int64]?
+        public var overdueIndicesSample: [Elastic.Elasticsearch.HealthReportDlmFrozenTransitionOverdueIndex]?
+        public var generatedAtMillis: Int64?
 
-        public init(data: Elastic.Elasticsearch.HealthReportShardsCapacityIndicatorTierDetail, frozen: Elastic.Elasticsearch.HealthReportShardsCapacityIndicatorTierDetail) {
-            self.data = data
-            self.frozen = frozen
+        public init(
+            transitionsEnabled: Bool? = nil,
+            serviceRunning: Bool? = nil,
+            defaultRepositoryConfigured: Bool? = nil,
+            overdueIndicesCount: Int64? = nil,
+            overdueIndicesCountByState: [String: Int64]? = nil,
+            overdueIndicesSample: [Elastic.Elasticsearch.HealthReportDlmFrozenTransitionOverdueIndex]? = nil,
+            generatedAtMillis: Int64? = nil
+        ) {
+            self.transitionsEnabled = transitionsEnabled
+            self.serviceRunning = serviceRunning
+            self.defaultRepositoryConfigured = defaultRepositoryConfigured
+            self.overdueIndicesCount = overdueIndicesCount
+            self.overdueIndicesCountByState = overdueIndicesCountByState
+            self.overdueIndicesSample = overdueIndicesSample
+            self.generatedAtMillis = generatedAtMillis
         }
     }
 }

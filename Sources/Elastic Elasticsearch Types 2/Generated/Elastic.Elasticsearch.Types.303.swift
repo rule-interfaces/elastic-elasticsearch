@@ -4,15 +4,17 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NodesInfoNodeProcessInfo: Hashable, Sendable, JSON.Coded {
-        public var id: Int64
-        public var mlockall: Bool
-        public var refreshIntervalInMillis: Int64
+    public struct NodesScriptCache: Hashable, Sendable, JSON.Coded {
+        public var cacheEvictions: Int64?
+        public var compilationLimitTriggered: Int64?
+        public var compilations: Int64?
+        public var context: String?
 
-        public init(id: Int64, mlockall: Bool, refreshIntervalInMillis: Int64) {
-            self.id = id
-            self.mlockall = mlockall
-            self.refreshIntervalInMillis = refreshIntervalInMillis
+        public init(cacheEvictions: Int64? = nil, compilationLimitTriggered: Int64? = nil, compilations: Int64? = nil, context: String? = nil) {
+            self.cacheEvictions = cacheEvictions
+            self.compilationLimitTriggered = compilationLimitTriggered
+            self.compilations = compilations
+            self.context = context
         }
     }
 }

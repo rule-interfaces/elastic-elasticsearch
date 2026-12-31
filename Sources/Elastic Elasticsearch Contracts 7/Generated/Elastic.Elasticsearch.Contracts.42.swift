@@ -1,6 +1,7 @@
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_5
+public import Elastic_Elasticsearch_Types_6
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON

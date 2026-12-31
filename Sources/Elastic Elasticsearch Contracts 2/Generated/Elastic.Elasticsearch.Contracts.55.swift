@@ -5,6 +5,7 @@ public import Elastic_Elasticsearch_Types_2
 public import Elastic_Elasticsearch_Types_3
 public import Elastic_Elasticsearch_Types_4
 public import Elastic_Elasticsearch_Types_5
+public import Elastic_Elasticsearch_Types_6
 public import Form
 public import Form_Macros
 public import HTTP
@@ -116,6 +117,7 @@ extension ElasticElasticsearchContracts2.Fleet.FleetSearch.RequestValues {
         public var waitForCheckpointsTimeout: String?
         public var allowPartialSearchResults: Bool?
 
+        @inline(never)
         public init(
             allowNoIndices: Bool? = nil,
             analyzer: String? = nil,
@@ -246,6 +248,7 @@ extension ElasticElasticsearchContracts2.Fleet.FleetSearch.RequestValues {
         public var runtimeMappings: [String: Elastic.Elasticsearch.MappingRuntimeField]?
         public var stats: [String]?
 
+        @inline(never)
         public init(
             aggregations: [String: Elastic.Elasticsearch.AggregationsAggregationContainer]? = nil,
             collapse: Elastic.Elasticsearch.SearchFieldCollapse? = nil,
@@ -365,6 +368,7 @@ extension ElasticElasticsearchContracts2.Fleet.FleetSearch.RequestValues {
         public var waitForCheckpointsTimeout: String?
         public var allowPartialSearchResults: Bool?
 
+        @inline(never)
         public init(
             allowNoIndices: Bool? = nil,
             analyzer: String? = nil,
@@ -495,6 +499,7 @@ extension ElasticElasticsearchContracts2.Fleet.FleetSearch.RequestValues {
         public var runtimeMappings: [String: Elastic.Elasticsearch.MappingRuntimeField]?
         public var stats: [String]?
 
+        @inline(never)
         public init(
             aggregations: [String: Elastic.Elasticsearch.AggregationsAggregationContainer]? = nil,
             collapse: Elastic.Elasticsearch.SearchFieldCollapse? = nil,
@@ -588,6 +593,7 @@ extension ElasticElasticsearchContracts2.Fleet.FleetSearch.Reply {
         public var suggest: [String: [Elastic.Elasticsearch.SearchSuggest]]?
         public var terminatedEarly: Bool?
 
+        @inline(never)
         public init(
             took: Int64,
             timedOut: Bool,
@@ -643,6 +649,7 @@ extension ElasticElasticsearchContracts2.Fleet.FleetSearch.Reply {
         public var suggest: [String: [Elastic.Elasticsearch.SearchSuggest]]?
         public var terminatedEarly: Bool?
 
+        @inline(never)
         public init(
             took: Int64,
             timedOut: Bool,

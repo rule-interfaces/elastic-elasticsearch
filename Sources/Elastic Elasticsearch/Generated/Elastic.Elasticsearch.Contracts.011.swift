@@ -1,20 +1,29 @@
-public import Byte
 public import Elastic_Elasticsearch_Calls_1
-import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
-public import JSON
+public import Elastic_Elasticsearch_Contracts_6
 
-extension Elastic.Elasticsearch.Path.Prometheus.Dataset.Api.V1 {
-    public struct Write: Sendable {
+extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Label.Item {
+    public struct Values: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let dataset: String
+        package let index: String
+        package let name: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Dataset.Api.V1 {
-    public var write: Elastic.Elasticsearch.Path.Prometheus.Dataset.Api.V1.Write { .init(contract: contract, dataset: dataset) }
+extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Label.Item {
+    public var values: Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Label.Item.Values { .init(contract: contract, index: index, name: name) }
 }
 
-extension Elastic.Elasticsearch.Path.Prometheus.Dataset.Api.V1.Write {
-    public func callAsFunction(_ request: [Byte]) async throws(Elastic.Elasticsearch.Failure) -> JSON { try await self.contract.prometheus.metrics.api.v1.write(dataset: self.dataset, request) }
+extension Elastic.Elasticsearch.Path.Prometheus.Item.Api.V1.Label.Item.Values {
+    public func get(
+        match: [String]? = nil,
+        start: String? = nil,
+        end: String? = nil,
+        limit: Int64? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Prometheus.Api.V1.Label.Values.Reply.GetIndex {
+        try await self.contract.prometheus.api.v1.label.values.get(
+            index: self.index,
+            name: self.name,
+            ElasticElasticsearchContracts6.Prometheus.Api.V1.Label.Values.Request.GetIndexQuery(match: match, start: start, end: end, limit: limit)
+        )
+    }
 }

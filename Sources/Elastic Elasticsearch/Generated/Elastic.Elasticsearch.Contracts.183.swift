@@ -1,23 +1,19 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_2
 
-extension Elastic.Elasticsearch.Path {
-    public struct Xpack: Sendable {
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public struct Name: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let connectorId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path {
-    public var xpack: Elastic.Elasticsearch.Path.Xpack { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.ConnectorStep {
+    public var name: Elastic.Elasticsearch.Path.ConnectorStep.Name { .init(contract: contract, connectorId: connectorId) }
 }
 
-extension Elastic.Elasticsearch.Path.Xpack {
-    public func get(
-        categories: [ElasticElasticsearchContracts8.Xpack.Request.GetQuery.Categories]? = nil,
-        acceptEnterprise: Bool? = nil,
-        human: Bool? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts8.Xpack.Reply.Get {
-        try await self.contract.xpack.get(ElasticElasticsearchContracts8.Xpack.Request.GetQuery(categories: categories, acceptEnterprise: acceptEnterprise, human: human))
+extension Elastic.Elasticsearch.Path.ConnectorStep.Name {
+    public func replace(name: String? = nil, description: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Name.Reply.Replace {
+        try await self.contract.connector.name.replace(connectorId: self.connectorId, ElasticElasticsearchContracts2.Connector.Name.Request.Replace(name: name, description: description))
     }
 }

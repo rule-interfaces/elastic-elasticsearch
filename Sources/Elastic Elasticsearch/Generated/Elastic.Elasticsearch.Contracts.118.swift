@@ -1,12 +1,18 @@
 public import Elastic_Elasticsearch_Calls_1
+public import Elastic_Elasticsearch_Contracts_7
 
-extension Elastic.Elasticsearch.Path.Security {
-    public struct UserStep: Sendable {
+extension Elastic.Elasticsearch.Path.Slm {
+    public struct Stats: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let user: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security {
-    public func user(_ user: String) -> Elastic.Elasticsearch.Path.Security.UserStep { .init(contract: contract, user: user) }
+extension Elastic.Elasticsearch.Path.Slm {
+    public var stats: Elastic.Elasticsearch.Path.Slm.Stats { .init(contract: contract) }
+}
+
+extension Elastic.Elasticsearch.Path.Slm.Stats {
+    public func get(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Slm.Stats.Reply.Get {
+        try await self.contract.slm.stats.get(ElasticElasticsearchContracts7.Slm.Stats.Request.GetQuery(masterTimeout: masterTimeout, timeout: timeout))
+    }
 }

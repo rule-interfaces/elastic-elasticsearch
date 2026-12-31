@@ -1,5 +1,4 @@
 public import Elastic_Elasticsearch_Contracts_2
-public import Elastic_Elasticsearch_Types
 
 extension Elastic.Elasticsearch.Path {
     public struct Dangling: Sendable {

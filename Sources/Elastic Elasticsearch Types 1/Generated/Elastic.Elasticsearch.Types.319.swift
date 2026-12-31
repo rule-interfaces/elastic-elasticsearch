@@ -3,75 +3,28 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisNoriAnalyzer: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisNoriAnalyzer.TypeValue
+    public struct AnalysisSimpleAnalyzer: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisSimpleAnalyzer.TypeValue
         public var version: String?
-        public var decompoundMode: Elastic.Elasticsearch.AnalysisNoriAnalyzer.DecompoundMode?
-        public var stoptags: [String]?
-        public var userDictionary: String?
 
-        public init(version: String? = nil, decompoundMode: Elastic.Elasticsearch.AnalysisNoriAnalyzer.DecompoundMode? = nil, stoptags: [String]? = nil, userDictionary: String? = nil) {
+        public init(version: String? = nil) {
             self.version = version
-            self.decompoundMode = decompoundMode
-            self.stoptags = stoptags
-            self.userDictionary = userDictionary
-            self.type = .nori
+            self.type = .simple
         }
 
-        private init(
-            type: Elastic.Elasticsearch.AnalysisNoriAnalyzer.TypeValue,
-            version: String?,
-            decompoundMode: Elastic.Elasticsearch.AnalysisNoriAnalyzer.DecompoundMode?,
-            stoptags: [String]?,
-            userDictionary: String?
-        ) {
+        private init(type: Elastic.Elasticsearch.AnalysisSimpleAnalyzer.TypeValue, version: String?) {
             self.type = type
             self.version = version
-            self.decompoundMode = decompoundMode
-            self.stoptags = stoptags
-            self.userDictionary = userDictionary
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisNoriAnalyzer.TypeValue {
+extension Elastic.Elasticsearch.AnalysisSimpleAnalyzer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisNoriAnalyzer.DecompoundMode {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "discard": .discard
-            case "none": .none
-            case "mixed": .mixed
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .discard: "discard"
-        case .none: "none"
-        case .mixed: "mixed"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Elastic.Elasticsearch.AnalysisNoriAnalyzer {
+extension Elastic.Elasticsearch.AnalysisSimpleAnalyzer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case nori
-    }
-}
-
-extension Elastic.Elasticsearch.AnalysisNoriAnalyzer {
-    public enum DecompoundMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case discard
-        case none
-        case mixed
-        case other(String)
+        case simple
     }
 }

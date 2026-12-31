@@ -1,6 +1,7 @@
-public import Elastic_Elasticsearch_Contracts_6
+import Elastic_Elasticsearch_Contracts_6
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_4
+public import Elastic_Elasticsearch_Types_6
 
 extension Elastic.Elasticsearch.Path.Nodes {
     public struct Item: Sendable {
@@ -19,9 +20,13 @@ extension Elastic.Elasticsearch.Path.Nodes.Item {
     }
 
     public func reloadSecureSettings(
-        _ query: ElasticElasticsearchContracts6.Nodes.Request.ReloadSecureSettingsNodeIdQuery,
-        _ request: ElasticElasticsearchContracts6.Nodes.Request.ReloadSecureSettingsNodeId
+        timeout: String? = nil,
+        secureSettingsPassword: String? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.NodesReloadSecureSettingsResponseBase {
-        try await self.contract.nodes.reloadSecureSettingsNodeId(nodeId: self.nodeId, query, request)
+        try await self.contract.nodes.reloadSecureSettingsNodeId(
+            nodeId: self.nodeId,
+            ElasticElasticsearchContracts6.Nodes.Request.ReloadSecureSettingsNodeIdQuery(timeout: timeout),
+            ElasticElasticsearchContracts6.Nodes.Request.ReloadSecureSettingsNodeId(secureSettingsPassword: secureSettingsPassword)
+        )
     }
 }

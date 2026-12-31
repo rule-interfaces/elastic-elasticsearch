@@ -1,6 +1,6 @@
 public import Elastic_Elasticsearch_Contracts_3
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_3
 
 extension Elastic.Elasticsearch.Path.DataStream.Item {
     public struct Options: Sendable {
@@ -25,10 +25,16 @@ extension Elastic.Elasticsearch.Path.DataStream.Item.Options {
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts3.DataStream.Options.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts3.DataStream.Options.Request.Replace
+        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        failureStore: Elastic.Elasticsearch.IndicesDataStreamFailureStore? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.dataStream.options.replace(name: self.name, query, request)
+        try await self.contract.dataStream.options.replace(
+            name: self.name,
+            ElasticElasticsearchContracts3.DataStream.Options.Request.ReplaceQuery(expandWildcards: expandWildcards, masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts3.DataStream.Options.Request.Replace(failureStore: failureStore)
+        )
     }
 
     public func delete(

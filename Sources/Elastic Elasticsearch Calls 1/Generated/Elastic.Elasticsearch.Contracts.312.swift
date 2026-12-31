@@ -1,5 +1,4 @@
 public import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
 
 extension Elastic.Elasticsearch.Path.Nodes {
     public struct HotThreads: Sendable {

@@ -1,92 +1,58 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_6
-public import Elastic_Elasticsearch_Types
+public import Elastic_Elasticsearch_Contracts_1
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_2
+public import Elastic_Elasticsearch_Types_6
 
-extension Elastic.Elasticsearch.Path {
-    public struct SnapshotStep: Sendable {
+extension Elastic.Elasticsearch.Path.Item.Ccr {
+    public struct Follow: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let repository: String
-        package let snapshot: String
+        package let index: String
     }
 }
 
-extension Elastic.Elasticsearch.Path {
-    public func snapshot(_ repository: String, _ snapshot: String) -> Elastic.Elasticsearch.Path.SnapshotStep { .init(contract: contract, repository: repository, snapshot: snapshot) }
+extension Elastic.Elasticsearch.Path.Item.Ccr {
+    public var follow: Elastic.Elasticsearch.Path.Item.Ccr.Follow { .init(contract: contract, index: index) }
 }
 
-extension Elastic.Elasticsearch.Path.SnapshotStep {
-    public func mount(
-        _ query: ElasticElasticsearchContracts6.Snapshot.Request.MountQuery,
-        _ request: ElasticElasticsearchContracts6.Snapshot.Request.Mount
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Snapshot.Reply.Mount {
-        try await self.contract.snapshot.mount(repository: self.repository, snapshot: self.snapshot, query, request)
-    }
-
-    public func get(
-        after: String? = nil,
-        fromSortValue: String? = nil,
-        ignoreUnavailable: Bool? = nil,
-        indexDetails: Bool? = nil,
-        indexNames: Bool? = nil,
-        includeRepository: Bool? = nil,
+extension Elastic.Elasticsearch.Path.Item.Ccr.Follow {
+    public func replace(
+        leaderIndex: String,
+        remoteCluster: String,
         masterTimeout: String? = nil,
-        order: ElasticElasticsearchContracts6.Snapshot.Request.GetRepositorySnapshotQuery.Order? = nil,
-        offset: Int64? = nil,
-        size: Int64? = nil,
-        slmPolicyFilter: String? = nil,
-        sort: ElasticElasticsearchContracts6.Snapshot.Request.GetRepositorySnapshotQuery.Sort? = nil,
-        state: ElasticElasticsearchContracts6.Snapshot.Request.GetRepositorySnapshotQuery.State? = nil,
-        verbose: Bool? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Snapshot.Reply.GetRepositorySnapshot {
-        try await self.contract.snapshot.get(
-            repository: self.repository,
-            snapshot: self.snapshot,
-            ElasticElasticsearchContracts6.Snapshot.Request.GetRepositorySnapshotQuery(
-                after: after,
-                fromSortValue: fromSortValue,
-                ignoreUnavailable: ignoreUnavailable,
-                indexDetails: indexDetails,
-                indexNames: indexNames,
-                includeRepository: includeRepository,
-                masterTimeout: masterTimeout,
-                order: order,
-                offset: offset,
-                size: size,
-                slmPolicyFilter: slmPolicyFilter,
-                sort: sort,
-                state: state,
-                verbose: verbose
+        waitForActiveShards: Elastic.Elasticsearch.TypesWaitForActiveShardsForm? = nil,
+        dataStreamName: String? = nil,
+        maxOutstandingReadRequests: Int64? = nil,
+        maxOutstandingWriteRequests: Int64? = nil,
+        maxReadRequestOperationCount: Int64? = nil,
+        maxReadRequestSize: Elastic.Elasticsearch.ByteSize? = nil,
+        maxRetryDelay: Elastic.Elasticsearch.Duration? = nil,
+        maxWriteBufferCount: Int64? = nil,
+        maxWriteBufferSize: Elastic.Elasticsearch.ByteSize? = nil,
+        maxWriteRequestOperationCount: Int64? = nil,
+        maxWriteRequestSize: Elastic.Elasticsearch.ByteSize? = nil,
+        readPollTimeout: Elastic.Elasticsearch.Duration? = nil,
+        settings: Elastic.Elasticsearch.IndicesIndexSettings? = nil
+    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts1.Ccr.Follow.Reply.Replace {
+        try await self.contract.ccr.follow.replace(
+            index: self.index,
+            ElasticElasticsearchContracts1.Ccr.Follow.Request.ReplaceQuery(masterTimeout: masterTimeout, waitForActiveShards: waitForActiveShards),
+            ElasticElasticsearchContracts1.Ccr.Follow.Request.Replace(
+                leaderIndex: leaderIndex,
+                remoteCluster: remoteCluster,
+                dataStreamName: dataStreamName,
+                maxOutstandingReadRequests: maxOutstandingReadRequests,
+                maxOutstandingWriteRequests: maxOutstandingWriteRequests,
+                maxReadRequestOperationCount: maxReadRequestOperationCount,
+                maxReadRequestSize: maxReadRequestSize,
+                maxRetryDelay: maxRetryDelay,
+                maxWriteBufferCount: maxWriteBufferCount,
+                maxWriteBufferSize: maxWriteBufferSize,
+                maxWriteRequestOperationCount: maxWriteRequestOperationCount,
+                maxWriteRequestSize: maxWriteRequestSize,
+                readPollTimeout: readPollTimeout,
+                settings: settings
             )
         )
-    }
-
-    public func post(
-        _ query: ElasticElasticsearchContracts6.Snapshot.Request.PostRepositorySnapshotQuery,
-        _ request: ElasticElasticsearchContracts6.Snapshot.Request.PostRepositorySnapshot
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Snapshot.Reply.PostRepositorySnapshot {
-        try await self.contract.snapshot.post(repository: self.repository, snapshot: self.snapshot, query, request)
-    }
-
-    public func replace(
-        _ query: ElasticElasticsearchContracts6.Snapshot.Request.ReplaceRepositorySnapshotQuery,
-        _ request: ElasticElasticsearchContracts6.Snapshot.Request.ReplaceRepositorySnapshot
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Snapshot.Reply.ReplaceRepositorySnapshot {
-        try await self.contract.snapshot.replace(repository: self.repository, snapshot: self.snapshot, query, request)
-    }
-
-    public func delete(masterTimeout: String? = nil, waitForCompletion: Bool? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.snapshot.delete(
-            repository: self.repository,
-            snapshot: self.snapshot,
-            ElasticElasticsearchContracts6.Snapshot.Request.DeleteRepositorySnapshotQuery(masterTimeout: masterTimeout, waitForCompletion: waitForCompletion)
-        )
-    }
-
-    public func restore(
-        _ query: ElasticElasticsearchContracts6.Snapshot.Request.RestoreQuery,
-        _ request: ElasticElasticsearchContracts6.Snapshot.Request.Restore
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts6.Snapshot.Reply.Restore {
-        try await self.contract.snapshot.restore(repository: self.repository, snapshot: self.snapshot, query, request)
     }
 }

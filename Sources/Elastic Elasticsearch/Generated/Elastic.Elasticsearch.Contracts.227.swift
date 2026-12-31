@@ -1,27 +1,30 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_4
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_3
+import Elastic_Elasticsearch_Contracts_6
+public import Elastic_Elasticsearch_Types_1
 
-extension Elastic.Elasticsearch.Path {
-    public struct LlamaInference: Sendable {
+extension Elastic.Elasticsearch.Path.SnapshotStep {
+    public struct TargetSnapshot: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let taskType: String
-        package let llamaInferenceId: String
+        package let repository: String
+        package let snapshot: String
+        package let targetSnapshot: String
     }
 }
 
-extension Elastic.Elasticsearch.Path {
-    public func llamaInference(_ taskType: String, _ llamaInferenceId: String) -> Elastic.Elasticsearch.Path.LlamaInference {
-        .init(contract: contract, taskType: taskType, llamaInferenceId: llamaInferenceId)
+extension Elastic.Elasticsearch.Path.SnapshotStep {
+    public func targetSnapshot(_ targetSnapshot: String) -> Elastic.Elasticsearch.Path.SnapshotStep.TargetSnapshot {
+        .init(contract: contract, repository: repository, snapshot: snapshot, targetSnapshot: targetSnapshot)
     }
 }
 
-extension Elastic.Elasticsearch.Path.LlamaInference {
-    public func replace(
-        _ query: ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeLlamaInferenceIdQuery,
-        _ request: ElasticElasticsearchContracts4.Inference.RequestValues.ReplaceTaskTypeLlamaInferenceId
-    ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.InferenceInferenceEndpointInfoLlama {
-        try await self.contract.inference.replace(taskType: self.taskType, llamaInferenceId: self.llamaInferenceId, query, request)
+extension Elastic.Elasticsearch.Path.SnapshotStep.TargetSnapshot {
+    public func callAsFunction(indices: String, masterTimeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.snapshot.clone(
+            repository: self.repository,
+            snapshot: self.snapshot,
+            targetSnapshot: self.targetSnapshot,
+            ElasticElasticsearchContracts6.Snapshot.Clone.RequestValues.CallAsFunctionQuery(masterTimeout: masterTimeout),
+            ElasticElasticsearchContracts6.Snapshot.Clone.RequestValues.CallAsFunction(indices: indices)
+        )
     }
 }

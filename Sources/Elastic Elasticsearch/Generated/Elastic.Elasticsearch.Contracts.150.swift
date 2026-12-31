@@ -1,30 +1,19 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_8
 public import Elastic_Elasticsearch_Types_1
 
-extension Elastic.Elasticsearch.Path.Synonyms {
-    public struct Item: Sendable {
+extension Elastic.Elasticsearch.Path.Transform {
+    public struct SetUpgradeMode: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let id: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Synonyms {
-    public func callAsFunction(_ id: String) -> Elastic.Elasticsearch.Path.Synonyms.Item { .init(contract: contract, id: id) }
+extension Elastic.Elasticsearch.Path.Transform {
+    public var setUpgradeMode: Elastic.Elasticsearch.Path.Transform.SetUpgradeMode { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Synonyms.Item {
-    public func get(from: Int64? = nil, size: Int64? = nil, searchAfter: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Synonyms.Reply.GetId {
-        try await self.contract.synonyms.get(id: self.id, ElasticElasticsearchContracts7.Synonyms.Request.GetIdQuery(from: from, size: size, searchAfter: searchAfter))
+extension Elastic.Elasticsearch.Path.Transform.SetUpgradeMode {
+    public func callAsFunction(enabled: Bool? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.transform.setUpgradeMode(ElasticElasticsearchContracts8.Transform.SetUpgradeMode.RequestValues.CallAsFunctionQuery(enabled: enabled, timeout: timeout))
     }
-
-    public func replace(
-        _ query: ElasticElasticsearchContracts7.Synonyms.Request.ReplaceIdQuery,
-        _ request: ElasticElasticsearchContracts7.Synonyms.Request.ReplaceId
-    ) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Synonyms.Reply.ReplaceId {
-        try await self.contract.synonyms.replace(id: self.id, query, request)
-    }
-
-    public func delete() async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase { try await self.contract.synonyms.delete(id: self.id) }
 }

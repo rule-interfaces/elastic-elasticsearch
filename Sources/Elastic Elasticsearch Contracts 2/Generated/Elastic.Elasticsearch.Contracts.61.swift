@@ -90,6 +90,7 @@ extension ElasticElasticsearchContracts2.HealthReport.Reply {
         public var indicators: Elastic.Elasticsearch.HealthReportIndicators
         public var status: ElasticElasticsearchContracts2.HealthReport.Reply.GetQuery.Status?
 
+        @inline(never)
         public init(clusterName: String, indicators: Elastic.Elasticsearch.HealthReportIndicators, status: ElasticElasticsearchContracts2.HealthReport.Reply.GetQuery.Status? = nil) {
             self.clusterName = clusterName
             self.indicators = indicators
@@ -105,6 +106,7 @@ extension ElasticElasticsearchContracts2.HealthReport.Reply {
         public var indicators: Elastic.Elasticsearch.HealthReportIndicators
         public var status: ElasticElasticsearchContracts2.HealthReport.Reply.GetFeature.Status?
 
+        @inline(never)
         public init(clusterName: String, indicators: Elastic.Elasticsearch.HealthReportIndicators, status: ElasticElasticsearchContracts2.HealthReport.Reply.GetFeature.Status? = nil) {
             self.clusterName = clusterName
             self.indicators = indicators

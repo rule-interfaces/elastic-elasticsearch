@@ -3,63 +3,40 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisLowercaseTokenFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.TypeValue
+    public struct AnalysisMinHashTokenFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisMinHashTokenFilter.TypeValue
         public var version: String?
-        public var language: Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.Language?
+        public var bucketCount: Int64?
+        public var hashCount: Int64?
+        public var hashSetSize: Int64?
+        public var withRotation: Bool?
 
-        public init(version: String? = nil, language: Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.Language? = nil) {
+        public init(version: String? = nil, bucketCount: Int64? = nil, hashCount: Int64? = nil, hashSetSize: Int64? = nil, withRotation: Bool? = nil) {
             self.version = version
-            self.language = language
-            self.type = .lowercase
+            self.bucketCount = bucketCount
+            self.hashCount = hashCount
+            self.hashSetSize = hashSetSize
+            self.withRotation = withRotation
+            self.type = .minHash
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.TypeValue, version: String?, language: Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.Language?) {
+        private init(type: Elastic.Elasticsearch.AnalysisMinHashTokenFilter.TypeValue, version: String?, bucketCount: Int64?, hashCount: Int64?, hashSetSize: Int64?, withRotation: Bool?) {
             self.type = type
             self.version = version
-            self.language = language
+            self.bucketCount = bucketCount
+            self.hashCount = hashCount
+            self.hashSetSize = hashSetSize
+            self.withRotation = withRotation
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisMinHashTokenFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisLowercaseTokenFilter.Language {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "greek": .greek
-            case "irish": .irish
-            case "turkish": .turkish
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .greek: "greek"
-        case .irish: "irish"
-        case .turkish: "turkish"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Elastic.Elasticsearch.AnalysisLowercaseTokenFilter {
+extension Elastic.Elasticsearch.AnalysisMinHashTokenFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case lowercase
-    }
-}
-
-extension Elastic.Elasticsearch.AnalysisLowercaseTokenFilter {
-    public enum Language: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case greek
-        case irish
-        case turkish
-        case other(String)
+        case minHash = "min_hash"
     }
 }

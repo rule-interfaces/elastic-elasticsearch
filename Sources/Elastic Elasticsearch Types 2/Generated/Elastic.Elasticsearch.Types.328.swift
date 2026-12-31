@@ -4,11 +4,13 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct XpackUsageMlDataFrameAnalyticsJobsCount: Hashable, Sendable, JSON.Coded {
-        public var count: Int64
+    public struct XpackUsageMlJobForecasts: Hashable, Sendable, JSON.Coded {
+        public var total: Int64
+        public var forecastedJobs: Int64
 
-        public init(count: Int64) {
-            self.count = count
+        public init(total: Int64, forecastedJobs: Int64) {
+            self.total = total
+            self.forecastedJobs = forecastedJobs
         }
     }
 }

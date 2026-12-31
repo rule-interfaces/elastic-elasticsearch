@@ -1,20 +1,19 @@
 public import Elastic_Elasticsearch_Calls_1
-public import Elastic_Elasticsearch_Contracts_7
-public import Elastic_Elasticsearch_Types
+import Elastic_Elasticsearch_Contracts_7
+public import Elastic_Elasticsearch_Types_1
 
-extension Elastic.Elasticsearch.Path.Security {
-    public struct Realms: Sendable {
+extension Elastic.Elasticsearch.Path.Slm {
+    public struct Stop: Sendable {
         package let contract: ElasticElasticsearchContracts.API
-        package let realms: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Security {
-    public func realms(_ realms: String) -> Elastic.Elasticsearch.Path.Security.Realms { .init(contract: contract, realms: realms) }
+extension Elastic.Elasticsearch.Path.Slm {
+    public var stop: Elastic.Elasticsearch.Path.Slm.Stop { .init(contract: contract) }
 }
 
-extension Elastic.Elasticsearch.Path.Security.Realms {
-    public func clearCache(usernames: [String]? = nil) async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts7.Security.Realm.Reply.ClearCache {
-        try await self.contract.security.realm.clearCache(realms: self.realms, ElasticElasticsearchContracts7.Security.Realm.Request.ClearCacheQuery(usernames: usernames))
+extension Elastic.Elasticsearch.Path.Slm.Stop {
+    public func callAsFunction(masterTimeout: String? = nil, timeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
+        try await self.contract.slm.stop(ElasticElasticsearchContracts7.Slm.Stop.RequestValues.CallAsFunctionQuery(masterTimeout: masterTimeout, timeout: timeout))
     }
 }

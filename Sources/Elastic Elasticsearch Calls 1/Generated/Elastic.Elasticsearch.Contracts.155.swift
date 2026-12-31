@@ -1,6 +1,6 @@
 public import Elastic_Elasticsearch_Contracts_3
-public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Types_3
 
 extension Elastic.Elasticsearch.Path.DataStream.Item {
     public struct Lifecycle: Sendable {
@@ -26,10 +26,19 @@ extension Elastic.Elasticsearch.Path.DataStream.Item.Lifecycle {
     }
 
     public func replace(
-        _ query: ElasticElasticsearchContracts3.DataStream.Lifecycle.Request.ReplaceQuery,
-        _ request: ElasticElasticsearchContracts3.DataStream.Lifecycle.Request.Replace
+        expandWildcards: Elastic.Elasticsearch.ExpandWildcardsForm? = nil,
+        masterTimeout: String? = nil,
+        timeout: String? = nil,
+        dataRetention: String? = nil,
+        downsampling: [Elastic.Elasticsearch.IndicesDownsamplingRound]? = nil,
+        downsamplingMethod: ElasticElasticsearchContracts3.DataStream.Lifecycle.Request.Replace.DownsamplingMethod? = nil,
+        enabled: Bool? = nil
     ) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.dataStream.lifecycle.replace(name: self.name, query, request)
+        try await self.contract.dataStream.lifecycle.replace(
+            name: self.name,
+            ElasticElasticsearchContracts3.DataStream.Lifecycle.Request.ReplaceQuery(expandWildcards: expandWildcards, masterTimeout: masterTimeout, timeout: timeout),
+            ElasticElasticsearchContracts3.DataStream.Lifecycle.Request.Replace(dataRetention: dataRetention, downsampling: downsampling, downsamplingMethod: downsamplingMethod, enabled: enabled)
+        )
     }
 
     public func delete(

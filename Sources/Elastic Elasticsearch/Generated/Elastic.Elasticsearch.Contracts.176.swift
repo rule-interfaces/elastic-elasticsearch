@@ -1,20 +1,19 @@
 public import Elastic_Elasticsearch_Calls_1
-import Elastic_Elasticsearch_Contracts_8
-public import Elastic_Elasticsearch_Types
-public import Elastic_Elasticsearch_Types_1
+public import Elastic_Elasticsearch_Contracts_2
 
-extension Elastic.Elasticsearch.Path.Watcher {
-    public struct Stop: Sendable {
+extension Elastic.Elasticsearch.Path.ConnectorStep.Filtering {
+    public struct Activate: Sendable {
         package let contract: ElasticElasticsearchContracts.API
+        package let connectorId: String
     }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher {
-    public var stop: Elastic.Elasticsearch.Path.Watcher.Stop { .init(contract: contract) }
+extension Elastic.Elasticsearch.Path.ConnectorStep.Filtering {
+    public var activate: Elastic.Elasticsearch.Path.ConnectorStep.Filtering.Activate { .init(contract: contract, connectorId: connectorId) }
 }
 
-extension Elastic.Elasticsearch.Path.Watcher.Stop {
-    public func callAsFunction(masterTimeout: String? = nil) async throws(Elastic.Elasticsearch.Failure) -> Elastic.Elasticsearch.AcknowledgedResponseBase {
-        try await self.contract.watcher.stop(ElasticElasticsearchContracts8.Watcher.Stop.RequestValues.CallAsFunctionQuery(masterTimeout: masterTimeout))
+extension Elastic.Elasticsearch.Path.ConnectorStep.Filtering.Activate {
+    public func callAsFunction() async throws(Elastic.Elasticsearch.Failure) -> ElasticElasticsearchContracts2.Connector.Filtering.Activate.Reply.CallAsFunction {
+        try await self.contract.connector.filtering.activate(connectorId: self.connectorId)
     }
 }

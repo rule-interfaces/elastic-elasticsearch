@@ -3,15 +3,13 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HealthReportStagnatingBackingIndices: Hashable, Sendable, JSON.Coded {
-        public var indexName: String
-        public var firstOccurrenceTimestamp: Int64
-        public var retryCount: Int64
+    public struct HealthReportSlmIndicatorUnhealthyPolicies: Hashable, Sendable, JSON.Coded {
+        public var count: Int64
+        public var invocationsSinceLastSuccess: [String: Int64]?
 
-        public init(indexName: String, firstOccurrenceTimestamp: Int64, retryCount: Int64) {
-            self.indexName = indexName
-            self.firstOccurrenceTimestamp = firstOccurrenceTimestamp
-            self.retryCount = retryCount
+        public init(count: Int64, invocationsSinceLastSuccess: [String: Int64]? = nil) {
+            self.count = count
+            self.invocationsSinceLastSuccess = invocationsSinceLastSuccess
         }
     }
 }

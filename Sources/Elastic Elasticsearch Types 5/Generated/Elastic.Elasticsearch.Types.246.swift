@@ -9,6 +9,7 @@ extension Elastic.Elasticsearch {
         public var weight: Double?
         public var normalizer: Elastic.Elasticsearch.InnerRetriever.Normalizer?
 
+        @inline(never)
         public init(retriever: Elastic.Elasticsearch.RetrieverContainer, weight: Double? = nil, normalizer: Elastic.Elasticsearch.InnerRetriever.Normalizer? = nil) {
             self.retriever = retriever
             self.weight = weight

@@ -3,37 +3,109 @@ public import JSON_Macros
 
 extension Elastic.Elasticsearch {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalysisPatternReplaceCharFilter: Hashable, Sendable, JSON.Coded {
-        public let type: Elastic.Elasticsearch.AnalysisPatternReplaceCharFilter.TypeValue
-        public var pattern: String
+    public struct AnalysisIcuNormalizationCharFilter: Hashable, Sendable, JSON.Coded {
+        public let type: Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter.TypeValue
         public var version: String?
-        public var flags: String?
-        public var replacement: String?
+        public var mode: Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter.Mode?
+        public var name: Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter.Name?
+        public var unicodeSetFilter: String?
 
-        public init(pattern: String, version: String? = nil, flags: String? = nil, replacement: String? = nil) {
-            self.pattern = pattern
+        public init(
+            version: String? = nil,
+            mode: Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter.Mode? = nil,
+            name: Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter.Name? = nil,
+            unicodeSetFilter: String? = nil
+        ) {
             self.version = version
-            self.flags = flags
-            self.replacement = replacement
-            self.type = .patternReplace
+            self.mode = mode
+            self.name = name
+            self.unicodeSetFilter = unicodeSetFilter
+            self.type = .icuNormalizer
         }
 
-        private init(type: Elastic.Elasticsearch.AnalysisPatternReplaceCharFilter.TypeValue, pattern: String, version: String?, flags: String?, replacement: String?) {
+        private init(
+            type: Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter.TypeValue,
+            version: String?,
+            mode: Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter.Mode?,
+            name: Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter.Name?,
+            unicodeSetFilter: String?
+        ) {
             self.type = type
-            self.pattern = pattern
             self.version = version
-            self.flags = flags
-            self.replacement = replacement
+            self.mode = mode
+            self.name = name
+            self.unicodeSetFilter = unicodeSetFilter
         }
     }
 }
 
-extension Elastic.Elasticsearch.AnalysisPatternReplaceCharFilter.TypeValue {
+extension Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Elastic.Elasticsearch.AnalysisPatternReplaceCharFilter {
+extension Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter.Mode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "decompose": .decompose
+            case "compose": .compose
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .decompose: "decompose"
+        case .compose: "compose"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter.Name {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "nfc": .nfc
+            case "nfkc": .nfkc
+            case "nfkc_cf": .nfkcCf
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .nfc: "nfc"
+        case .nfkc: "nfkc"
+        case .nfkcCf: "nfkc_cf"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case patternReplace = "pattern_replace"
+        case icuNormalizer = "icu_normalizer"
+    }
+}
+
+extension Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case decompose
+        case compose
+        case other(String)
+    }
+}
+
+extension Elastic.Elasticsearch.AnalysisIcuNormalizationCharFilter {
+    public enum Name: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case nfc
+        case nfkc
+        case nfkcCf
+        case other(String)
     }
 }
