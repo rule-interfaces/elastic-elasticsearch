@@ -1,16 +1,18 @@
 # Notice
 
-`elasticsearch-openapi.json` in this folder is Elastic's description of the Elasticsearch API, copied from
-https://github.com/elastic/elasticsearch-specification at commit `667599f291f22a57ec9920a1fa1a5e014bda4ab7`
-(committed 21 December 2026), where it is `output/openapi/elasticsearch-openapi.json`. It was copied on
-27 December 2026; it was then still the newest version there.
-It is licensed under the Apache License 2.0, the text of which is in `LICENSE`, unchanged from that commit.
+`elasticsearch-openapi.json` in this folder is Elastic's description of the Elasticsearch API, copied unchanged from
+https://github.com/elastic/elasticsearch-specification, where its path on `main` is
+`output/openapi/elasticsearch-openapi.json`. The weekly update (`.github/workflows/update.yml`) copies it again,
+from the address in `source.json`, so the history of the file says when each copy was made.
+It is licensed under the Apache License 2.0, the text of which is in `LICENSE`, unchanged from `LICENSE` there; the update stops
+when that text changes.
 
-The file was not changed: it is byte-identical to the one at that commit.
+The file was not changed by us.
 
 ## Corrections
 
-The generator reads the description with the corrections of `profile.json`. The first column says what they change.
+The generator reads the description with the corrections of `profile.json`. The first column says what they change. They were written
+from the repository at commit `667599f291f22a57ec9920a1fa1a5e014bda4ab7`.
 
 | Correction | Source |
 |---|---|
