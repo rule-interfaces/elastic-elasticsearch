@@ -40,13 +40,13 @@ extension Elastic.Elasticsearch.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Elastic.Elasticsearch.Failure.Explanation.coder.serialize(.init(type: type, reason: reason), into: &text)
+            text = try Elastic.Elasticsearch.Failure.Explanation.coder.serialize(.init(type: type, reason: reason))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
