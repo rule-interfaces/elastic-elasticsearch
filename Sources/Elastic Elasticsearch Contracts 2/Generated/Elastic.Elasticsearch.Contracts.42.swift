@@ -16,7 +16,7 @@ public import JSON_Macros
 
 extension ElasticElasticsearchContracts2.Query {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Async: Async.Interface, Sendable {
+    public struct Async: ElasticElasticsearchContracts2.Query.Async.Interface, Sendable {
         public protocol Interface {
             func callAsFunction(
                 _ query: ElasticElasticsearchContracts2.Query.Async.RequestValues.CallAsFunctionQuery,

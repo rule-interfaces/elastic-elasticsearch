@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_3
@@ -29,7 +30,7 @@ extension ElasticElasticsearchContracts4.Inference {
                 inferenceId: String,
                 _ query: ElasticElasticsearchContracts4.Inference.ChatCompletion.RequestValues.StreamQuery,
                 _ request: ElasticElasticsearchContracts4.Inference.ChatCompletion.RequestValues.Stream
-            ) async throws(Elastic.Elasticsearch.Failure) -> HTTP.Stream<JSON, Elastic.Elasticsearch.Failure>
+            ) async throws(Elastic.Elasticsearch.Failure) -> Async::Async.Sequence.Witness<JSON, Elastic.Elasticsearch.Failure>
         }
     }
 }

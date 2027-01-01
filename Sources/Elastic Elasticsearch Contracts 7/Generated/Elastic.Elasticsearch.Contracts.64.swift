@@ -13,7 +13,7 @@ public import JSON_Macros
 
 extension ElasticElasticsearchContracts7.Sql {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Async: Async.Interface, Sendable {
+    public struct Async: ElasticElasticsearchContracts7.Sql.Async.Interface, Sendable {
         public protocol Interface {
             var delete: ElasticElasticsearchContracts7.Sql.Async.Delete { get }
             var status: ElasticElasticsearchContracts7.Sql.Async.Status { get }

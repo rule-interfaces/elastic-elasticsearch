@@ -1,10 +1,9 @@
+public import Async_Sequence
 import Elastic_Elasticsearch_Contracts_4
 public import Elastic_Elasticsearch_Types
 public import Elastic_Elasticsearch_Types_1
 public import Elastic_Elasticsearch_Types_3
 public import Elastic_Elasticsearch_Types_4
-public import HTTP
-public import HTTP_Router_Interface
 public import JSON
 
 extension Elastic.Elasticsearch.Path.Inference.ChatCompletion {
@@ -65,7 +64,7 @@ extension Elastic.Elasticsearch.Path.Inference.ChatCompletion.Item {
         toolChoice: Elastic.Elasticsearch.InferenceCompletionToolType? = nil,
         tools: [Elastic.Elasticsearch.InferenceCompletionTool]? = nil,
         topP: Double? = nil
-    ) async throws(Elastic.Elasticsearch.Failure) -> HTTP.Stream<JSON, Elastic.Elasticsearch.Failure> {
+    ) async throws(Elastic.Elasticsearch.Failure) -> Async::Async.Sequence.Witness<JSON, Elastic.Elasticsearch.Failure> {
         try await self.contract.inference.chatCompletion.stream(
             inferenceId: self.inferenceId,
             ElasticElasticsearchContracts4.Inference.ChatCompletion.RequestValues.StreamQuery(timeout: timeout),

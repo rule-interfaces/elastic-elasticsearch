@@ -21,6 +21,7 @@ let package = Package(
         .trait(name: "Generator", description: "Elastic Elasticsearch Generator: writes the Generated folders from the pinned description"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/async-sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/elastic-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
@@ -91,6 +92,7 @@ let package = Package(
                 .target(name: "Elastic Elasticsearch Types 4"),
                 .target(name: "Elastic Elasticsearch Types 5"),
                 .target(name: "Elastic Elasticsearch Types 6"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
@@ -188,6 +190,7 @@ let package = Package(
                 .target(name: "Elastic Elasticsearch Types 4"),
                 .target(name: "Elastic Elasticsearch Types 5"),
                 .target(name: "Elastic Elasticsearch Types 6"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
