@@ -1,5 +1,6 @@
 {
   "namespace": "Elastic.Elasticsearch",
+  "description": "Tests/Fixtures/elasticsearch-openapi.json",
   "module": "Elastic Elasticsearch",
   "outer": "Elastic",
   "corrections": {
