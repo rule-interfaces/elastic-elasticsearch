@@ -10,7 +10,7 @@ import Testing
 
 extension `Elastic.Elasticsearch.API Tests` {
     static func json(_ text: Swift.String) throws -> JSON {
-        let bytes = text.utf8.map(Byte.init(bitPattern:))
+        let bytes = [Byte](utf8: text)
         return try JSON.coder.parse(bytes.span)
     }
 
@@ -60,7 +60,7 @@ extension `Elastic.Elasticsearch.API Tests` {
     func `a refusal is read with its type and its reason`() async throws {
         let api = Elastic.Elasticsearch.API(sending: { _ in
             let body = #"{"error":{"type":"index_not_found_exception","reason":"no such index [a]"},"status":404}"#
-            return HTTP.Router.Response(status: .notFound, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .notFound, headers: [], content: [Byte](utf8: body))
         })
         await #expect(
             throws: Elastic.Elasticsearch.Failure.refused(.notFound, type: "index_not_found_exception", reason: "no such index [a]")
@@ -111,7 +111,7 @@ extension `Elastic.Elasticsearch.API Tests` {
     func `whole numbers are sent without a fraction`() async throws {
         let api = Elastic.Elasticsearch.API(sending: { request in
             #expect(request.target.reference == "/_search?batched_reduce_size=5")
-            let content = Swift.String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            let content = Swift.String(decoding: request.content ?? [], as: UTF8.self)
             #expect(content == #"{"from":10,"min_score":0.5,"size":20}"#)
             return HTTP.Router.Response(status: .notFound)
         })
