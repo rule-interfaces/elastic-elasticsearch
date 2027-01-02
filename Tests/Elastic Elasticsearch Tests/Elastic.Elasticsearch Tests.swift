@@ -20,7 +20,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"took":30,"errors":false,"items":[]}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"took":30,"errors":false,"items":[]}"#))
             }
             let origin = try IETF.RFC.`3986`.URI("https://cluster.example:9200")
             let client = try Elastic.Elasticsearch.client(at: origin, key: "key", over: network)
@@ -40,7 +40,7 @@
             #expect(request.headers[.accept].map(\.text) == ["application/json"])
             #expect(request.headers[.contentType].map(\.text) == ["application/x-ndjson"])
             #expect(
-                Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                Swift::String(decoding: request.content ?? [], as: UTF8.self)
                     == "{\"delete\":{\"_id\":\"2\",\"_index\":\"test\"}}\n{\"field1\":\"value1\"}\n"
             )
         }
